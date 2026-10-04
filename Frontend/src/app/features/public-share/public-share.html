@@ -1,0 +1,44 @@
+<div class="public-shell">
+  <header class="public-header">
+    <div class="public-brand">
+      <span class="brand-mark"
+        ><img
+          src="/assets/branding/cad-viewer-logo.png"
+          alt=""
+          aria-hidden="true"
+      /></span>
+      <div>
+        <strong>{{ projectName() }}</strong
+        ><small>{{ companyName() }} · CAD Viewer paylaşımlı inceleme</small>
+      </div>
+    </div>
+    <div class="public-badges">
+      <span>Ölçüm yapılabilir · Proje değişmez</span
+      ><strong>İNCELEME MODU</strong>
+    </div>
+  </header>
+
+  <section
+    class="workspace"
+    [class.layers-collapsed]="cadState.layersCollapsed()"
+    [class.mobile-layers-open]="cadState.mobileSidePanel() === 'layers'"
+    [class.mobile-properties-open]="cadState.mobileSidePanel() === 'properties'"
+  >
+    <app-layer-panel />
+    <app-cad-viewport [readOnly]="true" [allowMeasurements]="true" />
+    <app-properties-panel />
+  </section>
+  <app-statusbar />
+
+  @if (isLoading()) {
+  <div class="public-overlay">
+    <span class="spinner"></span><strong>Paylaşılan proje hazırlanıyor</strong
+    ><small>Çizim ve kayıtlı ölçümler yükleniyor…</small>
+  </div>
+  } @if (errorMessage(); as message) {
+  <div class="public-overlay error">
+    <span class="error-symbol">!</span><strong>Proje açılamadı</strong
+    ><small>{{ message }}</small><a href="/">CAD Viewer'a git</a>
+  </div>
+  }
+</div>

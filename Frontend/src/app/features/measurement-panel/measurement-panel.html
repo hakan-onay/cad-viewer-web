@@ -1,0 +1,84 @@
+<section
+  class="measurement-panel"
+  [class.panel-open]="history.isPanelOpen()"
+  aria-label="Ölçüm geçmişi"
+>
+  <button
+    type="button"
+    class="panel-toggle"
+    [attr.aria-expanded]="history.isPanelOpen()"
+    (click)="history.togglePanel()"
+  >
+    <span class="measurement-icon" aria-hidden="true">↔</span>
+
+    <span class="panel-heading">
+      <strong>Ölçüm geçmişi</strong>
+      <small>Mesafe · Alan · Açı</small>
+    </span>
+
+    <span class="measurement-count">{{ history.measurementCount() }}</span>
+    <span class="chevron" aria-hidden="true">⌄</span>
+  </button>
+
+  @if (history.isPanelOpen()) {
+  <div class="panel-content">
+    <div class="panel-caption">
+      <strong>Kayıtlı ölçümler</strong>
+      <span>İsme tıklayarak düzenleyebilirsin.</span>
+    </div>
+
+    <div class="measurement-list">
+      @for (
+        measurement of history.measurements();
+        track trackMeasurement($index, measurement)
+      ) {
+      <article class="measurement-item">
+        <span class="kind-badge" [attr.data-kind]="measurement.kind">
+          {{ kindLabel(measurement.kind) }}
+        </span>
+
+        <div class="measurement-info">
+          <input
+            type="text"
+            maxlength="80"
+            [value]="measurement.name"
+            [attr.aria-label]="measurement.name + ' ölçümünün adı'"
+            (change)="renameMeasurement(measurement.id, $event)"
+          />
+
+          <span class="measurement-value">
+            {{ measurement.value }}
+            @if (measurement.secondaryValue) {
+              · Çevre {{ measurement.secondaryValue }}
+            }
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="remove-button"
+          [attr.aria-label]="measurement.name + ' ölçümünü sil'"
+          (click)="history.removeMeasurement(measurement.id)"
+        >
+          ×
+        </button>
+      </article>
+      } @empty {
+      <div class="empty-state">
+        Henüz kayıtlı ölçüm yok. Ölçümü tamamladıktan sonra isteğe bağlı olarak
+        bir isim verebilirsin.
+      </div>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="clear-all-button"
+      [disabled]="history.measurementCount() === 0"
+      (click)="clearAll.emit()"
+    >
+      Tüm ölçümleri temizle
+    </button>
+  </div>
+  }
+</section>

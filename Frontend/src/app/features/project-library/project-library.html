@@ -1,0 +1,125 @@
+@if (session.isProjectLibraryOpen()) {
+
+<button
+  type="button"
+  class="library-backdrop"
+  aria-label="Son yüklenenleri kapat"
+  (click)="session.closeProjectLibrary()"
+></button>
+
+<aside class="project-library" aria-label="Son yüklenen CAD projeleri">
+  <header>
+    <div>
+      <span>PROJE MERKEZİ</span>
+
+      <h2>Son Yüklenenler</h2>
+
+      <p>DWG ve DXF dosyalarınız hesabınızda saklanır.</p>
+    </div>
+
+    <button
+      type="button"
+      class="close-button"
+      aria-label="Paneli kapat"
+      (click)="session.closeProjectLibrary()"
+    >
+      ×
+    </button>
+  </header>
+
+  <div class="library-toolbar">
+    <span>
+      {{ projects().length }} {{ projects().length === 1 ? "kayıtlı proje" :
+      "kayıtlı proje" }}
+    </span>
+
+    @if (session.isLoadingProjects()) {
+    <span class="auto-loading"> Yükleniyor... </span>
+    }
+  </div>
+
+  <div class="project-list">
+    @for (project of projects(); track project.id) {
+
+    <article [class.current]="isCurrentProject(project)">
+      <button
+        type="button"
+        class="project-main"
+        [disabled]="session.isRestoring()"
+        (click)="openProject(project)"
+      >
+        <span class="format-badge" [attr.data-format]="project.format">
+          {{ project.format.toUpperCase() }}
+        </span>
+
+        <span class="project-copy">
+          <strong> {{ project.name }} </strong>
+
+          <small> {{ project.originalFilename }} </small>
+
+          <span>
+            {{ formatSize(project.fileSize) }} · {{
+            formatDate(project.lastOpenedAt) }}
+          </span>
+        </span>
+
+        @if (isCurrentProject(project)) {
+        <span class="open-badge"> AÇIK </span>
+        } @else {
+        <span class="open-arrow"> › </span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="delete-button"
+        [class.confirm]="pendingDeleteId() === project.id"
+        [attr.aria-label]="
+    pendingDeleteId() === project.id
+      ? 'Silmek için tekrar tıklayın'
+      : 'Projeyi sil'
+  "
+        [title]="
+    pendingDeleteId() === project.id
+      ? 'Silmek için tekrar tıklayın'
+      : 'Projeyi sil'
+  "
+        (click)="deleteProject(project)"
+      >
+        @if (pendingDeleteId() === project.id) {
+        <span class="delete-confirm-icon">✓</span>
+        } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18"></path>
+          <path d="M8 6V4h8v2"></path>
+          <path d="M19 6l-1 14H6L5 6"></path>
+          <path d="M10 11v5"></path>
+          <path d="M14 11v5"></path>
+        </svg>
+        }
+      </button>
+    </article>
+
+    } @empty {
+
+    <div class="empty-library">
+      <span class="empty-icon">+</span>
+
+      <strong>
+        @if (session.isLoadingProjects()) { Projeler yükleniyor... } @else {
+        Henüz kayıtlı proje yok }
+      </strong>
+
+      @if (!session.isLoadingProjects()) {
+      <p>Bir DWG veya DXF açıp Kaydet dediğinizde burada görünecek.</p>
+      }
+    </div>
+
+    }
+  </div>
+
+  <footer>
+  </footer>
+</aside>
+
+}

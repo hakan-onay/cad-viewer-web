@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Yerel calisma sirlarini ve uretilen klasorleri dagitim kaynak taramasinin disinda tut"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)Frontend/(node_modules|dist|\.angular)/''',
+  '''(^|/)Backend/target/''',
+  '''(^|/)security-reports/'''
+]

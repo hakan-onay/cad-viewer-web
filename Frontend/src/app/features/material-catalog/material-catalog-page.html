@@ -1,0 +1,304 @@
+<main class="catalog-page">
+  <header class="catalog-topbar">
+    <div class="brand-zone">
+      <app-navigation></app-navigation>
+
+      <a routerLink="/dashboard" class="brand-link">
+        <img
+          class="app-logo"
+          src="/assets/branding/cad-viewer-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <span class="brand-copy">
+          <strong>OldCity Central</strong>
+        </span>
+      </a>
+    </div>
+
+  </header>
+
+  <section class="catalog-content">
+    <header class="page-heading">
+      <span class="eyebrow">MALZEMELER</span>
+      <h1>Malzeme Kataloğu</h1>
+    </header>
+
+    <section class="catalog-card">
+      <div class="catalog-toolbar">
+        <label class="search-box">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.2-3.2"></path>
+          </svg>
+
+          <input
+            type="search"
+            placeholder="Malzeme adı veya birim ara..."
+            [value]="searchQuery()"
+            (input)="updateSearch($event)"
+          />
+        </label>
+
+        <div class="catalog-toolbar-actions">
+          <span class="result-count">
+            {{ filteredMaterials().length }} malzeme
+          </span>
+
+          <button type="button" class="new-material" (click)="openCreate()">
+            ＋ Yeni Malzeme
+          </button>
+        </div>
+      </div>
+
+@if (catalog.isManaging()) {
+      <div class="catalog-loading">Şirket kataloğu yükleniyor…</div>
+      } @else {
+      <div class="table-wrap">
+        <div class="table-head">
+          <span>Malzeme</span>
+          <span>Varsayılan Birim</span>
+          <span></span>
+        </div>
+
+        @for (item of pagedMaterials(); track item.id) {
+        <article class="material-row">
+          <div class="material-main">
+            <span class="material-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 6h16v12H4z" />
+                <path d="M8 6V4h8v2M8 11h8M8 15h5" />
+              </svg>
+            </span>
+
+            <div>
+              <strong>{{ item.name }}</strong>
+              <small>Şirket kataloğu</small>
+            </div>
+          </div>
+
+          <span class="unit-badge"> {{ item.defaultUnit }} </span>
+
+          <div class="row-actions">
+            <button
+              type="button"
+              class="edit"
+              title="Malzemeyi düzenle"
+              aria-label="Malzemeyi düzenle"
+              (click)="openEdit(item)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="delete"
+              title="Malzemeyi kaldır"
+              aria-label="Malzemeyi kaldır"
+              (click)="requestDelete(item.id)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+        } @empty {
+        <div class="empty-catalog">
+          <span class="empty-icon" aria-hidden="true"> ▤ </span>
+
+          @if (searchQuery().trim()) {
+          <strong> Aramanızla eşleşen malzeme yok </strong>
+
+          <p>Arama ifadesini değiştirin veya yeni bir malzeme ekleyin.</p>
+          } @else {
+          <strong> Şirket kataloğu henüz boş </strong>
+
+          <p>
+            İlk malzemeyi ekleyerek teklif ve CAD listelerinde kullanmaya
+            başlayın.
+          </p>
+          }
+
+          <button type="button" (click)="openCreate()">
+            Yeni malzeme ekle
+          </button>
+        </div>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+      <nav class="catalog-pagination" aria-label="Malzeme kataloğu sayfaları">
+        <button
+          type="button"
+          [disabled]="currentPage() === 0"
+          (click)="previousPage()"
+        >
+          ← Önceki
+        </button>
+
+        <span>
+          Sayfa
+          <strong>{{ pageNumber() }}</strong>
+          /
+          {{ totalPages() }}
+          ·
+          {{ filteredMaterials().length }} kayıt
+        </span>
+
+        <button
+          type="button"
+          [disabled]="currentPage() + 1 >= totalPages()"
+          (click)="nextPage()"
+        >
+          Sonraki →
+        </button>
+      </nav>
+      }
+      }
+    </section>
+  </section>
+</main>
+
+@if (editorOpen()) {
+<div class="modal-backdrop" role="presentation" (click)="closeEditor()">
+  <section
+    class="material-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="material-dialog-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header>
+      <div>
+        <span> {{ editingId() ? "MALZEMEYİ DÜZENLE" : "YENİ MALZEME" }} </span>
+
+        <h2 id="material-dialog-title">
+          {{ editingId() ? "Şirket malzemesini güncelle" : "Şirket kataloğuna
+          ekle" }}
+        </h2>
+      </div>
+
+      <button type="button" class="dialog-close" (click)="closeEditor()">
+        ×
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      <label>
+        <span>Malzeme Adı</span>
+
+        <input
+          type="text"
+          maxlength="300"
+          autocomplete="off"
+          placeholder="Örn. DN100 Küresel Vana"
+          [value]="formName()"
+          (input)="updateName($event)"
+        />
+      </label>
+
+      <label>
+        <span>Varsayılan Birim</span>
+
+        <select [value]="formUnit()" (change)="updateUnit($event)">
+          @for (unit of estimate.units; track unit) {
+          <option [value]="unit">{{ unit }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <footer>
+      <button type="button" class="cancel" (click)="closeEditor()">
+        Vazgeç
+      </button>
+
+      <button
+        type="button"
+        class="save"
+        [disabled]="catalog.isSaving() || !formName().trim()"
+        (click)="save()"
+      >
+        {{ catalog.isSaving() ? "Kaydediliyor…" : editingId() ? "Güncelle" :
+        "Ekle" }}
+      </button>
+    </footer>
+  </section>
+</div>
+} @if (confirmDeleteId()) {
+<div class="modal-backdrop" role="presentation">
+  <section class="delete-dialog" role="dialog" aria-modal="true">
+    <span class="delete-icon"> ! </span>
+
+    <h2>Malzeme kaldırılsın mı?</h2>
+
+    <p>
+      Kayıt fiziksel olarak silinmez; pasife alınır. Geçmiş teklifler
+      etkilenmez.
+    </p>
+
+    <div>
+      <button type="button" class="cancel" (click)="cancelDelete()">
+        İptal
+      </button>
+
+      <button
+        type="button"
+        class="danger"
+        [disabled]="catalog.isSaving()"
+        (click)="confirmDelete()"
+      >
+        {{ catalog.isSaving() ? "Kaldırılıyor…" : "Kaldır" }}
+      </button>
+    </div>
+  </section>
+</div>
+}
+
+@if (toast(); as currentToast) {
+<div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+  <section
+    class="app-toast"
+    [class.toast-success]="currentToast.type === 'success'"
+    [class.toast-warning]="currentToast.type === 'warning'"
+    [class.toast-error]="currentToast.type === 'error'"
+    [class.toast-info]="currentToast.type === 'info'"
+    [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+  >
+    <div class="toast-icon" aria-hidden="true">
+      @switch (currentToast.type) {
+        @case ('success') { ✓ }
+        @case ('warning') { ! }
+        @case ('error') { × }
+        @default { i }
+      }
+    </div>
+
+    <div class="toast-copy">
+      <strong>{{ currentToast.title }}</strong>
+      <span>{{ currentToast.message }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="toast-close"
+      aria-label="Uyarıyı kapat"
+      (click)="closeToast()"
+    >
+      ×
+    </button>
+
+    <span class="toast-timer" aria-hidden="true"></span>
+  </section>
+</div>
+}

@@ -1,0 +1,600 @@
+<header class="user-form-topbar">
+  <div class="user-form-brand-zone">
+<a routerLink="/admin" class="user-form-brand">
+      <img
+        class="user-form-logo"
+        src="/assets/branding/cad-viewer-logo.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <span class="user-form-brand-copy">
+        <strong>OldCity Central</strong>
+      </span>
+    </a>
+  </div>
+
+  <div class="user-form-topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="user-form-page">
+<section class="page-head">
+  <div>
+    <span class="eyebrow">
+      KULLANICI YÖNETİMİ
+    </span>
+
+    <h1>
+      {{
+        isEditMode
+          ? 'Kullanıcıyı Düzenle'
+          : 'Yeni Kullanıcı'
+      }}
+    </h1>
+
+  </div>
+
+</section>
+
+<form
+  class="form-grid"
+  [class.validation-blur]="
+    submitAttempted() &&
+    hasFormErrors()
+  "
+  [formGroup]="form"
+  (ngSubmit)="save()"
+>
+  @if (
+    submitAttempted() &&
+    hasFormErrors()
+  ) {
+    <div
+      class="validation-summary"
+      role="alert"
+    >
+      <div class="validation-summary-icon">
+        !
+      </div>
+
+      <div class="validation-summary-content">
+        <strong>
+          Eksik veya hatalı bilgiler var
+        </strong>
+
+        <span>
+          Kırmızı ile işaretlenen alanları kontrol edin.
+        </span>
+      </div>
+    </div>
+  }
+
+  <section class="form-card">
+    <div class="card-head">
+      <span>
+        01
+      </span>
+
+      <div>
+        <strong>
+          Kullanıcı Bilgileri
+        </strong>
+
+        <small>
+          * Zorunlu alanlar.
+        </small>
+      </div>
+    </div>
+
+    <div class="fields">
+
+      <!-- ===================================================
+           AD
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showRequiredError(
+            form.controls.firstName
+          )
+        "
+      >
+        <span>
+          Ad *
+        </span>
+
+        <input
+          type="text"
+          formControlName="firstName"
+          placeholder="Hakan"
+          autocomplete="given-name"
+          [attr.aria-invalid]="
+            showRequiredError(
+              form.controls.firstName
+            )
+          "
+        />
+
+        @if (
+          showRequiredError(
+            form.controls.firstName
+          )
+        ) {
+          <small class="field-error">
+            Bu alan zorunludur.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           SOYAD
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showRequiredError(
+            form.controls.lastName
+          )
+        "
+      >
+        <span>
+          Soyad *
+        </span>
+
+        <input
+          type="text"
+          formControlName="lastName"
+          placeholder="Onay"
+          autocomplete="family-name"
+          [attr.aria-invalid]="
+            showRequiredError(
+              form.controls.lastName
+            )
+          "
+        />
+
+        @if (
+          showRequiredError(
+            form.controls.lastName
+          )
+        ) {
+          <small class="field-error">
+            Bu alan zorunludur.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           KULLANICI ADI
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showRequiredError(
+            form.controls.username
+          ) ||
+          showUsernameError()
+        "
+      >
+        <span>
+          Kullanıcı Adı *
+        </span>
+
+        <input
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="64"
+          placeholder="Kullanıcı Adı"
+          [attr.aria-invalid]="
+            showRequiredError(
+              form.controls.username
+            ) ||
+            showUsernameError()
+          "
+        />
+
+        @if (
+          showRequiredError(
+            form.controls.username
+          )
+        ) {
+          <small class="field-error">
+            Bu alan zorunludur.
+          </small>
+        }
+
+        @if (
+          showUsernameError()
+        ) {
+          <small class="field-error">
+            3-64 karakter; harf, rakam, nokta, tire veya alt çizgi kullanın.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           TELEFON
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showPhoneError()
+        "
+      >
+        <span>
+          Telefon
+        </span>
+
+        <input
+          type="tel"
+          formControlName="phone"
+          inputmode="tel"
+          autocomplete="tel"
+          maxlength="17"
+          placeholder="+90 312 123 45 67"
+          (focus)="onPhoneFocus()"
+          (blur)="onPhoneBlur()"
+          (input)="onPhoneInput($event)"
+          [attr.aria-invalid]="
+            showPhoneError()
+          "
+        />
+
+        @if (
+          showPhoneError()
+        ) {
+          <small class="field-error">
+            Telefon numarası +90 XXX XXX XX XX
+            formatında ve +90 sonrasında tam
+            10 hane olmalıdır.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           ŞİRKET
+           =================================================== -->
+
+      <label
+        class="company-field"
+        [class.field-invalid]="
+          showRequiredError(
+            form.controls.companyId
+          )
+        "
+      >
+        <span>
+          Şirket *
+        </span>
+
+        <div class="company-autocomplete">
+          <input
+            type="text"
+            autocomplete="off"
+            [value]="companySearch()"
+            [attr.aria-invalid]="
+              showRequiredError(
+                form.controls.companyId
+              )
+            "
+            (input)="onCompanySearch($event)"
+            (focus)="openCompanyDropdown()"
+            (blur)="closeCompanyDropdown()"
+          />
+
+          @if (
+            selectedCompany()
+          ) {
+            <button
+              type="button"
+              class="company-clear"
+              title="Şirket seçimini temizle"
+              aria-label="Şirket seçimini temizle"
+              (mousedown)="$event.preventDefault()"
+              (click)="clearCompany()"
+            >
+              ×
+            </button>
+          }
+
+          @if (
+            companyDropdownOpen() &&
+            filteredCompanies().length > 0
+          ) {
+            <div class="company-dropdown">
+
+              @for (
+                company
+                of filteredCompanies();
+                track company.id
+              ) {
+                <button
+                  type="button"
+                  class="company-option"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="selectCompany(company)"
+                >
+                  <div class="company-option-icon">
+                    {{
+                      company.name
+                        .charAt(0)
+                        .toUpperCase()
+                    }}
+                  </div>
+
+                  <div class="company-option-info">
+                    <strong>
+                      {{ company.name }}
+                    </strong>
+
+                    @if (
+                      company.email
+                    ) {
+                      <small>
+                        {{ company.email }}
+                      </small>
+                    }
+                  </div>
+                </button>
+              }
+            </div>
+          }
+
+          @if (
+            companyDropdownOpen() &&
+            companySearch().trim() &&
+            filteredCompanies().length === 0
+          ) {
+            <div
+              class="company-dropdown company-empty"
+            >
+              Şirket bulunamadı.
+            </div>
+          }
+        </div>
+
+        @if (
+          showRequiredError(
+            form.controls.companyId
+          )
+        ) {
+          <small class="field-error">
+            Lütfen listeden bir şirket seçin.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           ROL
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showRequiredError(
+            form.controls.role
+          )
+        "
+      >
+        <span>
+          Rol *
+        </span>
+
+        <select
+          formControlName="role"
+          [attr.aria-invalid]="
+            showRequiredError(
+              form.controls.role
+            )
+          "
+        >
+          @if (auth.currentUser()?.role === "SUPERUSER") {
+            <option value="COMPANY_ADMIN">Şirket Yöneticisi</option>
+          } @else {
+            <option value="COMPANY_USER">Şirket Kullanıcısı</option>
+          }
+        </select>
+
+        @if (
+          showRequiredError(
+            form.controls.role
+          )
+        ) {
+          <small class="field-error">
+            Bu alan zorunludur.
+          </small>
+        }
+      </label>
+
+      <!-- ===================================================
+           GEÇİCİ ŞİFRE
+           =================================================== -->
+
+      <label
+        [class.field-invalid]="
+          showTemporaryPasswordError()
+        "
+      >
+        <span>
+          {{
+            isEditMode
+              ? 'Yeni Geçici Şifre'
+              : 'Geçici Şifre'
+          }}
+        </span>
+
+        <input
+          type="text"
+          formControlName="temporaryPassword"
+          maxlength="128"
+          [placeholder]="
+            isEditMode
+              ? 'Değişmeyecekse boş bırakın'
+              : 'Boş bırakın = otomatik üret'
+          "
+          autocomplete="off"
+          [attr.aria-invalid]="
+            showTemporaryPasswordError()
+          "
+        />
+
+        @if (
+          showTemporaryPasswordError()
+        ) {
+          <small class="field-error">
+            Geçici şifre en az 12 karakter olmalı; büyük/küçük harf, rakam ve özel karakter içermelidir.
+          </small>
+        }
+      </label>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       HESAP AYARLARI
+       ======================================================= -->
+
+  <aside class="side-column">
+    <section class="form-card">
+      <div class="card-head">
+        <span>
+          02
+        </span>
+
+        <div>
+          <strong>
+            Hesap Ayarları
+          </strong>
+
+          <small>
+            Erişim ve başlangıç şifresi
+          </small>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <strong>
+            Hesap Aktif
+          </strong>
+
+          <span>
+            Kullanıcı uygulamaya erişebilir.
+          </span>
+        </div>
+
+        <label class="switch">
+          <input
+            type="checkbox"
+            formControlName="isActive"
+          />
+
+          <span></span>
+        </label>
+      </div>
+
+      <div class="first-login-note">
+        <strong>
+          İlk giriş akışı
+        </strong>
+
+        <span>
+          Kullanıcı bu geçici şifreyle giriş yapar ve
+          karşısına doğrudan "Yeni şifrenizi belirleyin"
+          ekranı çıkar. Kendi şifresini oluşturmadan
+          uygulamanın hiçbir bölümünü kullanamaz.
+          Şifre alanını boş bırakırsanız sistem güçlü
+          bir şifre üretir ve kayıttan sonra bir kez
+          gösterir.
+        </span>
+      </div>
+    </section>
+  </aside>
+
+  <!-- =======================================================
+       ACTIONS
+       ======================================================= -->
+
+  <div class="form-actions">
+    <a routerLink="/admin/users">
+      İptal
+    </a>
+
+    <button
+      type="submit"
+      [disabled]="
+        admin.isMutating()
+      "
+    >
+      {{
+        admin.isMutating()
+          ? 'Kaydediliyor…'
+          : (
+              isEditMode
+                ? 'Değişiklikleri Kaydet'
+                : 'Kullanıcı Oluştur'
+            )
+      }}
+    </button>
+  </div>
+</form>
+
+<!-- =========================================================
+     GEÇİCİ ŞİFRE MODALI
+     ========================================================= -->
+
+@if (
+  issuedPassword()
+) {
+  <div
+    class="issued-backdrop"
+    role="presentation"
+  >
+    <section
+      class="issued-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="issued-title"
+    >
+      <h2 id="issued-title">
+        Kullanıcı oluşturuldu
+      </h2>
+
+      <p>
+        Aşağıdaki geçici şifreyi kullanıcıya iletin.
+        Bu şifre
+        <strong>yalnızca şimdi</strong>
+        görüntülenir; pencereyi kapattığınızda
+        sunucudan tekrar okunamaz. Kullanıcı ilk
+        girişte kendi şifresini belirlemek zorundadır.
+      </p>
+
+      <code>
+        {{ issuedPassword() }}
+      </code>
+
+      <div class="issued-actions">
+        <button
+          type="button"
+          class="issued-copy-btn"
+          (click)="copyIssued()"
+        >
+          {{
+            copied()
+              ? 'Kopyalandı ✓'
+              : 'Şifreyi Kopyala'
+          }}
+        </button>
+
+        <button
+          type="button"
+          (click)="goToList()"
+        >
+          Listeye dön
+        </button>
+      </div>
+    </section>
+  </div>
+}
+</main>

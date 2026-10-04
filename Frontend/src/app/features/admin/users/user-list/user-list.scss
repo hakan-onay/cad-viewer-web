@@ -1,0 +1,1899 @@
+:host {
+  display: block;
+
+  height: 100dvh;
+  min-height: 100dvh;
+
+  color: var(--cv-text);
+  background: var(--cv-bg);
+
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: #76808e;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+h1 {
+  margin: 6px 0;
+  color: #172033;
+  font-size: 30px;
+}
+
+p {
+  margin: 0;
+  color: #697386;
+  font-size: 10px;
+}
+
+.primary {
+  padding: 11px 15px;
+  color: #fff;
+  background: #252a31;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.company-selector {
+  display: grid;
+
+  grid-template-columns:
+    minmax(320px, 0.9fr)
+    minmax(380px, 1.1fr);
+
+  gap: 16px;
+
+  margin-bottom: 16px;
+  padding: 16px;
+
+  background: #fff;
+  border: 1px solid #dce1e8;
+  border-radius: 13px;
+}
+
+/* =========================================================
+   SOL TARAF
+   ========================================================= */
+
+.company-picker {
+  min-width: 0;
+}
+
+.company-search-label {
+  display: grid;
+  gap: 7px;
+}
+
+.company-search-label > span {
+  color: #76808e;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+}
+
+/* =========================================================
+   ARAMA
+   ========================================================= */
+
+.company-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.company-search svg {
+  position: absolute;
+
+  left: 12px;
+
+  width: 15px;
+  height: 15px;
+
+  color: #8a94a3;
+
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.company-search input {
+  width: 100%;
+  height: 42px;
+
+  padding: 0 12px 0 36px;
+
+  color: #172033;
+  background: #f8fafc;
+
+  border: 1px solid #cfd6df;
+  border-radius: 8px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 10px;
+
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.company-search input::placeholder {
+  color: #9aa3af;
+}
+
+.company-search input:hover {
+  border-color: #aeb7c3;
+}
+
+.company-search input:focus {
+  background: #fff;
+
+  border-color: #6b7280;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(75, 85, 99, 0.08);
+}
+
+.company-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   ŞİRKET LİSTESİ
+   ========================================================= */
+
+.company-results {
+  display: grid;
+  gap: 6px;
+
+  max-height: 220px;
+
+  margin-top: 8px;
+
+  overflow-y: auto;
+}
+
+.company-result {
+  display: grid;
+
+  grid-template-columns:
+    38px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+
+  padding: 7px 9px;
+
+  color: inherit;
+  background: #f8fafc;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 8px;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.company-result:hover {
+  background: #f3f5f7;
+}
+
+.company-result.selected {
+  border-color: #8a94a3;
+}
+
+.company-result.inactive {
+  opacity: 0.7;
+}
+
+/* =========================================================
+   LİSTE LOGOSU
+   ========================================================= */
+
+.company-result-logo {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  overflow: hidden;
+
+  background: #fff;
+
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+}
+
+.company-result-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 4px;
+
+  object-fit: contain;
+}
+
+.company-result-logo.no-logo {
+  color: #8b95a3;
+  background: #eef1f4;
+}
+
+.company-result-logo.no-logo svg {
+  width: 17px;
+  height: 17px;
+
+  stroke-width: 1.8;
+}
+
+/* =========================================================
+   LİSTE ŞİRKET BİLGİSİ
+   ========================================================= */
+
+.company-result-info {
+  min-width: 0;
+}
+
+.company-result-info strong,
+.company-result-info small {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-result-info strong {
+  color: #252a31;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.company-result-info small {
+  margin-top: 3px;
+
+  color: #7a8491;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   LİSTE DURUM
+   ========================================================= */
+
+.company-result-status {
+  padding: 4px 7px;
+
+  color: #166534;
+  background: #dcfce7;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+
+  font-size: 6px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.company-result-status.passive {
+  color: #6b7280;
+  background: #e5e7eb;
+
+  border-color: #d1d5db;
+}
+
+.company-results-empty {
+  padding: 18px;
+
+  color: #7a8491;
+
+  text-align: center;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   SEÇİLEN ŞİRKET
+   ========================================================= */
+
+.selected-company {
+  display: grid;
+
+  grid-template-columns:
+    50px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 10px 12px 10px 14px;
+
+  background: #f7f9fb;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   ŞİRKET BİLGİLERİ
+   ========================================================= */
+
+.selected-company-info {
+  min-width: 0;
+}
+
+.selected-company-info strong,
+.selected-company-info small {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-company-info strong {
+  color: #252a31;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.selected-company-info small {
+  margin-top: 5px;
+
+  color: #7a8491;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   DURUM
+   ========================================================= */
+
+.selected-company b {
+  padding: 5px 8px;
+
+  color: #166534;
+  background: #dcfce7;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+
+  font-size: 7px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.selected-company b.passive {
+  color: #6b7280;
+  background: #e5e7eb;
+
+  border-color: #d1d5db;
+}
+
+/* =========================================================
+   ŞİRKET LOGOSU
+   ========================================================= */
+
+.selected-company-logo {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  overflow: hidden;
+
+  background: #fff;
+
+  border: 1px solid #dce1e8;
+  border-radius: 10px;
+}
+
+.selected-company-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 5px;
+
+  object-fit: contain;
+}
+
+.selected-company-logo.no-logo {
+  color: #8b95a3;
+  background: #eef1f4;
+}
+
+.selected-company-logo.no-logo svg {
+  width: 19px;
+  height: 19px;
+
+  stroke-width: 1.8;
+}
+
+/* =========================================================
+   ŞİRKET SEÇİLMEDİ
+   ========================================================= */
+
+.no-company-selected {
+  display: grid;
+
+  align-content: center;
+
+  min-height: 68px;
+
+  padding: 10px 12px 10px 14px;
+
+  color: #7a8491;
+  background: #f7f9fb;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 10px;
+}
+
+.no-company-selected span,
+.no-company-selected small {
+  display: block;
+}
+
+.no-company-selected span {
+  color: #252a31;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.no-company-selected small {
+  margin-top: 5px;
+
+  color: #7a8491;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   MOBİL
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .company-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .selected-company {
+    grid-template-columns:
+      44px
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .selected-company-logo {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .selected-company {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr);
+  }
+
+  .selected-company b {
+    grid-column: 2;
+
+    justify-self: start;
+  }
+
+  .selected-company-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .company-result {
+    grid-template-columns:
+      36px
+      minmax(0, 1fr);
+  }
+
+  .company-result-status {
+    grid-column: 2;
+
+    justify-self: start;
+  }
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.table-card {
+  overflow: hidden;
+
+  background: #fff;
+
+  border: 1px solid #dce1e8;
+  border-radius: 13px;
+}
+
+.table-title {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 18px;
+
+  border-bottom: 1px solid #e2e7ed;
+}
+
+.table-title-copy {
+  min-width: 0;
+}
+
+.new-user-button {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 10px;
+  color: #ffffff !important;
+  background: var(--cv-accent);
+  border: 1px solid var(--cv-accent);
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 8px;
+  font-weight: 850;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.new-user-button:hover {
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+  transform: translateY(-1px);
+}
+
+.table-title strong,
+.table-title span {
+  display: block;
+}
+
+.table-title strong {
+  color: #252a31;
+
+  font-size: 11px;
+}
+
+.table-title span {
+  margin-top: 3px;
+
+  color: #76808e;
+
+  font-size: 8px;
+}
+
+.table-title a:not(.new-user-button) {
+  color: #3b4149;
+
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.table-title a.new-user-button,
+.table-title a.new-user-button:link,
+.table-title a.new-user-button:visited,
+.table-title a.new-user-button:hover,
+.table-title a.new-user-button:active,
+.table-title a.new-user-button:focus {
+  color: #ffffff !important;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+
+  min-width: 760px;
+
+  border-collapse: collapse;
+}
+
+th {
+  padding: 12px 16px;
+
+  color: #76808e;
+  background: #f6f8fa;
+
+  border-bottom: 1px solid #e2e7ed;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+
+  text-align: left;
+}
+
+td {
+  padding: 13px 16px;
+
+  color: #566171;
+
+  border-bottom: 1px solid #edf0f3;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   USER
+   ========================================================= */
+
+.user-cell {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  color: #fff;
+  background: #4b5563;
+
+  border-radius: 50%;
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.user-cell strong,
+.user-cell span {
+  display: block;
+}
+
+.user-cell strong {
+  color: #252a31;
+
+  font-size: 9px;
+}
+
+.user-cell span {
+  margin-top: 3px;
+
+  color: #7a8491;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   ROL / ŞİFRE
+   ========================================================= */
+
+.role,
+.password-state {
+  padding: 5px 7px;
+
+  color: #4b5563;
+  background: #eef1f4;
+
+  border-radius: 6px;
+
+  font-size: 7px;
+  font-weight: 850;
+}
+
+.password-state.required {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* =========================================================
+   USER STATUS
+   ========================================================= */
+
+.status {
+  padding: 6px 9px;
+
+  color: #166534;
+  background: #dcfce7;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+
+  font-size: 7px;
+  font-weight: 900;
+
+  cursor: pointer;
+}
+
+.status.passive {
+  color: #6b7280;
+  background: #eef0f2;
+
+  border-color: #d7dce2;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 6px;
+}
+
+.actions a,
+.actions button {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  color: var(--cv-text-2, #4b5563);
+  background: var(--cv-surface-2, #f7f9fb);
+
+  border: 1px solid var(--cv-border, #dce1e8);
+  border-radius: 7px;
+
+  text-decoration: none;
+  font: inherit;
+
+  cursor: pointer;
+
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.actions a:hover,
+.actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.actions svg {
+  width: 15px;
+  height: 15px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+.actions .edit-user:hover {
+  color: var(--cv-text, #252a31);
+  background: var(--cv-hover, #eef1f4);
+  border-color: var(--cv-border-strong, #c4cad2);
+}
+
+.actions .password-action {
+  color: var(--cv-warn, #b45309);
+  background: var(--cv-warn-soft, #fffbeb);
+  border-color: var(--cv-warn-line, #fde68a);
+}
+
+.actions .password-action:hover:not(:disabled) {
+  color: #fff;
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.actions .delete {
+  color: var(--cv-danger, #b42318);
+  background: var(--cv-danger-soft, #fff7f6);
+  border-color: var(--cv-danger-line, #fecaca);
+}
+
+.actions .delete:hover:not(:disabled) {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+
+/* =========================================================
+   PASSWORD RESET
+   ========================================================= */
+
+.password-reset-row td {
+  padding: 10px 16px 15px;
+
+  background: #f8fafc;
+}
+
+.password-reset {
+  display: grid;
+
+  grid-template-columns:
+    minmax(220px, 1fr)
+    minmax(180px, 280px)
+    auto
+    auto;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 12px;
+
+  background: #fff;
+
+  border: 1px solid #dce1e8;
+  border-radius: 9px;
+}
+
+.password-reset strong,
+.password-reset small {
+  display: block;
+}
+
+.password-reset strong {
+  color: #252a31;
+
+  font-size: 9px;
+}
+
+.password-reset small {
+  margin-top: 4px;
+
+  color: #7a8491;
+
+  font-size: 8px;
+}
+
+.password-reset input {
+  height: 36px;
+
+  padding: 0 9px;
+
+  border: 1px solid #cfd6df;
+  border-radius: 7px;
+
+  font-size: 9px;
+}
+
+.password-reset button {
+  height: 36px;
+
+  padding: 0 10px;
+
+  color: #4b5563;
+  background: #f7f9fb;
+
+  border: 1px solid #dce1e8;
+  border-radius: 7px;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.password-reset .save-password {
+  color: #fff;
+  background: #344054;
+
+  border-color: #344054;
+}
+
+button:disabled {
+  opacity: 0.5;
+
+  cursor: wait;
+}
+
+.empty {
+  padding: 42px;
+
+  color: #7a8491;
+
+  text-align: center;
+}
+
+/* =========================================================
+   GENEL MOBİL
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .page-head {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .company-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .primary {
+    text-align: center;
+  }
+
+  .password-reset {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   ÜRETİLEN GEÇİCİ ŞİFRE
+   ========================================================= */
+
+.password-issued-row td {
+  padding: 0;
+}
+
+.password-issued {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  background: var(--cv-ok-soft);
+
+  border-top: 1px solid var(--cv-ok-line);
+  border-bottom: 1px solid var(--cv-ok-line);
+}
+
+.issued-copy {
+  flex: 1 1 240px;
+
+  min-width: 0;
+}
+
+.issued-copy strong {
+  display: block;
+
+  color: var(--cv-ok);
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.issued-copy small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--cv-text-2);
+
+  font-size: 11.5px;
+
+  line-height: 1.5;
+}
+
+.issued-value {
+  flex: none;
+
+  padding: 9px 14px;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-ok-line);
+  border-radius: 8px;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+
+  user-select: all;
+}
+
+.password-issued button {
+  flex: none;
+
+  height: 34px;
+
+  padding: 0 14px;
+
+  color: var(--cv-text-2);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.password-issued button:hover {
+  background: var(--cv-hover);
+}
+
+.issued-copy-btn {
+  color: var(--cv-on-accent) !important;
+  background: var(--cv-ok) !important;
+
+  border-color: var(--cv-ok) !important;
+}
+
+.issued-copy-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 720px) {
+  .password-issued {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .issued-value {
+    text-align: center;
+  }
+}
+
+/* Geçici şifre bekleyen hesap net görünsün. */
+
+.password-state.is-temporary {
+  color: var(--cv-warn);
+  background: var(--cv-warn-soft);
+
+  border: 1px solid var(--cv-warn-line);
+  border-radius: 99px;
+
+  padding: 3px 9px;
+
+  font-weight: 700;
+}
+/* =========================================================
+   CAD VIEWER TOPBAR
+   ========================================================= */
+
+.user-list-topbar {
+  position: relative;
+  z-index: 30;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+
+  border-bottom: 1px solid var(--cv-border);
+
+  box-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+.user-list-brand-zone {
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.user-list-brand {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-list-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.user-list-brand-copy {
+  min-width: 0;
+}
+
+.user-list-brand-copy strong,
+.user-list-brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-list-brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.user-list-brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+.user-list-topbar-center {
+  justify-self: center;
+
+  min-width: 0;
+  max-width: min(360px, 34vw);
+
+  text-align: center;
+}
+
+.user-list-topbar-center small,
+.user-list-topbar-center strong {
+  display: block;
+}
+
+.user-list-topbar-center small {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.user-list-topbar-center strong {
+  max-width: 100%;
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-list-topbar-spacer {
+  justify-self: end;
+
+  width: 1px;
+  height: 1px;
+}
+
+.user-list-page {
+  height: calc(100dvh - 64px);
+
+  padding: 24px 26px 40px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--cv-bg);
+}
+
+
+
+
+/* =========================================================
+   CAD VIEWER TOPBAR RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .user-list-topbar {
+    gap: 10px;
+    padding: 0 12px 0 68px;
+  }
+
+  .user-list-page {
+    padding: 22px 18px 36px;
+  }
+}
+
+@media (max-width: 800px) {
+  .user-list-topbar {
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .user-list-topbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding: 7px 10px 7px 60px;
+  }
+
+  .user-list-page {
+    height: calc(100dvh - 58px);
+
+    padding: 18px 12px 28px;
+  }
+
+  .user-list-brand {
+    grid-template-columns: 40px;
+    gap: 0;
+  }
+
+  .user-list-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .user-list-brand-copy,
+  .user-list-topbar-center,
+  .user-list-topbar-spacer {
+    display: none;
+  }
+
+  .user-list-primary {
+    min-height: 38px;
+    padding-inline: 10px;
+
+    font-size: 9.5px;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .user-list-brand {
+    grid-template-columns: 36px;
+  }
+
+  .user-list-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* =========================================================
+   USER CONFIRM DIALOG
+   ========================================================= */
+
+.user-confirm-backdrop {
+  position: fixed;
+  z-index: 2400;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+
+  animation: user-confirm-backdrop-in 0.15s ease-out;
+}
+
+.user-confirm-dialog {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+
+  width: min(500px, 100%);
+  padding: 21px;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 16px;
+
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.42);
+
+  animation: user-confirm-dialog-in 0.18s ease-out;
+}
+
+.user-confirm-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+}
+
+.user-confirm-icon.status-icon,
+.user-confirm-icon.delete-icon {
+  color: var(--cv-danger, #b42318);
+  background: var(--cv-danger-soft, #fff4f2);
+  border: 1px solid var(--cv-danger-line, #fecdca);
+}
+
+.user-confirm-icon.status-icon.activate {
+  color: var(--cv-ok, #067647);
+  background: var(--cv-ok-soft, #ecfdf3);
+  border-color: var(--cv-ok-line, #abefc6);
+}
+
+.user-confirm-icon svg {
+  width: 21px;
+  height: 21px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.user-confirm-copy {
+  min-width: 0;
+}
+
+.user-confirm-copy > span {
+  display: block;
+
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+}
+
+.user-confirm-copy h2 {
+  margin: 5px 0 7px;
+
+  color: var(--cv-text);
+
+  font-size: 17px;
+}
+
+.user-confirm-copy p {
+  margin: 0;
+
+  color: var(--cv-text-2);
+
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.user-confirm-copy p strong {
+  color: var(--cv-text);
+}
+
+.user-confirm-actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+
+  padding-top: 4px;
+}
+
+.user-confirm-actions button {
+  min-height: 36px;
+  padding: 0 13px;
+
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 9px;
+  font-weight: 850;
+
+  cursor: pointer;
+}
+
+.user-confirm-actions .cancel {
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+}
+
+.user-confirm-actions .cancel:hover:not(:disabled) {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.user-confirm-actions .confirm {
+  color: #fff;
+  background: #b42318;
+
+  border: 1px solid #b42318;
+}
+
+.user-confirm-actions .status-confirm.activate {
+  background: #067647;
+  border-color: #067647;
+}
+
+
+/* =========================================================
+   APP TOAST
+   ========================================================= */
+
+.app-toast-wrap {
+  position: fixed;
+  z-index: 3000;
+  right: 18px;
+  bottom: 18px;
+
+  width: min(390px, calc(100vw - 32px));
+
+  pointer-events: none;
+}
+
+.app-toast {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 10px;
+
+  min-height: 72px;
+  padding: 13px 12px 15px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 14px;
+
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+
+  pointer-events: auto;
+
+  animation: user-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-toast .toast-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.app-toast .toast-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.app-toast .toast-copy strong,
+.app-toast .toast-copy span {
+  display: block;
+}
+
+.app-toast .toast-copy strong {
+  color: var(--cv-text);
+
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-toast .toast-copy span {
+  margin-top: 4px;
+
+  color: var(--cv-text-2);
+
+  font-size: 11.5px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.app-toast .toast-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  color: var(--cv-muted);
+  background: transparent;
+
+  border: 0;
+  border-radius: 8px;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.app-toast .toast-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.app-toast .toast-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 3px;
+
+  transform-origin: left center;
+
+  animation: user-toast-timer 5s linear forwards;
+}
+
+.app-toast.toast-success {
+  border-color: var(--cv-ok-line);
+}
+
+.app-toast.toast-success .toast-icon {
+  color: var(--cv-ok);
+  background: var(--cv-ok-soft);
+}
+
+.app-toast.toast-success .toast-timer {
+  background: var(--cv-ok);
+}
+
+.app-toast.toast-warning .toast-icon {
+  color: var(--cv-warn);
+  background: var(--cv-warn-soft);
+}
+
+.app-toast.toast-warning .toast-timer {
+  background: var(--cv-warn);
+}
+
+.app-toast.toast-error {
+  border-color: var(--cv-danger-line);
+}
+
+.app-toast.toast-error .toast-icon {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+}
+
+.app-toast.toast-error .toast-timer {
+  background: var(--cv-danger);
+}
+
+.app-toast.toast-info .toast-icon {
+  color: var(--cv-accent);
+  background: var(--cv-surface-2);
+}
+
+.app-toast.toast-info .toast-timer {
+  background: var(--cv-accent);
+}
+
+@keyframes user-confirm-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes user-confirm-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes user-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes user-toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .app-toast-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+
+    width: auto;
+  }
+
+  .user-confirm-dialog {
+    grid-template-columns: 40px minmax(0, 1fr);
+
+    padding: 17px;
+  }
+
+  .user-confirm-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .user-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .user-confirm-actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-confirm-backdrop,
+  .user-confirm-dialog,
+  .app-toast,
+  .app-toast .toast-timer {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   READABILITY / TYPOGRAPHY UPDATE
+   Kullanıcı listesini Şirket listesi ile aynı okunabilirlik
+   seviyesine getirir.
+   ========================================================= */
+
+.user-list-page .eyebrow {
+  font-size: 10px;
+}
+
+.user-list-page h1 {
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+.user-list-page .company-search-label > span {
+  font-size: 10px;
+}
+
+.user-list-page .company-search input {
+  font-size: 12px;
+}
+
+.user-list-page .company-result-info strong {
+  font-size: 11.5px;
+}
+
+.user-list-page .company-result-info small {
+  font-size: 10px;
+}
+
+.user-list-page .company-result-status {
+  font-size: 8.5px;
+}
+
+.user-list-page .company-results-empty {
+  font-size: 10.5px;
+}
+
+.user-list-page .selected-company-info strong {
+  font-size: 12.5px;
+}
+
+.user-list-page .selected-company-info small {
+  font-size: 10.5px;
+}
+
+.user-list-page .selected-company > b {
+  font-size: 9px;
+}
+
+.user-list-page .no-company-selected > span {
+  font-size: 12px;
+}
+
+.user-list-page .no-company-selected > small {
+  font-size: 10.5px;
+}
+
+.user-list-page .table-title-copy strong {
+  font-size: 13px;
+}
+
+.user-list-page .table-title-copy span {
+  font-size: 10.5px;
+}
+
+.user-list-page .table-title .new-user-button {
+  font-size: 10.5px;
+}
+
+.user-list-page th {
+  font-size: 10.5px;
+}
+
+.user-list-page td {
+  font-size: 11.5px;
+}
+
+.user-list-page .avatar {
+  font-size: 10.5px;
+}
+
+.user-list-page .user-cell strong {
+  font-size: 12px;
+}
+
+.user-list-page .user-cell span {
+  font-size: 10.5px;
+}
+
+.user-list-page .role,
+.user-list-page .password-state {
+  font-size: 9.5px;
+}
+
+.user-list-page .status {
+  font-size: 9.5px;
+}
+
+.user-list-page .empty {
+  font-size: 12px;
+}
+
+.user-list-page .password-reset strong,
+.user-list-page .password-issued strong {
+  font-size: 12px;
+}
+
+.user-list-page .password-reset small,
+.user-list-page .password-issued small {
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.user-list-page .password-reset input {
+  font-size: 11.5px;
+}
+
+.user-list-page .password-reset button,
+.user-list-page .password-issued button {
+  font-size: 10.5px;
+}
+
+.user-confirm-copy > span {
+  font-size: 10px;
+}
+
+.user-confirm-copy h2 {
+  font-size: 20px;
+}
+
+.user-confirm-copy p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.user-confirm-actions button {
+  font-size: 11px;
+}
+
+@media (max-width: 720px) {
+  .user-list-page h1 {
+    font-size: 30px;
+  }
+
+  .user-list-page th {
+    font-size: 10px;
+  }
+
+  .user-list-page td {
+    font-size: 11px;
+  }
+}

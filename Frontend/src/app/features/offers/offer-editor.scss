@@ -1,0 +1,2638 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  color: var(--cv-text);
+  background: var(--cv-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.editor-page {
+  width: 100%;
+  height: 100dvh;
+  padding-left: 0;
+  overflow: hidden;
+  background: var(--cv-bg);
+}
+
+.editor-topbar {
+  position: relative;
+  z-index: 40;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+
+  border-bottom: 1px solid var(--cv-border);
+
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+.brand-zone {
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.brand-zone > a.brand {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-zone .app-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-copy strong,
+.brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+.document-title {
+  min-width: 0;
+
+  text-align: center;
+}
+
+.document-title small {
+  display: block;
+
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 10px;
+}
+
+.document-title strong {
+  display: block;
+
+  margin-top: 4px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 13px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.top-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  line-height: 1;
+  text-align: center;
+}
+
+.top-actions a,
+.top-actions button,
+.material-heading button {
+  min-height: 36px;
+  padding: 0 12px;
+
+  color: var(--cv-text-2);
+  text-decoration: none;
+
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-border);
+  border-radius: 9px;
+
+  font: inherit;
+  font-size: 9px;
+  font-weight: 850;
+
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.top-actions a:hover,
+.top-actions button:hover:not(:disabled),
+.material-heading button:hover:not(:disabled) {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.top-actions .save-button,
+.material-heading .add-row {
+  color: #fff;
+  background: var(--cv-accent);
+  border-color: var(--cv-accent);
+}
+
+.top-actions .save-button:hover:not(:disabled),
+.material-heading .add-row:hover:not(:disabled) {
+  color: #fff;
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+}
+
+.top-actions button:disabled,
+.material-heading button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* =========================================================
+   MAIN WORKSPACE
+   ========================================================= */
+
+.editor-shell {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 64px);
+  min-width: 0;
+  min-height: 0;
+
+  /* Header ile teklif içeriği birbirine yapışmasın. */
+  padding-top: 12px;
+
+  overflow: hidden;
+  background: var(--cv-bg);
+}
+
+.material-workspace {
+  display: grid;
+  /*
+   * Toplam panelleri açıkken tablo yüksekliğinin bozulmaması için
+   * toplam özeti kendine ait satırda tutulur.
+   */
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  background: var(--cv-bg);
+}
+
+/* =========================================================
+   OFFER INFO - LISTENİN ÜSTÜNDE
+   ========================================================= */
+
+.offer-meta-bar {
+  position: relative;
+  z-index: 32;
+
+  padding: 9px 14px 10px;
+
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.offer-meta-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(170px, 1.15fr)
+    minmax(170px, 1fr)
+    minmax(220px, 1.35fr)
+    138px
+    82px
+    minmax(170px, 1fr);
+  gap: 9px;
+  align-items: end;
+
+  width: 100%;
+}
+
+.meta-field {
+  display: block;
+  min-width: 0;
+}
+
+.meta-field > span {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--cv-muted);
+  font-size: 7.5px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+}
+
+.meta-field input {
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  padding: 0 9px;
+
+  color: var(--cv-text);
+  background: var(--cv-input);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 9.5px;
+
+  outline: 0;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.meta-field input:hover {
+  border-color: var(--cv-border-strong);
+}
+
+.meta-field input:focus {
+  background: var(--cv-surface);
+  border-color: var(--cv-accent);
+  box-shadow: var(--cv-ring);
+}
+
+.meta-field input::placeholder {
+  color: var(--cv-faint);
+}
+
+/* KDV için miktar alanıyla aynı görünür artır / azalt okları. */
+.meta-vat .vat-stepper {
+  position: relative;
+  width: 100%;
+  height: 34px;
+}
+
+.meta-vat .vat-input {
+  width: 100%;
+  height: 34px;
+  padding-right: 36px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.meta-vat .vat-input::-webkit-inner-spin-button,
+.meta-vat .vat-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* =========================================================
+   LIST HEADER
+   ========================================================= */
+
+.material-heading {
+  position: relative;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  min-height: 64px;
+  padding: 10px 14px;
+
+  background: var(--cv-surface-2);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.material-heading > div:first-child {
+  min-width: 0;
+}
+
+.material-heading > div:first-child > span {
+  color: var(--cv-muted);
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.material-heading h1 {
+  margin: 3px 0 0;
+  color: var(--cv-text);
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.material-heading p {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: var(--cv-muted);
+  font-size: 8.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.material-heading > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* =========================================================
+   TABLE TOOLBAR
+   ========================================================= */
+
+.table-toolbar {
+  position: relative;
+  z-index: 25;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 7px 12px;
+  min-height: 42px;
+  padding: 5px 10px;
+
+  color: var(--cv-muted);
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+
+  font-size: 8px;
+}
+
+.selection-tools,
+.sum-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.selection-tools > span {
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.selection-tools strong {
+  color: var(--cv-text);
+}
+
+.table-toolbar button {
+  min-height: 29px;
+  padding: 0 9px;
+
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 8px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.table-toolbar button:hover:not(:disabled) {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.table-toolbar button.active,
+.sum-tools.mode-active > button:first-child {
+  color: #fff;
+  background: var(--cv-accent);
+  border-color: var(--cv-accent);
+}
+
+.table-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.sum-tools > span {
+  min-width: 130px;
+  padding: 6px 8px;
+
+  overflow: hidden;
+  color: var(--cv-muted);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 7px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sum-tools > span.ready {
+  color: var(--cv-text);
+}
+
+
+/* =========================================================
+   TOPLAM ARAÇLARI / ÖZETLER
+   Hücre, satır ve sütun toplamlarını daha okunabilir gösterir.
+   Hesaplama mantığına dokunmaz; yalnızca görünümü düzenler.
+   ========================================================= */
+
+/* Grid yerleşimini toplam paneli açık/kapalı durumunda sabit tut. */
+.offer-meta-bar {
+  grid-row: 1;
+}
+
+.material-heading {
+  grid-row: 2;
+}
+
+.table-toolbar {
+  grid-row: 3;
+}
+
+.aggregate-summary {
+  grid-row: 4;
+}
+
+.material-table-wrap {
+  grid-row: 5;
+}
+
+.offer-footer {
+  grid-row: 6;
+}
+
+.aggregate-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.aggregate-tools button,
+.sum-tools > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  white-space: nowrap;
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Hücre toplamı sonucu artık küçük ve kesilmiş bir pill değil. */
+.sum-tools > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  min-width: 205px;
+  max-width: 320px;
+  min-height: 29px;
+  padding: 5px 9px;
+
+  overflow: visible;
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 7px;
+
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.sum-tools > span.ready {
+  color: var(--cv-text);
+  background: var(--cv-accent-soft);
+  border-color: var(--cv-accent-line);
+}
+
+.sum-tools > span strong {
+  flex: 0 0 auto;
+  color: var(--cv-text);
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Satır / sütun toplam paneli. */
+.aggregate-summary {
+  display: grid;
+  align-items: stretch;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 7px 10px;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.row-summary {
+  grid-template-columns:
+    minmax(115px, 0.7fr)
+    repeat(2, minmax(165px, 1fr))
+    minmax(185px, 1.12fr);
+}
+
+.column-summary {
+  grid-template-columns:
+    minmax(190px, 1.35fr)
+    repeat(4, minmax(135px, 1fr))
+    minmax(155px, 1.08fr);
+}
+
+.aggregate-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 10px;
+
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-border);
+  border-radius: 8px;
+}
+
+.aggregate-summary > div > span {
+  min-width: 0;
+  color: var(--cv-muted);
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.aggregate-summary > div > strong {
+  flex: 0 0 auto;
+  color: var(--cv-text);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.aggregate-summary .aggregate-grand {
+  background: var(--cv-accent-soft);
+  border-color: var(--cv-accent-line);
+}
+
+.aggregate-summary .aggregate-grand > span {
+  color: var(--cv-text-2);
+}
+
+.aggregate-summary .aggregate-grand > strong {
+  color: var(--cv-text);
+  font-size: 12px;
+}
+
+.column-summary .quantity-summary > strong {
+  max-width: 72%;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.material-table-wrap {
+  min-width: 0;
+  min-height: 0;
+
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+
+  background: var(--cv-bg);
+}
+
+table {
+  width: 100%;
+  min-width: 1200px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.select-column {
+  width: 34px;
+}
+
+.order-column {
+  width: 40px;
+}
+
+.description-column {
+  width: 250px;
+}
+
+.unit-column {
+  width: 80px;
+}
+
+.quantity-column {
+  width: 112px;
+}
+
+.brand-column {
+  width: 110px;
+}
+
+.price-column {
+  width: 102px;
+}
+
+.total-column {
+  width: 110px;
+}
+
+.action-column {
+  width: 64px;
+}
+
+th {
+  position: sticky;
+  z-index: 12;
+  top: 0;
+
+  height: 42px;
+  padding: 7px 6px;
+
+  color: var(--cv-muted);
+  text-align: left;
+  vertical-align: middle;
+
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+
+  font-size: 7.5px;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+td {
+  position: relative;
+  height: 44px;
+  padding: 4px 5px;
+
+  color: var(--cv-text-2);
+  border-bottom: 1px solid var(--cv-border);
+
+  font-size: 8.5px;
+  vertical-align: middle;
+}
+
+tbody tr {
+  background: var(--cv-surface);
+  transition: background-color 0.12s ease;
+}
+
+tbody tr:hover {
+  background: var(--cv-hover);
+}
+
+.row-unselected {
+  opacity: 0.58;
+}
+
+.checkbox-cell,
+.order-cell {
+  text-align: center;
+}
+
+.checkbox-cell input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--cv-accent);
+  cursor: pointer;
+}
+
+.numeric-cell.selection-mode {
+  cursor: cell;
+  outline: 1px dashed var(--cv-border-strong);
+  outline-offset: -2px;
+}
+
+.numeric-cell.cell-selected {
+  background: var(--cv-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--cv-accent-line);
+}
+
+.money-cell {
+  color: var(--cv-text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row-total {
+  color: var(--cv-text);
+  font-weight: 850;
+}
+
+td input:not([type="checkbox"]),
+td select {
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  padding: 0 7px;
+
+  color: var(--cv-text);
+  background: var(--cv-input);
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font: inherit;
+  font-size: 8.5px;
+
+  outline: 0;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+td input:hover,
+td select:hover {
+  border-color: var(--cv-border);
+}
+
+td input:focus,
+td select:focus {
+  background: var(--cv-surface);
+  border-color: var(--cv-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-accent) 16%, transparent);
+}
+
+td input[readonly] {
+  cursor: cell;
+}
+
+/* =========================================================
+   MİKTAR SPINNER
+   ADET / TAKIM / PAKET = 1
+   METRE / KG / M² / M³ / LİTRE = 0.01
+   ========================================================= */
+
+.quantity-stepper {
+  position: relative;
+  width: 100%;
+  min-width: 100px;
+  height: 34px;
+}
+
+.quantity-stepper .quantity-input {
+  width: 100%;
+  height: 34px;
+  padding-right: 36px !important;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Tarayıcının soluk native spinner'ını gizle; görünür özel okları kullan. */
+.quantity-stepper .quantity-input::-webkit-inner-spin-button,
+.quantity-stepper .quantity-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.quantity-stepper-buttons {
+  position: absolute;
+  z-index: 5;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+
+  width: 31px;
+  overflow: hidden;
+
+  background: var(--cv-surface-2);
+  border-left: 1px solid var(--cv-border-strong);
+  border-radius: 0 5px 5px 0;
+
+  pointer-events: auto;
+}
+
+.quantity-stepper-buttons button {
+  display: grid !important;
+  place-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 15px;
+  height: auto !important;
+  padding: 0 !important;
+
+  color: var(--cv-text);
+  background: var(--cv-surface-3);
+  border: 0;
+  border-radius: 0;
+
+  cursor: pointer;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.quantity-stepper-buttons button + button {
+  border-top: 1px solid var(--cv-border-strong);
+}
+
+.quantity-stepper-buttons button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--cv-hover);
+}
+
+.quantity-stepper-buttons button:active:not(:disabled) {
+  background: var(--cv-border-strong);
+}
+
+.quantity-stepper-buttons button:disabled {
+  color: var(--cv-faint);
+  cursor: not-allowed;
+  opacity: 0.48 !important;
+}
+
+.quantity-stepper-buttons svg {
+  display: block !important;
+  width: 12px;
+  height: 8px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+.description-cell {
+  min-width: 230px;
+}
+
+/* =========================================================
+   MATERIAL AUTOCOMPLETE
+   ========================================================= */
+
+.suggestions {
+  position: absolute;
+  z-index: 40;
+  top: 40px;
+  left: 5px;
+
+  display: grid;
+
+  width: calc(100% - 10px);
+  max-height: 250px;
+  padding: 5px;
+
+  overflow: auto;
+
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 8px;
+
+  box-shadow: var(--cv-shadow-lg);
+}
+
+.suggestions button {
+  padding: 7px;
+
+  color: var(--cv-text);
+  text-align: left;
+
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+
+
+/* Klavye ile ↑ / ↓ seçilen malzeme önerisi */
+.suggestions .catalog-suggestion.keyboard-active {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  box-shadow: inset 0 0 0 1px var(--cv-border-strong);
+}
+
+.suggestions .catalog-suggestion.keyboard-active strong {
+  color: var(--cv-text);
+}
+
+.suggestions button:hover {
+  background: var(--cv-hover);
+}
+
+.suggestions strong,
+.suggestions small {
+  display: block;
+}
+
+.suggestions strong {
+  font-size: 8.5px;
+}
+
+.suggestions small {
+  margin-top: 2px;
+  color: var(--cv-muted);
+  font-size: 7px;
+}
+
+.suggestions .add-catalog {
+  margin-top: 3px;
+  padding-top: 8px;
+
+  color: var(--cv-accent);
+  border-top: 1px solid var(--cv-border);
+
+  font-size: 7.5px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   ROW ACTIONS
+   ========================================================= */
+
+.row-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.row-tools button {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+  padding: 0;
+
+  color: var(--cv-muted);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 6px;
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.row-tools button:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.row-tools button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.row-tools .row-edit-button:hover {
+  color: #ffffff;
+  background: #3f4650;
+  border-color: #737b86;
+}
+
+.row-tools .row-delete-button {
+  color: #fda4af;
+}
+
+.row-tools .row-delete-button:hover {
+  color: #ffffff;
+  background: #b42318;
+  border-color: #d92d20;
+}
+
+/* =========================================================
+   NEW ROW FOOTER
+   ========================================================= */
+
+.add-row-footer td {
+  height: auto;
+  padding: 9px 10px 12px;
+  background: var(--cv-bg);
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.table-add-row-button {
+  position: relative;
+  left: auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: auto;
+  min-width: 96px;
+  height: 31px;
+  min-height: 31px;
+  padding: 0 11px;
+
+  color: #fff;
+  background: var(--cv-accent);
+  border: 1px solid var(--cv-accent);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.table-add-row-button:hover {
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+}
+
+.table-add-row-button:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   EMPTY TABLE
+   ========================================================= */
+
+.empty-row {
+  height: 190px;
+  color: var(--cv-muted);
+  text-align: center;
+  background: var(--cv-bg);
+}
+
+.empty-row strong {
+  display: block;
+  color: var(--cv-text);
+}
+
+.empty-row button {
+  margin-top: 10px;
+  padding: 8px 11px;
+
+  color: #fff;
+  background: var(--cv-accent);
+
+  border: 0;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 8px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.empty-row button:hover {
+  background: var(--cv-accent-hover);
+}
+
+/* =========================================================
+   COMPACT FOOTER
+   ========================================================= */
+
+.offer-footer {
+  position: relative;
+  z-index: 20;
+
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 64px;
+  padding: 7px 10px;
+
+  background: var(--cv-surface);
+  border-top: 1px solid var(--cv-border);
+}
+
+.offer-footer > label {
+  min-width: 0;
+}
+
+.offer-footer label > span {
+  display: block;
+  margin-bottom: 3px;
+
+  color: var(--cv-muted);
+  font-size: 7px;
+  font-weight: 750;
+}
+
+.offer-footer textarea {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  min-height: 42px;
+  max-height: 140px;
+  padding: 6px 8px;
+
+  color: var(--cv-text);
+  resize: none;
+  overflow-y: auto;
+  field-sizing: content;
+
+  background: var(--cv-input);
+  border: 1px solid var(--cv-border);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 8.5px;
+
+  outline: 0;
+}
+
+.offer-footer textarea:focus {
+  border-color: var(--cv-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-accent) 15%, transparent);
+}
+
+.sponsor-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  max-width: 220px;
+  min-height: 32px;
+
+  overflow-x: auto;
+}
+
+.sponsor-preview:empty {
+  display: none;
+}
+
+.sponsor-preview img {
+  flex: none;
+
+  width: 56px;
+  height: 26px;
+  padding: 2px;
+
+  object-fit: contain;
+
+  background: #fff;
+  border: 1px solid var(--cv-border);
+  border-radius: 5px;
+}
+
+.totals {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+}
+
+.totals span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 88px;
+  min-height: 48px;
+  padding: 6px 8px;
+
+  color: var(--cv-muted);
+  background: var(--cv-surface-2);
+
+  font-size: 6.5px;
+}
+
+.totals strong {
+  display: block;
+  margin-top: 4px;
+
+  color: var(--cv-text);
+
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.totals .grand {
+  color: #fff;
+  background: var(--cv-accent);
+}
+
+.totals .grand strong {
+  color: #fff;
+}
+
+/* =========================================================
+   LOADING / TOAST
+   ========================================================= */
+
+.editor-loading {
+  display: grid;
+  place-items: center;
+
+  height: calc(100dvh - 68px);
+
+  color: var(--cv-muted);
+}
+
+/* =========================================================
+   APP TOAST
+   Topbar ve Offer Editor aynı uyarı yapısını kullanır.
+   Sağ altta görünür, 5 saniye sonra otomatik kaybolur.
+   ========================================================= */
+
+.app-toast-wrap {
+  position: fixed;
+  z-index: 2500;
+  right: 18px;
+  bottom: 18px;
+  width: min(390px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.app-toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 10px;
+  min-height: 72px;
+  padding: 13px 12px 15px;
+  overflow: hidden;
+  color: var(--cv-text);
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--cv-shadow-lg);
+  pointer-events: auto;
+  animation: app-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-toast .toast-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.app-toast .toast-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.app-toast .toast-copy strong,
+.app-toast .toast-copy span {
+  display: block;
+}
+
+.app-toast .toast-copy strong {
+  color: var(--cv-text);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-toast .toast-copy span {
+  margin-top: 4px;
+  color: var(--cv-text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.app-toast .toast-close {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  color: var(--cv-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-size: 18px !important;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.app-toast .toast-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.app-toast .toast-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  transform-origin: left center;
+  animation: app-toast-timer 5s linear forwards;
+}
+
+.app-toast.toast-success {
+  border-color: var(--cv-ok-line);
+}
+
+.app-toast.toast-success .toast-icon {
+  color: var(--cv-ok);
+  background: var(--cv-ok-soft);
+}
+
+.app-toast.toast-success .toast-timer {
+  background: var(--cv-ok);
+}
+
+.app-toast.toast-warning {
+  border-color: color-mix(
+    in srgb,
+    var(--cv-warn) 40%,
+    var(--cv-border)
+  );
+}
+
+.app-toast.toast-warning .toast-icon {
+  color: var(--cv-warn);
+  background: color-mix(
+    in srgb,
+    var(--cv-warn) 13%,
+    var(--cv-surface)
+  );
+}
+
+.app-toast.toast-warning .toast-timer {
+  background: var(--cv-warn);
+}
+
+.app-toast.toast-error {
+  border-color: var(--cv-danger-line);
+}
+
+.app-toast.toast-error .toast-icon {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+}
+
+.app-toast.toast-error .toast-timer {
+  background: var(--cv-danger);
+}
+
+.app-toast.toast-info {
+  border-color: var(--cv-accent-line);
+}
+
+.app-toast.toast-info .toast-icon {
+  color: var(--cv-accent);
+  background: var(--cv-accent-soft);
+}
+
+.app-toast.toast-info .toast-timer {
+  background: var(--cv-accent);
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes app-toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .app-toast-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+  }
+
+  .app-toast {
+    grid-template-columns: 32px minmax(0, 1fr) 30px;
+    min-height: 68px;
+    border-radius: 13px;
+  }
+
+  .app-toast .toast-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast {
+    animation: none;
+  }
+
+  .app-toast .toast-timer {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1320px) {
+  .offer-meta-grid {
+    grid-template-columns:
+      minmax(170px, 1fr)
+      minmax(170px, 1fr)
+      minmax(220px, 1.2fr)
+      132px
+      78px;
+  }
+
+  .meta-section {
+    grid-column: 1 / 3;
+  }
+}
+
+@media (max-width: 1080px) {
+  .offer-meta-grid {
+    grid-template-columns:
+      minmax(160px, 1fr)
+      minmax(160px, 1fr)
+      minmax(190px, 1.2fr)
+      128px;
+  }
+
+  .meta-vat {
+    grid-column: auto;
+  }
+
+  .meta-section {
+    grid-column: 1 / 3;
+  }
+
+  .meta-vat {
+    width: 82px;
+  }
+
+  .offer-footer {
+    grid-template-columns: minmax(220px, 1fr) auto;
+  }
+
+  .sponsor-preview {
+    display: none;
+  }
+
+  .totals span {
+    min-width: 82px;
+  }
+}
+
+@media (max-width: 850px) {
+  .editor-topbar {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-left: 60px;
+  }
+
+  .document-title {
+    display: none;
+  }
+
+  .top-actions a {
+    display: none;
+  }
+
+  .offer-meta-bar {
+    padding: 8px 10px;
+  }
+
+  .offer-meta-grid {
+    grid-template-columns: 1fr 1fr 125px 78px;
+    gap: 7px;
+  }
+
+  .meta-address {
+    grid-column: 1 / 3;
+  }
+
+  .meta-section {
+    grid-column: 1 / 3;
+  }
+
+  .material-heading {
+    min-height: 56px;
+    padding: 8px 10px;
+  }
+
+  .material-heading p,
+  .material-heading > div:first-child > span {
+    display: none;
+  }
+
+  .material-heading h1 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .material-heading button {
+    min-height: 32px;
+    padding-inline: 9px;
+  }
+
+  .table-toolbar {
+    min-height: 40px;
+    padding: 5px 8px;
+  }
+
+  .selection-tools > span {
+    display: none;
+  }
+
+  .sum-tools > span {
+    min-width: 0;
+    max-width: 180px;
+  }
+
+  .offer-footer {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .offer-footer textarea {
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .totals {
+    overflow-x: auto;
+  }
+
+  .totals span {
+    min-width: 82px;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand-zone img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-zone small {
+    display: none;
+  }
+
+  .top-actions button {
+    min-height: 34px;
+    padding-inline: 9px;
+    font-size: 8px;
+  }
+
+  .offer-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .meta-address,
+  .meta-section {
+    grid-column: 1 / -1;
+  }
+
+  .meta-date,
+  .meta-vat {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .material-heading > div:last-child button:not(.add-row) {
+    display: none;
+  }
+
+  .table-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .selection-tools,
+  .sum-tools {
+    flex: none;
+  }
+
+  .sum-tools > span {
+    display: inline-flex;
+    min-width: 190px;
+    max-width: 230px;
+  }
+
+  table {
+    min-width: 1120px;
+  }
+}
+
+
+@media (max-width: 1080px) {
+  .row-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .aggregate-summary {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .aggregate-summary > div {
+    flex: 0 0 175px;
+  }
+
+  .column-summary .quantity-summary {
+    flex-basis: 225px;
+  }
+
+  .aggregate-tools button,
+  .sum-tools > button:first-child {
+    min-width: 104px;
+  }
+}
+
+/* =========================================================
+   PDF PREVIEW
+   ========================================================= */
+
+.pdf-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+
+  display: grid;
+  place-items: center;
+
+  padding: 22px;
+
+  background: rgb(15 23 42 / 62%);
+  backdrop-filter: blur(5px);
+}
+
+.pdf-preview-dialog {
+  display: grid;
+  grid-template-rows: 62px minmax(0, 1fr);
+
+  width: min(1180px, 96vw);
+  height: min(900px, 94dvh);
+
+  overflow: hidden;
+
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+
+  box-shadow: 0 30px 80px rgb(0 0 0 / 34%);
+}
+
+.pdf-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 0 16px;
+
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.pdf-preview-title {
+  min-width: 0;
+}
+
+.pdf-preview-title span,
+.pdf-preview-title strong {
+  display: block;
+}
+
+.pdf-preview-title span {
+  color: var(--cv-muted);
+
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+}
+
+.pdf-preview-title strong {
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 11px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.pdf-preview-actions button {
+  height: 34px;
+  padding: 0 12px;
+
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 8.5px;
+  font-weight: 850;
+
+  cursor: pointer;
+}
+
+.pdf-preview-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pdf-preview-close {
+  color: var(--cv-text-2);
+
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-border);
+}
+
+.pdf-preview-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.pdf-preview-save {
+  color: #fff;
+
+  background: var(--cv-accent);
+  border: 1px solid var(--cv-accent);
+}
+
+.pdf-preview-save:hover:not(:disabled) {
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+}
+
+.pdf-preview-content {
+  min-width: 0;
+  min-height: 0;
+
+  padding: 10px;
+
+  overflow: hidden;
+
+  background: #34383e;
+}
+
+.pdf-preview-content iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  .pdf-preview-backdrop {
+    padding: 0;
+  }
+
+  .pdf-preview-dialog {
+    width: 100vw;
+    height: 100dvh;
+
+    border: 0;
+    border-radius: 0;
+  }
+
+  .pdf-preview-header {
+    padding: 0 9px;
+  }
+
+  .pdf-preview-title {
+    max-width: 44%;
+  }
+
+  .pdf-preview-actions {
+    gap: 5px;
+  }
+
+  .pdf-preview-actions button {
+    padding: 0 9px;
+  }
+
+  .pdf-preview-content {
+    padding: 5px;
+  }
+}
+
+
+
+/* =========================================================
+   2026-09-05 OKUNABILIRLIK + AKSIYON YERLESIMI
+   ========================================================= */
+
+/* Genel okunabilirlik: mevcut kompakt yapıyı bozmadan yazıları büyüt. */
+.brand-zone strong {
+  font-size: 14px;
+}
+
+.brand-zone small,
+.document-title small {
+  font-size: 10px;
+}
+
+.document-title strong {
+  font-size: 13px;
+}
+
+.top-actions a,
+.top-actions button,
+.material-heading button {
+  font-size: 11px;
+}
+
+.meta-field > span {
+  font-size: 9.5px;
+}
+
+.meta-field input {
+  font-size: 11px;
+}
+
+.material-heading h1 {
+  font-size: 20px;
+}
+
+.table-toolbar {
+  font-size: 10px;
+}
+
+.table-toolbar button {
+  min-height: 32px;
+  padding-inline: 11px;
+  font-size: 10px;
+}
+
+.aggregate-tools button,
+.sum-tools > button:first-child {
+  font-size: 10px;
+}
+
+.sum-tools > span {
+  font-size: 10px;
+}
+
+.sum-tools > span strong {
+  font-size: 12px;
+}
+
+.aggregate-summary > div > span {
+  font-size: 9.5px;
+}
+
+.aggregate-summary > div > strong {
+  font-size: 12.5px;
+}
+
+.aggregate-summary .aggregate-grand > strong {
+  font-size: 13.5px;
+}
+
+th {
+  font-size: 9.5px;
+}
+
+td,
+td input:not([type="checkbox"]),
+td select {
+  font-size: 10.5px;
+}
+
+.suggestions strong {
+  font-size: 10.5px;
+}
+
+.suggestions small {
+  font-size: 9px;
+}
+
+.suggestions .add-catalog {
+  font-size: 9.5px;
+}
+
+.table-add-row-button,
+.empty-row button {
+  font-size: 10px;
+}
+
+.offer-footer label > span {
+  font-size: 9px;
+}
+
+.offer-footer textarea {
+  font-size: 10.5px;
+}
+
+.totals span {
+  font-size: 8.5px;
+}
+
+.totals strong {
+  font-size: 11.5px;
+}
+
+/* Kaydet / PDF / Excel aynı üst aksiyon grubunda. */
+.heading-save-button {
+  min-width: 104px;
+  color: #fff !important;
+  background: var(--cv-accent) !important;
+  border-color: var(--cv-accent) !important;
+}
+
+.heading-save-button:hover:not(:disabled) {
+  color: #fff !important;
+  background: var(--cv-accent-hover) !important;
+  border-color: var(--cv-accent-hover) !important;
+}
+
+/* PDF / Excel Kaydet butonunun yanında. */
+.export-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.export-tools button,
+.heading-actions .pdf-export-button,
+.heading-actions .excel-export-button {
+  min-width: 82px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.export-tools .pdf-export-button,
+.heading-actions .pdf-export-button {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.export-tools .pdf-export-button:hover:not(:disabled),
+.heading-actions .pdf-export-button:hover:not(:disabled) {
+  color: #fff;
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.export-tools .excel-export-button,
+.heading-actions .excel-export-button {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.export-tools .excel-export-button:hover:not(:disabled),
+.heading-actions .excel-export-button:hover:not(:disabled) {
+  color: #fff;
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.export-tools button:disabled,
+.heading-actions .pdf-export-button:disabled,
+.heading-actions .excel-export-button:disabled {
+  color: #fff;
+}
+
+/* Hücre / Satır / Sütun toplamlarının tamamı sağ köşede. */
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.toolbar-right .sum-tools,
+.toolbar-right .aggregate-tools {
+  flex: 0 0 auto;
+}
+
+/* Açılan toplam özet kartlarını da sağ tarafta tut. */
+.row-summary,
+.column-summary {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.row-summary > div {
+  flex: 0 0 190px;
+  min-width: 165px;
+}
+
+.column-summary > div {
+  flex: 0 0 auto;
+  min-width: 145px;
+}
+
+.column-summary .quantity-summary {
+  min-width: 190px;
+}
+
+/* Alt teklif toplamları sağ köşede. */
+.offer-footer {
+  grid-template-columns: minmax(260px, 1fr) auto;
+}
+
+.totals {
+  justify-self: end;
+  margin-left: auto;
+}
+
+
+@media (max-width: 1080px) {
+  .table-toolbar {
+    align-items: flex-start;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .row-summary,
+  .column-summary {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .offer-footer {
+    grid-template-columns: minmax(220px, 1fr) auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .toolbar-right {
+    width: auto;
+    margin-left: 0;
+  }
+
+  .export-tools,
+  .toolbar-right {
+    flex: none;
+  }
+
+  .offer-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .totals {
+    justify-self: end;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .material-heading > div:last-child button.heading-save-button {
+    display: inline-flex;
+  }
+
+  .export-tools button,
+  .heading-actions .pdf-export-button,
+  .heading-actions .excel-export-button {
+    min-width: 74px;
+  }
+
+  .toolbar-right {
+    margin-left: 0;
+  }
+}
+
+
+/* Kaydet + PDF + Excel üst sağ aksiyon grubu */
+.heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   CAD VIEWER TOPBAR EŞLEŞTİRME
+   Masaüstü ve mobil ölçüler CAD Viewer topbarıyla aynıdır.
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .editor-topbar {
+    gap: 10px;
+    padding: 0 12px 0 68px;
+  }
+}
+
+@media (max-width: 850px) {
+  .editor-topbar {
+    grid-template-columns: 1fr auto;
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .editor-topbar {
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding: 7px 10px 7px 60px;
+  }
+
+  .editor-shell {
+    height: calc(100dvh - 58px);
+    padding-top: 8px;
+  }
+
+  .brand-zone > a.brand {
+    grid-template-columns: 40px;
+    gap: 0;
+  }
+
+  .brand-zone .app-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-zone > a.brand {
+    grid-template-columns: 36px;
+  }
+
+  .brand-zone .app-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* =========================================================
+   2026-09-07 FOOTER YERLESIMI
+   Sol: teklif notu | Orta: toplamlar | Sağ: Kaydet / PDF / Excel
+   ========================================================= */
+
+.offer-footer {
+  grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 1fr);
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 8px;
+  min-height: 76px;
+  padding: 9px 12px;
+}
+
+.offer-footer > label {
+  justify-self: stretch;
+  width: 100%;
+}
+
+.offer-footer .totals {
+  justify-self: center;
+  margin-left: 0;
+  overflow: visible;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 7px;
+  min-width: 0;
+}
+
+.footer-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--cv-border);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.footer-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.footer-actions .heading-save-button {
+  min-width: 104px;
+  color: #fff !important;
+  background: var(--cv-accent) !important;
+  border-color: var(--cv-accent) !important;
+}
+
+.footer-actions .heading-save-button:hover:not(:disabled) {
+  color: #fff !important;
+  background: var(--cv-accent-hover) !important;
+  border-color: var(--cv-accent-hover) !important;
+}
+
+.footer-actions .pdf-export-button {
+  color: #fff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.footer-actions .pdf-export-button:hover:not(:disabled) {
+  color: #fff;
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.footer-actions .excel-export-button {
+  color: #fff;
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.footer-actions .excel-export-button:hover:not(:disabled) {
+  color: #fff;
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.footer-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+/* Başlıktaki aksiyon alanı artık kullanılmıyor. */
+.material-heading .heading-actions {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .offer-footer {
+    grid-template-columns: minmax(220px, 1fr) auto minmax(250px, 1fr);
+    column-gap: 12px;
+  }
+
+  .footer-actions button {
+    min-width: 76px;
+    padding-inline: 11px;
+  }
+
+  .footer-actions .heading-save-button {
+    min-width: 94px;
+  }
+}
+
+@media (max-width: 900px) {
+  .offer-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .offer-footer > label {
+    grid-column: 1 / -1;
+  }
+
+  .offer-footer .totals {
+    justify-self: start;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .footer-actions {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 620px) {
+  .offer-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-footer > label,
+  .offer-footer .totals,
+  .footer-actions {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .offer-footer .totals {
+    justify-self: stretch;
+  }
+
+  .totals span {
+    flex: 1 0 92px;
+  }
+
+  .footer-actions {
+    justify-self: stretch;
+  }
+
+  .footer-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* =========================================================
+   2026-09-07 TOOLBAR / FOOTER SON YERLEŞİM
+   Sol: seçim araçları
+   Tam orta: Hücre / Satır / Sütun toplamları
+   Sağ: Kaydet / PDF / Excel
+   Alt: teklif notu + parasal toplamlar
+   ========================================================= */
+
+.table-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 14px;
+  width: 100%;
+}
+
+.selection-tools {
+  justify-self: start;
+}
+
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.toolbar-center .sum-tools,
+.toolbar-center .aggregate-tools {
+  flex: 0 0 auto;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 7px;
+  min-width: 0;
+}
+
+.toolbar-actions button {
+  min-height: 32px;
+  padding-inline: 12px;
+}
+
+.toolbar-actions .heading-save-button {
+  min-width: 96px;
+}
+
+.toolbar-actions .pdf-export-button,
+.toolbar-actions .excel-export-button {
+  min-width: 76px;
+}
+
+.offer-footer {
+  grid-template-columns: minmax(280px, 1fr) auto;
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 8px;
+  min-height: 64px;
+  padding: 7px 10px;
+}
+
+.offer-footer > label {
+  justify-self: stretch;
+  width: 100%;
+}
+
+.offer-footer .totals {
+  justify-self: end;
+  margin-left: auto;
+  overflow: visible;
+}
+
+@media (max-width: 1180px) {
+  .table-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .selection-tools {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .toolbar-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .toolbar-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .offer-footer {
+    grid-template-columns: minmax(220px, 1fr) auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .table-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-tools,
+  .toolbar-center,
+  .toolbar-actions {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .selection-tools {
+    grid-row: 1;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .toolbar-center {
+    grid-row: 2;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .toolbar-actions {
+    grid-row: 3;
+    justify-content: flex-end;
+  }
+
+  .offer-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-footer .totals {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .toolbar-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+

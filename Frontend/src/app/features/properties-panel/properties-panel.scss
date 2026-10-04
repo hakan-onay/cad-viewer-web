@@ -1,0 +1,274 @@
+:host {
+  display: block;
+
+  width: 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+:host(.is-open) {
+  width: 100%;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.properties-panel {
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border-left: 1px solid var(--cv-border);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateX(100%);
+
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease,
+    visibility 0s linear 240ms;
+}
+
+:host(.is-open) .properties-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateX(0);
+
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease,
+    visibility 0s;
+}
+
+.panel-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-height: 68px;
+  padding: 0 14px 0 18px;
+
+  background: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.panel-header > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.panel-header span {
+  color: #9f9f9f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.panel-header h2 {
+  margin: 5px 0 0;
+  color: #fff;
+  font-size: 15px;
+}
+
+.panel-close {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  color: #e7e7e7;
+  background: #252525;
+
+  border: 1px solid #414141;
+  border-radius: 8px;
+
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.panel-close:hover {
+  color: #fff;
+  background: #343434;
+}
+
+.panel-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.selected-entity {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+
+  margin: 14px;
+  padding: 12px;
+
+  background: #202020;
+  border: 1px solid #373737;
+  border-radius: 8px;
+}
+
+.entity-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.entity-title {
+  min-width: 0;
+}
+
+.entity-title span,
+.entity-title strong,
+.entity-title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entity-title span {
+  color: #9d9d9d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.entity-title strong {
+  margin-top: 4px;
+  color: #fff;
+  font-size: 11px;
+}
+
+.entity-title small {
+  margin-top: 4px;
+  color: #aaa;
+  font-size: 9px;
+}
+
+.property-group {
+  padding: 15px 16px;
+  border-top: 1px solid #343434;
+}
+
+.property-group h3 {
+  margin: 0 0 10px;
+  color: #9f9f9f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.property-row {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+
+  min-height: 36px;
+
+  border-bottom: 1px solid rgb(52 52 52 / 68%);
+  font-size: 10px;
+}
+
+.property-row > span {
+  color: #aaa;
+}
+
+.property-row strong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+
+  min-width: 0;
+
+  color: #f0f0f0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.property-row i {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* <=1180: parent keeps 0px property track; panel overlays from the right. */
+@media (max-width: 1180px) {
+  :host,
+  :host(.is-open) {
+    position: absolute;
+    z-index: 70;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 0;
+    overflow: visible;
+  }
+
+  .properties-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: min(320px, 86vw);
+
+    box-shadow: -20px 0 55px rgb(0 0 0 / 42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .properties-panel {
+    transition-duration: 1ms;
+  }
+}

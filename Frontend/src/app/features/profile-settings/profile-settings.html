@@ -1,0 +1,591 @@
+@if (api.isOpen()) {
+<div
+  class="profile-backdrop"
+  role="presentation"
+  (mousedown)="closeOnBackdrop($event)"
+>
+  <section
+    class="profile-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-title"
+  >
+    <header>
+      <div>
+        <span>HESAP MERKEZİ</span>
+        <h2 id="profile-title">Profil ve şirket ayarları</h2>
+      </div>
+
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Ayarları kapat"
+        (click)="close()"
+      >
+        ×
+      </button>
+    </header>
+
+    <nav aria-label="Ayar bölümleri">
+      <button
+        type="button"
+        [class.active]="activeSection() === 'account'"
+        (click)="setSection('account')"
+      >
+        Hesabım
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeSection() === 'company'"
+        (click)="setSection('company')"
+      >
+        Şirket
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeSection() === 'security'"
+        (click)="setSection('security')"
+      >
+        Güvenlik
+      </button>
+    </nav>
+
+    <div class="profile-content">
+      @if (api.isLoading()) {
+      <div class="loading-state">
+        <span></span>
+        Bilgiler yükleniyor…
+      </div>
+      } @else {
+        @switch (activeSection()) {
+          @case ('account') {
+          <section
+            class="settings-section"
+            [class.validation-active]="accountSubmitAttempted() && hasAccountErrors()"
+          >
+            <div class="section-heading">
+              <h3>Kişisel Bilgiler</h3>
+            </div>
+
+            <div
+              class="form-grid"
+              [class.validation-focus]="accountSubmitAttempted() && hasAccountErrors()"
+            >
+              <label
+                class="wide"
+                [class.field-invalid]="accountSubmitAttempted() && accountError('fullName')"
+              >
+                <span>Ad Soyad</span>
+                <input
+                  type="text"
+                  maxlength="160"
+                  autocomplete="name"
+                  required
+                  [attr.aria-invalid]="accountSubmitAttempted() && accountError('fullName') ? 'true' : null"
+                  [value]="userDraft().fullName"
+                  (input)="updateUser('fullName', $event)"
+                />
+                @if (accountSubmitAttempted() && accountError('fullName'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                class="wide"
+                [class.field-invalid]="accountSubmitAttempted() && accountError('username')"
+              >
+                <span>Kullanıcı Adı</span>
+                <input
+                  type="text"
+                  maxlength="64"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  [attr.aria-invalid]="accountSubmitAttempted() && accountError('username') ? 'true' : null"
+                  [value]="userDraft().username"
+                  (input)="updateUser('username', $event)"
+                />
+                @if (accountSubmitAttempted() && accountError('username'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                class="wide"
+                [class.field-invalid]="accountSubmitAttempted() && accountError('currentPassword')"
+              >
+                <span>
+                  Mevcut Şifre
+                  <small>Yalnız kullanıcı adı değişirse gerekir</small>
+                </span>
+                <input
+                  type="password"
+                  maxlength="128"
+                  autocomplete="current-password"
+                  [attr.aria-invalid]="accountSubmitAttempted() && accountError('currentPassword') ? 'true' : null"
+                  [value]="userDraft().currentPassword"
+                  (input)="updateUser('currentPassword', $event)"
+                />
+                @if (accountSubmitAttempted() && accountError('currentPassword'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+            </div>
+
+            <div class="section-actions">
+              <button
+                type="button"
+                class="primary"
+                [disabled]="api.isSaving()"
+                (click)="saveUser()"
+              >
+                {{ api.isSaving() === 'user' ? 'Kaydediliyor…' : 'Hesabı kaydet' }}
+              </button>
+            </div>
+          </section>
+          }
+
+          @case ('company') {
+          <section
+            class="settings-section"
+            [class.validation-active]="companySubmitAttempted() && hasCompanyErrors()"
+          >
+            <div class="section-heading">
+              <h3>Kurumsal Kimlik</h3>
+            </div>
+
+            <div class="logo-card">
+              <div class="logo-preview">
+                @if (companyContext.profile().logoUrl; as logoUrl) {
+                <img [src]="logoUrl" alt="Şirket logosu" />
+                } @else {
+                <span>{{ initials() }}</span>
+                }
+              </div>
+
+              <div class="logo-copy">
+                <strong>Şirket Logosu</strong>
+                <small>Şeffaf arka plan önerilir · En fazla 2 MB</small>
+              </div>
+
+              <label
+                class="upload-button"
+                [class.disabled]="!canManageCompany()"
+              >
+                Logo Seç
+                <input
+                  type="file"
+                  accept="image/png,.png"
+                  [disabled]="!canManageCompany()"
+                  hidden
+                  (change)="onLogoSelected($event)"
+                />
+              </label>
+
+              @if (companyContext.profile().logoUrl) {
+              <button
+                type="button"
+                class="logo-delete-button"
+                title="Şirket logosunu kaldır"
+                aria-label="Şirket logosunu kaldır"
+                [disabled]="api.isSaving() || !canManageCompany()"
+                (click)="api.removeLogo()"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+                </svg>
+              </button>
+              }
+            </div>
+
+            <div class="sponsor-card">
+              <div class="sponsor-card-heading">
+                <div>
+                  <strong>Sponsor Logoları</strong>
+                  <small>Tekliflerde kullanılacak PNG sponsor logoları</small>
+                </div>
+
+                @if (canManageCompany()) {
+                <label
+                  class="upload-button"
+                  [class.disabled]="sponsors.isBusy()"
+                >
+                  {{ sponsors.isBusy() ? 'Yükleniyor…' : '＋ Logo Ekle' }}
+                  <input
+                    type="file"
+                    accept="image/png,.png"
+                    multiple
+                    hidden
+                    [disabled]="sponsors.isBusy()"
+                    (change)="onSponsorSelected($event)"
+                  />
+                </label>
+                }
+              </div>
+
+              <div class="sponsor-grid">
+                @for (sponsor of sponsors.sponsors(); track sponsor.id) {
+                <article>
+                  @if (sponsor.dataUrl) {
+                  <img [src]="sponsor.dataUrl" [alt]="sponsor.displayName" />
+                  } @else {
+                  <span class="sponsor-placeholder">Logo</span>
+                  }
+
+                  <strong
+                    class="sponsor-name"
+                    [title]="sponsor.displayName"
+                  >
+                    {{ sponsorDisplayName(sponsor.displayName) }}
+                  </strong>
+
+                  @if (canManageCompany()) {
+                  <button
+                    type="button"
+                    class="sponsor-delete-button"
+                    title="Sponsoru kaldır"
+                    aria-label="Sponsoru kaldır"
+                    [disabled]="sponsors.isBusy()"
+                    (click)="requestRemoveSponsor(sponsor.id)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+                    </svg>
+                  </button>
+                  }
+                </article>
+                } @empty {
+                <div class="sponsor-empty">
+                  Henüz sponsor logosu eklenmedi. Bu alan şirket yöneticisi tarafından yönetilir.
+                </div>
+                }
+              </div>
+            </div>
+
+            <div
+              class="form-grid"
+              [class.validation-focus]="companySubmitAttempted() && hasCompanyErrors()"
+            >
+              <label
+                class="wide"
+                [class.field-invalid]="companySubmitAttempted() && companyError('name')"
+              >
+                <span>Şirket Adı</span>
+                <input
+                  type="text"
+                  maxlength="180"
+                  required
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('name') ? 'true' : null"
+                  [value]="companyDraft().name"
+                  (input)="updateCompany('name', $event)"
+                />
+                @if (companySubmitAttempted() && companyError('name'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="companySubmitAttempted() && companyError('phone')"
+              >
+                <span>Telefon</span>
+                <input
+                  type="tel"
+                  maxlength="17"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="+90 352 123 45 67"
+                  required
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('phone') ? 'true' : null"
+                  [value]="companyDraft().phone"
+                  (focus)="ensurePhonePrefix($event)"
+                  (input)="updateCompany('phone', $event)"
+                />
+                @if (companySubmitAttempted() && companyError('phone'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="companySubmitAttempted() && companyError('email')"
+              >
+                <span>Şirket E-Postası</span>
+                <input
+                  type="email"
+                  maxlength="180"
+                  autocomplete="email"
+                  required
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('email') ? 'true' : null"
+                  [value]="companyDraft().email"
+                  (input)="updateCompany('email', $event)"
+                />
+                @if (companySubmitAttempted() && companyError('email'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                class="wide"
+                [class.field-invalid]="companySubmitAttempted() && companyError('address')"
+              >
+                <span>Adres</span>
+                <textarea
+                  maxlength="500"
+                  rows="3"
+                  required
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('address') ? 'true' : null"
+                  [value]="companyDraft().address"
+                  (input)="updateCompany('address', $event)"
+                ></textarea>
+                @if (companySubmitAttempted() && companyError('address'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="companySubmitAttempted() && companyError('taxOffice')"
+              >
+                <span>
+                  Vergi Dairesi
+                  <small>Opsiyonel</small>
+                </span>
+                <input
+                  type="text"
+                  maxlength="120"
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('taxOffice') ? 'true' : null"
+                  [value]="companyDraft().taxOffice"
+                  (input)="updateCompany('taxOffice', $event)"
+                />
+                @if (companySubmitAttempted() && companyError('taxOffice'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="companySubmitAttempted() && companyError('taxNumber')"
+              >
+                <span>
+                  Vergi Numarası
+                  <small>Opsiyonel</small>
+                </span>
+                <input
+                  type="text"
+                  maxlength="11"
+                  inputmode="numeric"
+                  [disabled]="!canManageCompany()"
+                  [attr.aria-invalid]="companySubmitAttempted() && companyError('taxNumber') ? 'true' : null"
+                  [value]="companyDraft().taxNumber"
+                  (input)="updateCompany('taxNumber', $event)"
+                />
+                @if (companySubmitAttempted() && companyError('taxNumber'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+            </div>
+
+            <div class="section-actions">
+              <button
+                type="button"
+                class="primary"
+                [disabled]="api.isSaving() || !canManageCompany()"
+                (click)="saveCompany()"
+              >
+                {{ api.isSaving() === 'company' ? 'Kaydediliyor…' : 'Şirketi kaydet' }}
+              </button>
+            </div>
+          </section>
+          }
+
+          @case ('security') {
+          <section
+            class="settings-section"
+            [class.validation-active]="passwordSubmitAttempted() && hasPasswordErrors()"
+          >
+            <div class="section-heading">
+              <h3>Şifre Değiştir</h3>
+              <p>
+                En az 12 karakter; büyük/küçük harf, rakam ve özel karakter kullanın.
+              </p>
+            </div>
+
+            <div class="security-note">
+              <strong>Oturum Güvenliği</strong>
+              <span>
+                Şifre değişince diğer açık oturumlar kapatılır ve yeniden giriş yapmanız istenir.
+              </span>
+            </div>
+
+            <div
+              class="form-grid"
+              [class.validation-focus]="passwordSubmitAttempted() && hasPasswordErrors()"
+            >
+              <label
+                class="wide"
+                [class.field-invalid]="passwordSubmitAttempted() && passwordError('currentPassword')"
+              >
+                <span>Mevcut Şifre</span>
+                <input
+                  type="password"
+                  maxlength="128"
+                  autocomplete="current-password"
+                  required
+                  [attr.aria-invalid]="passwordSubmitAttempted() && passwordError('currentPassword') ? 'true' : null"
+                  [value]="currentPassword()"
+                  (input)="currentPassword.set($any($event.target).value)"
+                />
+                @if (passwordSubmitAttempted() && passwordError('currentPassword'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="passwordSubmitAttempted() && passwordError('newPassword')"
+              >
+                <span>Yeni Şifre</span>
+                <input
+                  type="password"
+                  maxlength="128"
+                  autocomplete="new-password"
+                  required
+                  [attr.aria-invalid]="passwordSubmitAttempted() && passwordError('newPassword') ? 'true' : null"
+                  [value]="newPassword()"
+                  (input)="newPassword.set($any($event.target).value)"
+                />
+                @if (passwordSubmitAttempted() && passwordError('newPassword'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+
+              <label
+                [class.field-invalid]="passwordSubmitAttempted() && passwordError('newPasswordAgain')"
+              >
+                <span>Yeni Şifre Tekrar</span>
+                <input
+                  type="password"
+                  maxlength="128"
+                  autocomplete="new-password"
+                  required
+                  [attr.aria-invalid]="passwordSubmitAttempted() && passwordError('newPasswordAgain') ? 'true' : null"
+                  [value]="newPasswordAgain()"
+                  (input)="newPasswordAgain.set($any($event.target).value)"
+                />
+                @if (passwordSubmitAttempted() && passwordError('newPasswordAgain'); as error) {
+                <small class="field-error">{{ error }}</small>
+                }
+              </label>
+            </div>
+
+            <div class="section-actions">
+              <button
+                type="button"
+                class="primary"
+                [disabled]="api.isSaving()"
+                (click)="savePassword()"
+              >
+                {{ api.isSaving() === 'password' ? 'Değiştiriliyor…' : 'Şifreyi Değiştir' }}
+              </button>
+            </div>
+          </section>
+          }
+        }
+      }
+    </div>
+  </section>
+
+  @if (pendingSponsor(); as sponsor) {
+  <div
+    class="sponsor-confirm-backdrop"
+    role="presentation"
+    (click)="cancelRemoveSponsor()"
+  >
+    <section
+      class="sponsor-confirm-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sponsor-delete-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="sponsor-confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+        </svg>
+      </div>
+
+      <div class="sponsor-confirm-copy">
+        <span>SPONSOR LOGOSU</span>
+        <h2 id="sponsor-delete-dialog-title">Sponsor kaldırılsın mı?</h2>
+        <p>
+          <strong>{{ sponsorDisplayName(sponsor.displayName) }}</strong>
+          sponsor logosu şirket tekliflerinden kaldırılacak.
+        </p>
+      </div>
+
+      <div class="sponsor-confirm-actions">
+        <button
+          type="button"
+          class="cancel"
+          [disabled]="sponsors.isBusy()"
+          (click)="cancelRemoveSponsor()"
+        >
+          Vazgeç
+        </button>
+
+        <button
+          type="button"
+          class="confirm"
+          [disabled]="sponsors.isBusy()"
+          (click)="confirmRemoveSponsor()"
+        >
+          {{ sponsors.isBusy() ? 'Kaldırılıyor…' : 'Kaldır' }}
+        </button>
+      </div>
+    </section>
+  </div>
+  }
+
+  @if (toast(); as currentToast) {
+  <div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+    <section
+      class="app-toast"
+      [class.toast-success]="currentToast.type === 'success'"
+      [class.toast-warning]="currentToast.type === 'warning'"
+      [class.toast-error]="currentToast.type === 'error'"
+      [class.toast-info]="currentToast.type === 'info'"
+      [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+    >
+      <div class="toast-icon" aria-hidden="true">
+        @switch (currentToast.type) {
+          @case ('success') { ✓ }
+          @case ('warning') { ! }
+          @case ('error') { × }
+          @default { i }
+        }
+      </div>
+
+      <div class="toast-copy">
+        <strong>{{ currentToast.title }}</strong>
+        <span>{{ currentToast.message }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Uyarıyı kapat"
+        (click)="closeToast()"
+      >
+        ×
+      </button>
+
+      <span class="toast-timer" aria-hidden="true"></span>
+    </section>
+  </div>
+  }
+</div>
+}

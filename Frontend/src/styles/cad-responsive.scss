@@ -1,0 +1,362 @@
+/* CAD Viewer v8 · uygulama kabuğu ve bütün ekran boyutları için yerleşim */
+
+:root {
+  --cad-topbar-height: 64px;
+  --cad-statusbar-height: 28px;
+  --cad-layer-width: clamp(230px, 15vw, 280px);
+  --cad-properties-width: clamp(280px, 18vw, 330px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+body.material-panel-resizing,
+body.material-panel-resizing * {
+  cursor: ew-resize !important;
+  user-select: none !important;
+}
+
+body.material-panel-resizing app-cad-viewport .drawing-canvas,
+body.material-panel-resizing app-cad-viewport .viewer-toolbar,
+body.material-panel-resizing app-cad-viewport .zoom-controls,
+body.material-panel-resizing app-material-panel .material-panel {
+  transition: none !important;
+}
+
+app-root,
+.app-shell,
+.workspace,
+app-topbar,
+app-statusbar,
+app-cad-viewport,
+app-layer-panel,
+app-properties-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    var(--cad-layer-width)
+    minmax(0, 1fr)
+    var(--cad-properties-width);
+  min-height: 0;
+  overflow: hidden;
+  transition: grid-template-columns 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+app-layer-panel,
+app-properties-panel {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+/* Masaüstünde Katmanlar düğmesi grid sütununu gerçekten kapatır. */
+.workspace.layers-collapsed,
+.workspace:has(app-cad-viewport .layers-panel-collapsed) {
+  grid-template-columns: 46px minmax(0, 1fr) var(--cad-properties-width);
+}
+
+.workspace.layers-collapsed app-layer-panel,
+.workspace:has(app-cad-viewport .layers-panel-collapsed) app-layer-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+app-topbar .topbar {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+app-topbar .brand,
+app-topbar .file-actions {
+  min-width: 0;
+}
+
+app-topbar .brand span {
+  display: block;
+  max-width: min(58vw, 900px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+app-statusbar .statusbar {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+app-statusbar .statusbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --cad-layer-width: 230px;
+    --cad-properties-width: 290px;
+  }
+
+  app-topbar .topbar {
+    padding-inline: 14px;
+  }
+}
+
+/* Küçük dizüstünde Özellikler sağ çekmeceye dönüşür. */
+@media (max-width: 1180px) {
+  :root {
+    --cad-layer-width: 220px;
+  }
+
+  .workspace,
+  .workspace.layers-collapsed,
+  .workspace:has(app-cad-viewport .layers-panel-collapsed) {
+    grid-template-columns: var(--cad-layer-width) minmax(0, 1fr);
+  }
+
+  .workspace.layers-collapsed,
+  .workspace:has(app-cad-viewport .layers-panel-collapsed) {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+
+  app-properties-panel {
+    position: fixed;
+    z-index: 70;
+    top: var(--cad-topbar-height);
+    right: 0;
+    bottom: var(--cad-statusbar-height);
+    width: min(88vw, 340px);
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(102%, 0, 0);
+    box-shadow: -18px 0 55px rgba(0, 0, 0, 0.46);
+  }
+
+  .workspace.mobile-properties-open app-properties-panel,
+  .workspace:has(app-cad-viewport .mobile-properties-open)
+    app-properties-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  app-cad-viewport .viewer-toolbar .mobile-properties-button {
+    display: block;
+  }
+}
+
+/* Tablet ve telefon: CAD alanı tam genişlik, iki denetçi de çekmece. */
+@media (max-width: 900px) {
+  :root {
+    --cad-topbar-height: 58px;
+  }
+
+  .workspace,
+  .workspace.layers-collapsed,
+  .workspace:has(app-cad-viewport .layers-panel-collapsed) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-layer-panel,
+  .workspace.layers-collapsed app-layer-panel,
+  .workspace:has(app-cad-viewport .layers-panel-collapsed) app-layer-panel {
+    position: fixed;
+    z-index: 70;
+    top: var(--cad-topbar-height);
+    bottom: var(--cad-statusbar-height);
+    left: 0;
+    width: min(88vw, 330px);
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-102%, 0, 0);
+    box-shadow: 18px 0 55px rgba(0, 0, 0, 0.46);
+  }
+
+  .workspace.mobile-layers-open app-layer-panel,
+  .workspace:has(app-cad-viewport .mobile-layers-open) app-layer-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  app-properties-panel {
+    top: var(--cad-topbar-height);
+  }
+
+  app-topbar .topbar {
+    height: var(--cad-topbar-height);
+    min-height: var(--cad-topbar-height);
+    gap: 8px;
+    padding: 7px 10px;
+  }
+
+  app-topbar .brand strong {
+    font-size: 15px;
+  }
+
+  app-topbar .brand span {
+    max-width: 48vw;
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  app-topbar .file-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  app-topbar .file-error {
+    display: none;
+  }
+
+  app-topbar button {
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+
+  app-statusbar .statusbar {
+    justify-content: flex-start;
+    padding-inline: 8px;
+  }
+
+  app-statusbar .status-group {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  app-topbar .brand span,
+  app-topbar .close-button,
+  app-topbar kbd {
+    display: none !important;
+  }
+
+  app-topbar .brand strong {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  app-topbar .brand strong {
+    max-width: 34vw;
+  }
+
+  app-topbar button {
+    padding-inline: 9px;
+  }
+}
+
+/* Telefonda çizim hep tam ekran kalır; denetçiler alttan açılan dokunmatik çekmecedir. */
+@media (max-width: 720px) {
+  app-layer-panel,
+  app-properties-panel,
+  .workspace.layers-collapsed app-layer-panel,
+  .workspace:has(app-cad-viewport .layers-panel-collapsed) app-layer-panel {
+    position: fixed;
+    z-index: 70;
+    top: auto !important;
+    right: 8px;
+    bottom: var(--cad-statusbar-height);
+    left: 8px;
+    width: auto;
+    height: min(66dvh, 620px);
+    max-height: calc(
+      100dvh - var(--cad-topbar-height) - var(--cad-statusbar-height) - 18px
+    );
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, calc(100% + 36px), 0);
+    box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.68);
+  }
+
+  .workspace.mobile-layers-open app-layer-panel,
+  .workspace:has(app-cad-viewport .mobile-layers-open) app-layer-panel,
+  .workspace.mobile-properties-open app-properties-panel,
+  .workspace:has(app-cad-viewport .mobile-properties-open)
+    app-properties-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  app-statusbar .statusbar {
+    justify-content: space-between;
+    gap: 6px;
+    padding-inline: 8px;
+    overflow: hidden;
+  }
+
+  app-statusbar .status-group {
+    gap: 0;
+  }
+  app-statusbar .status-item {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 901px) {
+  :root {
+    --cad-topbar-height: 52px;
+  }
+
+  app-topbar .topbar {
+    height: var(--cad-topbar-height);
+    min-height: var(--cad-topbar-height);
+  }
+
+  app-topbar .brand span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace,
+  app-layer-panel,
+  app-properties-panel {
+    transition-duration: 1ms !important;
+  }
+}

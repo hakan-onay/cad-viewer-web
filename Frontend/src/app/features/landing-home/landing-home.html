@@ -1,0 +1,275 @@
+<main class="landing-page">
+  <div class="blueprint-grid" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="landing-nav">
+    <a
+      class="brand"
+      routerLink="/dashboard"
+      aria-label="OldCity Central ana sayfa"
+    >
+      <span class="brand-mark" aria-hidden="true">
+        <img src="/assets/branding/cad-viewer-logo.png" alt="" />
+      </span>
+
+      <span class="brand-copy">
+        <strong>OldCity Central</strong>
+        <small>Proje ve metraj platformu</small>
+      </span>
+    </a>
+
+    <nav aria-label="Ana sayfa bölümleri">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#nasil-calisir">Nasıl çalışır?</a>
+    </nav>
+
+    <div class="auth-actions">
+      <a class="login-link" routerLink="/giris">Giriş yap</a>
+    </div>
+  </header>
+
+  <div class="landing-content">
+    <section class="hero" aria-labelledby="landing-title">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <i aria-hidden="true"></i>
+          Teknik proje çalışma alanı
+        </span>
+
+        <h1 id="landing-title">
+          Çizimi açın.<br />
+          <em>Projeyi yönetin.</em>
+        </h1>
+
+        <p>
+          DWG ve DXF projelerinizi tarayıcıda inceleyin; ölçüm, katman, metraj
+          ve teklif süreçlerini tek bir güvenli çalışma alanında yönetin.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-action" routerLink="/giris">
+            <span class="action-icon" aria-hidden="true">↗</span>
+
+            <span>
+              <strong>Çalışma alanına giriş yap</strong>
+              <small>Hesabınızla projelerinizi açın</small>
+            </span>
+
+            <b aria-hidden="true">→</b>
+          </a>
+        </div>
+
+        <ul class="hero-points" aria-label="Platform avantajları">
+          <li>
+            <i aria-hidden="true">✓</i>
+            Tarayıcıda DWG ve DXF
+          </li>
+
+          <li>
+            <i aria-hidden="true">✓</i>
+            Kalıcı ölçüm ve metraj
+          </li>
+
+          <li>
+            <i aria-hidden="true">✓</i>
+            Güvenli proje paylaşımı
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="OldCity Central çalışma alanı önizlemesi">
+        <div class="visual-halo" aria-hidden="true"></div>
+
+        <div class="visual-window">
+          <header>
+            <span>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+
+            <strong>PROJE ÖNİZLEME</strong>
+            <small>CANLI ÇALIŞMA ALANI</small>
+          </header>
+
+          <div class="visual-canvas">
+            <svg
+              class="blueprint-plan"
+              viewBox="0 0 760 470"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern
+                  id="landing-grid"
+                  width="30"
+                  height="30"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M30 0H0V30"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width=".55"
+                  ></path>
+                </pattern>
+              </defs>
+
+              <rect
+                width="760"
+                height="470"
+                fill="url(#landing-grid)"
+                class="plan-grid"
+              ></rect>
+
+              <g class="plan-lines line-a">
+                <path d="M88 72H648V383H88ZM111 96H625V359H111Z"></path>
+                <path d="M331 96V359M348 96V359M488 96V359M505 96V359"></path>
+              </g>
+
+              <g class="plan-lines line-b">
+                <path d="M111 205H331M348 278H488M505 232H625"></path>
+                <path d="M185 96v54m0 55v73m0 55v26M111 150h74m0 0h146"></path>
+              </g>
+
+              <g class="plan-detail">
+                <rect x="139" y="238" width="142" height="74" rx="4"></rect>
+                <circle cx="160" cy="256" r="8"></circle>
+                <circle cx="260" cy="256" r="8"></circle>
+                <circle cx="160" cy="294" r="8"></circle>
+                <circle cx="260" cy="294" r="8"></circle>
+                <rect x="374" y="124" width="83" height="42" rx="3"></rect>
+                <rect x="537" y="278" width="58" height="43" rx="3"></rect>
+              </g>
+
+              <g class="dimension-lines">
+                <path d="M88 48H648M88 42v12M648 42v12"></path>
+                <path d="M60 72V383M54 72h12M54 383h12"></path>
+              </g>
+
+              <g class="plan-labels">
+                <text x="350" y="42">12.450 mm</text>
+                <text x="18" y="230" transform="rotate(-90 18 230)">
+                  8.200 mm
+                </text>
+                <text x="146" y="190">TOPLANTI</text>
+                <text x="381" y="253">OFİS 01</text>
+                <text x="535" y="215">TEKNİK HACİM</text>
+              </g>
+            </svg>
+
+            <span class="scan-line" aria-hidden="true"></span>
+
+            <div class="floating-card measure-card">
+              <span>↔</span>
+              <div>
+                <small>MESAFE</small>
+                <strong>4.280 mm</strong>
+              </div>
+            </div>
+
+            <div class="floating-card layer-card">
+              <span>◫</span>
+              <div>
+                <small>AKTİF KATMAN</small>
+                <strong>Isıtma Tesisatı</strong>
+              </div>
+            </div>
+          </div>
+
+          <footer>
+            <span><i></i> Çizim hazır</span>
+            <span>Katman 12/12</span>
+            <span>Yakınlaştırma %100</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="features" aria-labelledby="features-title">
+      <header class="section-heading">
+        <span>TEK PLATFORM</span>
+
+        <h2 id="features-title">Çizimden teklife kadar gereken her şey</h2>
+
+        <p>
+          Projenizi yükleyin, teknik detayları inceleyin ve ekip
+          arkadaşlarınızla güvenli biçimde paylaşın.
+        </p>
+      </header>
+
+      <div class="feature-grid">
+        <article>
+          <span aria-hidden="true">⌁</span>
+          <small>HASSAS ÖLÇÜM</small>
+          <h3>Mesafe, alan ve açı ölçün</h3>
+          <p>Ölçümleri isimlendirin ve projeyle birlikte saklayın.</p>
+        </article>
+
+        <article>
+          <span aria-hidden="true">▦</span>
+          <small>METRAJ &amp; TEKLİF</small>
+          <h3>Malzeme listenizi hazırlayın</h3>
+          <p>Toplamları hesaplayın, şirket logonuzla çıktı alın.</p>
+        </article>
+
+        <article>
+          <span aria-hidden="true">↗</span>
+          <small>KOLAY PAYLAŞIM</small>
+          <h3>Tek bağlantıyla incelemeye açın</h3>
+          <p>Dosyayı göndermeden kontrollü proje erişimi sağlayın.</p>
+        </article>
+      </div>
+    </section>
+
+    <section
+      id="nasil-calisir"
+      class="workflow"
+      aria-labelledby="workflow-title"
+    >
+      <div>
+        <span>01</span>
+        <strong>Yönetici hesabınızı tanımlar</strong>
+        <small>Şirketiniz ve çalışanlarınız merkezi olarak eklenir.</small>
+      </div>
+
+      <i aria-hidden="true">→</i>
+
+      <div>
+        <span>02</span>
+        <strong>CAD projenizi açın</strong>
+        <small>DWG veya DXF dosyanızı çalışma alanına aktarın.</small>
+      </div>
+
+      <i aria-hidden="true">→</i>
+
+      <div>
+        <span>03</span>
+        <strong>Ölçün ve paylaşın</strong>
+        <small>
+          Metrajınızı hazırlayın, projeyi kontrollü biçimde paylaşın.
+        </small>
+      </div>
+
+      <a routerLink="/giris" id="workflow-title">
+        Hemen başlayın
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  </div>
+
+  <footer class="landing-footer">
+    <span>
+      <img
+        src="/assets/branding/cad-viewer-logo.png"
+        alt=""
+        aria-hidden="true"
+      />
+      OldCity Central
+    </span>
+
+    <p>Teknik projeler için modern çalışma alanı.</p>
+
+    <small>DWG · DXF · Ölçüm · Metraj · Paylaşım</small>
+  </footer>
+</main>

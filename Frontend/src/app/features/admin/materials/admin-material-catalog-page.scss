@@ -1,0 +1,1772 @@
+:host {
+  display: block;
+
+  height: 100dvh;
+  min-height: 100dvh;
+
+  color: var(--cv-text);
+  background: var(--cv-bg);
+
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* =========================================================
+   SAYFA BAŞLIĞI
+   ========================================================= */
+
+.page-head {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: var(--cv-muted);
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 1.1px;
+}
+
+.page-head h1 {
+  margin: 7px 0 0;
+
+  color: var(--cv-text);
+
+  font-size: 30px;
+
+  letter-spacing: -0.03em;
+}
+
+.page-head p {
+  max-width: 720px;
+
+  margin: 7px 0 0;
+
+  color: var(--cv-muted);
+
+  font-size: 11px;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   YENİ MALZEME BUTONU
+   ========================================================= */
+
+.primary {
+  min-height: 40px;
+
+  padding: 0 14px;
+
+  color: #fff;
+
+  background: var(--cv-accent);
+
+  border:
+    1px solid
+    var(--cv-accent);
+
+  border-radius: 10px;
+
+  font-size: 9px;
+  font-weight: 850;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.primary:hover {
+  background: var(--cv-accent-hover);
+
+  border-color:
+    var(--cv-accent-hover);
+
+  transform:
+    translateY(-1px);
+}
+
+/* =========================================================
+   MESAJLAR
+   ========================================================= */
+
+
+
+
+.catalog-message button {
+  color: inherit;
+
+  background: transparent;
+
+  border: 0;
+
+  font-size: 17px;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   ANA KATALOG KARTI
+   ========================================================= */
+
+.catalog-card {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 14px;
+
+  box-shadow:
+    var(--cv-shadow-sm);
+}
+
+/* =========================================================
+   ÜST ARAÇ ÇUBUĞU
+   ========================================================= */
+
+.catalog-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  background:
+    var(--cv-surface-2);
+
+  border-bottom:
+    1px solid
+    var(--cv-border);
+}
+
+/* =========================================================
+   ARAMA
+   ========================================================= */
+
+.search-box {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  width:
+    min(
+      620px,
+      100%
+    );
+
+  min-height: 40px;
+
+  padding: 0 11px;
+
+  background:
+    var(--cv-input);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 9px;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.search-box:focus-within {
+  border-color:
+    var(--cv-accent);
+
+  box-shadow:
+    var(--cv-ring);
+}
+
+.search-box svg {
+  width: 16px;
+  height: 16px;
+
+  flex: none;
+
+  color:
+    var(--cv-muted);
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-box input {
+  width: 100%;
+  height: 38px;
+
+  padding: 0;
+
+  color:
+    var(--cv-text);
+
+  background:
+    transparent;
+
+  border: 0;
+  outline: 0;
+
+  font-size: 10px;
+}
+
+.search-box input::placeholder {
+  color:
+    var(--cv-muted);
+}
+
+.result-count {
+  flex: none;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 9px;
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+
+.catalog-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex: none;
+}
+
+
+/* =========================================================
+   YÜKLENİYOR
+   ========================================================= */
+
+.catalog-loading {
+  display: grid;
+
+  place-items: center;
+
+  min-height: 260px;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   TABLO / SCROLL ALANI
+   ========================================================= */
+
+.table-wrap {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  /*
+   * Listenin kendisi scroll olur.
+   *
+   * Toolbar ve pagination ekranda kalmaya devam eder.
+   */
+  max-height:
+    calc(
+      100dvh - 320px
+    );
+
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior:
+    contain;
+
+  scrollbar-gutter:
+    stable;
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    var(--cv-border-strong)
+    transparent;
+}
+
+/* Chrome / Edge / Safari */
+
+.table-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background:
+    var(--cv-border-strong);
+
+  border-radius: 999px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+  background:
+    var(--cv-muted);
+}
+
+/* =========================================================
+   TABLO GRID
+   Kullanım sütunu tamamen kaldırıldı.
+   ========================================================= */
+
+.table-head,
+.material-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(300px, 1fr)
+    minmax(130px, 180px)
+    190px;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+/* =========================================================
+   TABLO BAŞLIĞI
+   ========================================================= */
+
+.table-head {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 10;
+
+  padding: 11px 16px;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    var(--cv-surface-2);
+
+  border-bottom:
+    1px solid
+    var(--cv-border);
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: 0.6px;
+}
+
+.table-head span:last-child {
+  text-align: right;
+}
+
+/* =========================================================
+   MALZEME SATIRI
+   ========================================================= */
+
+.material-row {
+  min-height: 70px;
+
+  padding: 10px 16px;
+
+  border-bottom:
+    1px solid
+    var(--cv-border);
+
+  transition:
+    background-color 0.15s ease;
+}
+
+.material-row:last-child {
+  border-bottom: 0;
+}
+
+.material-row:hover {
+  background:
+    var(--cv-hover);
+}
+
+/* =========================================================
+   MALZEME BİLGİSİ
+   ========================================================= */
+
+.material-main {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.material-main > div {
+  min-width: 0;
+}
+
+.material-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex: none;
+
+  color:
+    var(--cv-info);
+
+  background:
+    var(--cv-info-soft);
+
+  border:
+    1px solid
+    var(--cv-info-line);
+
+  border-radius: 9px;
+}
+
+.material-icon svg {
+  width: 17px;
+  height: 17px;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.material-main strong,
+.material-main small {
+  display: block;
+}
+
+.material-main strong {
+  overflow: hidden;
+
+  color:
+    var(--cv-text);
+
+  font-size: 10.5px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.material-main small {
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 8px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BİRİM BADGE
+   ========================================================= */
+
+.unit-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  justify-self: start;
+
+  min-width: 50px;
+  min-height: 25px;
+
+  padding: 0 9px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface-3);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SATIR İŞLEMLERİ
+   ========================================================= */
+
+.row-actions {
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.row-actions button {
+  min-height: 32px;
+
+  padding: 0 10px;
+
+  border-radius: 8px;
+
+  font-size: 8px;
+  font-weight: 850;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.row-actions .edit {
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid
+    var(--cv-border);
+}
+
+.row-actions .edit:hover {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+
+  border-color:
+    var(--cv-border-strong);
+}
+
+.row-actions .delete {
+  color:
+    var(--cv-danger);
+
+  background:
+    var(--cv-danger-soft);
+
+  border:
+    1px solid
+    var(--cv-danger-line);
+}
+
+.row-actions .delete:hover {
+  border-color:
+    var(--cv-danger);
+}
+
+/* =========================================================
+   BOŞ DURUM
+   ========================================================= */
+
+.empty-catalog {
+  display: grid;
+
+  justify-items: center;
+
+  min-height: 300px;
+
+  padding: 52px 20px;
+
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 14px;
+
+  font-size: 20px;
+}
+
+.empty-catalog strong {
+  margin-top: 15px;
+
+  color:
+    var(--cv-text);
+
+  font-size: 13px;
+}
+
+.empty-catalog p {
+  max-width: 500px;
+
+  margin: 7px 0 0;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 9px;
+
+  line-height: 1.55;
+}
+
+.empty-catalog button {
+  min-height: 36px;
+
+  margin-top: 18px;
+
+  padding: 0 13px;
+
+  color: #fff;
+
+  background:
+    var(--cv-accent);
+
+  border: 0;
+
+  border-radius: 9px;
+
+  font-size: 9px;
+  font-weight: 850;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.empty-catalog button:hover {
+  background:
+    var(--cv-accent-hover);
+
+  transform:
+    translateY(-1px);
+}
+
+/* =========================================================
+   SAYFALAMA
+   ========================================================= */
+
+.catalog-pagination {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  border-top:
+    1px solid
+    var(--cv-border);
+
+  background:
+    var(--cv-surface-2);
+}
+
+.catalog-pagination span {
+  color:
+    var(--cv-muted);
+
+  font-size: 9px;
+}
+
+.catalog-pagination strong {
+  color:
+    var(--cv-text);
+}
+
+.catalog-pagination button {
+  min-height: 34px;
+
+  padding: 0 12px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 8px;
+
+  font: inherit;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.catalog-pagination button:hover:not(:disabled) {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+
+  border-color:
+    var(--cv-border-strong);
+}
+
+.catalog-pagination button:disabled {
+  opacity: 0.45;
+
+  cursor: default;
+}
+
+/* =========================================================
+   MODAL ARKA PLAN
+   ========================================================= */
+
+.modal-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 3000;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 20px;
+
+  background:
+    rgb(
+      15 23 42 / 58%
+    );
+
+  backdrop-filter:
+    blur(4px);
+}
+
+/* =========================================================
+   MODALLAR
+   ========================================================= */
+
+.material-dialog,
+.delete-dialog {
+  width:
+    min(
+      520px,
+      100%
+    );
+
+  max-height:
+    calc(
+      100dvh - 40px
+    );
+
+  overflow: auto;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 14px;
+
+  box-shadow:
+    var(--cv-shadow-lg);
+}
+
+/* =========================================================
+   MALZEME MODALI HEADER
+   ========================================================= */
+
+.material-dialog > header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 17px 18px;
+
+  border-bottom:
+    1px solid
+    var(--cv-border);
+}
+
+.material-dialog > header span {
+  color:
+    var(--cv-info);
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: 0.7px;
+}
+
+.material-dialog h2 {
+  margin: 5px 0 0;
+
+  color:
+    var(--cv-text);
+
+  font-size: 16px;
+}
+
+.dialog-close {
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex: none;
+
+  padding: 0;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 9px;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.dialog-close:hover {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+}
+
+/* =========================================================
+   MODAL BODY
+   ========================================================= */
+
+.dialog-body {
+  display: grid;
+
+  gap: 15px;
+
+  padding: 20px 18px;
+}
+
+.dialog-body label > span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color:
+    var(--cv-text-2);
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.dialog-body input,
+.dialog-body select {
+  width: 100%;
+
+  min-height: 40px;
+
+  padding: 0 11px;
+
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-input);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius: 9px;
+
+  outline: 0;
+
+  font-size: 10px;
+}
+
+.dialog-body input:focus,
+.dialog-body select:focus {
+  border-color:
+    var(--cv-accent);
+
+  box-shadow:
+    var(--cv-ring);
+}
+
+.dialog-note {
+  padding: 11px 12px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-info-soft);
+
+  border:
+    1px solid
+    var(--cv-info-line);
+
+  border-radius: 9px;
+
+  font-size: 9px;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.material-dialog > footer {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  padding: 14px 18px;
+
+  border-top:
+    1px solid
+    var(--cv-border);
+}
+
+.material-dialog > footer button,
+.delete-dialog button {
+  min-height: 37px;
+
+  padding: 0 13px;
+
+  border-radius: 9px;
+
+  font-size: 9px;
+  font-weight: 850;
+
+  cursor: pointer;
+}
+
+.cancel {
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid
+    var(--cv-border);
+}
+
+.cancel:hover {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+}
+
+.save {
+  color: #fff;
+
+  background:
+    var(--cv-accent);
+
+  border:
+    1px solid
+    var(--cv-accent);
+}
+
+.save:hover:not(:disabled) {
+  background:
+    var(--cv-accent-hover);
+
+  border-color:
+    var(--cv-accent-hover);
+}
+
+.save:disabled,
+.danger:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   SİLME MODALI
+   ========================================================= */
+
+.delete-dialog {
+  padding: 24px;
+
+  text-align: center;
+}
+
+.delete-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  margin: auto;
+
+  color:
+    var(--cv-danger);
+
+  background:
+    var(--cv-danger-soft);
+
+  border:
+    1px solid
+    var(--cv-danger-line);
+
+  border-radius: 50%;
+
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.delete-dialog h2 {
+  margin: 15px 0 0;
+
+  color:
+    var(--cv-text);
+
+  font-size: 16px;
+}
+
+.delete-dialog p {
+  margin: 8px 0 0;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 9px;
+
+  line-height: 1.6;
+}
+
+.delete-dialog > div {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+.danger {
+  color:
+    var(--cv-danger);
+
+  background:
+    var(--cv-danger-soft);
+
+  border:
+    1px solid
+    var(--cv-danger-line);
+}
+
+.danger:hover:not(:disabled) {
+  border-color:
+    var(--cv-danger);
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .page-head {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .primary {
+    align-self: flex-start;
+  }
+
+  .table-wrap {
+    max-height:
+      calc(
+        100dvh - 350px
+      );
+
+    overflow-x: auto;
+    overflow-y: auto;
+  }
+
+  .table-head,
+  .material-row {
+    min-width: 620px;
+  }
+}
+
+/* =========================================================
+   MOBİL
+   ========================================================= */
+
+@media (max-width: 620px) {
+
+  .catalog-toolbar {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .result-count {
+    align-self: flex-end;
+  }
+
+  .catalog-pagination {
+    flex-wrap: wrap;
+
+    justify-content: center;
+  }
+
+  .catalog-pagination span {
+    order: -1;
+
+    width: 100%;
+
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .material-dialog,
+  .delete-dialog {
+    max-height:
+      calc(
+        100dvh - 20px
+      );
+  }
+
+  .material-dialog > footer,
+  .delete-dialog > div {
+    flex-direction: column-reverse;
+  }
+
+  .material-dialog > footer button,
+  .delete-dialog button {
+    width: 100%;
+  }
+}
+/* =========================================================
+   CAD VIEWER TOPBAR
+   ========================================================= */
+
+.admin-material-topbar {
+  position: relative;
+  z-index: 30;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+
+  border-bottom: 1px solid var(--cv-border);
+
+  box-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+.admin-material-brand-zone {
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.admin-material-brand {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-material-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.admin-material-brand-copy {
+  min-width: 0;
+}
+
+.admin-material-brand-copy strong,
+.admin-material-brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-material-brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-material-brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+.admin-material-topbar-center {
+  justify-self: center;
+
+  min-width: 0;
+  max-width: min(360px, 34vw);
+
+  text-align: center;
+}
+
+.admin-material-topbar-center small,
+.admin-material-topbar-center strong {
+  display: block;
+}
+
+.admin-material-topbar-center small {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.admin-material-topbar-center strong {
+  max-width: 100%;
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-material-topbar-spacer {
+  justify-self: end;
+
+  width: 1px;
+  height: 1px;
+}
+
+.admin-material-page {
+  height: calc(100dvh - 64px);
+
+  padding: 24px 26px 40px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--cv-bg);
+}
+
+.admin-material-primary {
+  justify-self: end;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+  padding: 0 13px;
+
+  color: var(--cv-on-accent);
+  background: var(--cv-accent);
+
+  border: 1px solid var(--cv-accent);
+  border-radius: var(--cv-radius-sm);
+
+  text-decoration: none;
+
+  font-size: 10.5px;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  flex: none;
+}
+
+.admin-material-primary:hover:not(:disabled) {
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+}
+
+.admin-material-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+
+/* =========================================================
+   CAD VIEWER TOPBAR RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .admin-material-topbar {
+    gap: 10px;
+    padding: 0 12px 0 68px;
+  }
+
+  .admin-material-page {
+    padding: 22px 18px 36px;
+  }
+}
+
+@media (max-width: 800px) {
+  .admin-material-topbar {
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-material-topbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding: 7px 10px 7px 60px;
+  }
+
+  .admin-material-page {
+    height: calc(100dvh - 58px);
+
+    padding: 18px 12px 28px;
+  }
+
+  .admin-material-brand {
+    grid-template-columns: 40px;
+    gap: 0;
+  }
+
+  .admin-material-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .admin-material-brand-copy,
+  .admin-material-topbar-center,
+  .admin-material-topbar-spacer {
+    display: none;
+  }
+
+  .admin-material-primary {
+    min-height: 38px;
+    padding-inline: 10px;
+
+    font-size: 9.5px;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .admin-material-brand {
+    grid-template-columns: 36px;
+  }
+
+  .admin-material-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+.row-actions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.row-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.row-actions button:active {
+  transform: translateY(0);
+}
+
+.row-actions button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.row-actions .edit:hover {
+  color: var(--cv-text, #fff);
+  background: var(--cv-hover, #303030);
+  border-color: var(--cv-border-strong, #666);
+}
+
+.row-actions .delete {
+  color: var(--cv-danger, #b42318);
+  background: var(--cv-danger-soft, #fff4f2);
+  border-color: var(--cv-danger-line, #fecdca);
+}
+
+.row-actions .delete:hover {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+
+
+/* =========================================================
+   APP TOAST
+   ========================================================= */
+
+.app-toast-wrap {
+  position: fixed;
+  z-index: 3000;
+  right: 18px;
+  bottom: 18px;
+  width: min(390px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.app-toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 10px;
+  min-height: 72px;
+  padding: 13px 12px 15px;
+  overflow: hidden;
+  color: var(--cv-text);
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+  animation: admin-material-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-toast .toast-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.app-toast .toast-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.app-toast .toast-copy strong,
+.app-toast .toast-copy span {
+  display: block;
+}
+
+.app-toast .toast-copy strong {
+  color: var(--cv-text);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-toast .toast-copy span {
+  margin-top: 4px;
+  color: var(--cv-text-2);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.app-toast .toast-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--cv-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.app-toast .toast-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.app-toast .toast-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  transform-origin: left center;
+  animation: admin-material-toast-timer 5s linear forwards;
+}
+
+.app-toast.toast-success {
+  border-color: var(--cv-ok-line);
+}
+
+.app-toast.toast-success .toast-icon {
+  color: var(--cv-ok);
+  background: var(--cv-ok-soft);
+}
+
+.app-toast.toast-success .toast-timer {
+  background: var(--cv-ok);
+}
+
+.app-toast.toast-warning .toast-icon {
+  color: var(--cv-warn);
+  background: color-mix(in srgb, var(--cv-warn) 13%, var(--cv-surface));
+}
+
+.app-toast.toast-warning .toast-timer {
+  background: var(--cv-warn);
+}
+
+.app-toast.toast-error {
+  border-color: var(--cv-danger-line);
+}
+
+.app-toast.toast-error .toast-icon {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+}
+
+.app-toast.toast-error .toast-timer {
+  background: var(--cv-danger);
+}
+
+.app-toast.toast-info .toast-icon {
+  color: var(--cv-accent);
+  background: var(--cv-surface-2);
+}
+
+.app-toast.toast-info .toast-timer {
+  background: var(--cv-accent);
+}
+
+@keyframes admin-material-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes admin-material-toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .catalog-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .app-toast-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast,
+  .app-toast .toast-timer {
+    animation: none;
+  }
+}

@@ -1,0 +1,152 @@
+@if (share.isOpen()) {
+<div
+  class="share-backdrop"
+  role="presentation"
+  (mousedown)="closeOnBackdrop($event)"
+>
+  <section
+    class="share-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-title"
+  >
+    <header>
+      <span class="share-icon" aria-hidden="true">↗</span>
+      <div>
+        <small>GÜVENLİ İNCELEME</small>
+        <h2 id="share-title">Projeyi bağlantıyla paylaş</h2>
+      </div>
+      <button
+        type="button"
+        aria-label="Pencereyi kapat"
+        (click)="share.close()"
+      >
+        ×
+      </button>
+    </header>
+
+    <p class="share-intro">
+      <strong>{{ session.currentProject()?.name }}</strong> projesini dosya
+      göndermeden paylaşın. Ziyaretçiler çizimi inceleyebilir, katmanları
+      kullanabilir ve kendi geçici ölçümlerini yapabilir.
+    </p>
+
+    <section class="create-section" aria-label="Yeni paylaşım bağlantısı">
+      <div class="create-row">
+        <label
+          ><span>Yeni bağlantının süresi</span
+          ><select
+            [value]="share.expiresInDays()"
+            (change)="updateExpiry($event)"
+          >
+            <option value="7">7 gün</option>
+            <option value="30">30 gün</option>
+            <option value="90">90 gün</option>
+            <option value="0">Süresiz</option>
+          </select></label
+        >
+        <button
+          type="button"
+          class="create-button"
+          [disabled]="share.isBusy()"
+          (click)="share.create()"
+        >
+          {{ share.isBusy() ? 'İşleniyor…' : 'Oluştur ve kopyala' }}
+        </button>
+      </div>
+      <div class="security-info">
+        <span aria-hidden="true">◆</span
+        ><small
+          >Her bağlantı bağımsızdır ve aşağıdaki listeden tek tek kapatılabilir.
+          Güvenlik nedeniyle eski bağlantıların ham anahtarı sunucuda
+          saklanmaz.</small
+        >
+      </div>
+    </section>
+
+    @if (share.shareUrl()) {
+    <section class="current-link" aria-label="Yeni oluşturulan bağlantı">
+      <div class="current-link-title">
+        <span>YENİ BAĞLANTI</span
+        ><strong
+          >{{ formatExpiry(share.expiresAt()) }} tarihine kadar geçerli</strong
+        >
+      </div>
+      <div class="url-row">
+        <input
+          type="text"
+          readonly
+          [value]="share.shareUrl()"
+          (focus)="$any($event.target).select()"
+        /><button type="button" (click)="share.copy()">Kopyala</button>
+      </div>
+      <small
+        >Bu adres güvenlik nedeniyle yalnızca oluşturulduğu anda
+        gösterilir.</small
+      >
+    </section>
+    }
+
+    <section class="link-history" aria-label="Paylaşım bağlantısı geçmişi">
+      <header>
+        <div>
+          <span>BAĞLANTI YÖNETİMİ</span>
+          <h3>Önceki paylaşımlar</h3>
+        </div>
+        @if (share.activeLinkCount() > 0) {
+        <button
+          type="button"
+          class="revoke-all"
+          [disabled]="share.isBusy()"
+          (click)="share.revokeAll()"
+        >
+          Tüm etkinleri kapat
+        </button>
+        }
+      </header>
+
+      <div class="link-list">
+        @if (share.isLoadingLinks()) {
+        <div class="history-state">Bağlantılar yükleniyor…</div>
+        } @else { @for (link of share.links(); track link.id) {
+        <article class="link-item" [attr.data-status]="link.status">
+          <span class="link-status">{{ statusLabel(link) }}</span>
+          <div>
+            <strong>{{ formatCreated(link.createdAt) }}</strong
+            ><small
+              >{{ link.expiresAt ? 'Bitiş: ' + formatExpiry(link.expiresAt) :
+              'Süresiz bağlantı' }}</small
+            >
+          </div>
+          @if (link.status === 'ACTIVE') {
+          <button
+            type="button"
+            [disabled]="share.isBusy()"
+            (click)="share.revoke(link.id)"
+          >
+            Kapat
+          </button>
+          } @else {
+          <span class="closed-mark" aria-hidden="true">—</span>
+          }
+        </article>
+        } @empty {
+        <div class="history-state">
+          Bu proje için daha önce bağlantı oluşturulmamış.
+        </div>
+        } }
+      </div>
+    </section>
+
+    @if (share.copyMessage(); as message) {
+    <div class="message success">{{ message }}</div>
+    } @if (share.errorMessage(); as message) {
+    <div class="message error">{{ message }}</div>
+    }
+    <footer class="dialog-footer">
+      <span>Asıl proje, ziyaretçilerin ölçümlerinden etkilenmez.</span
+      ><button type="button" (click)="share.close()">Tamam</button>
+    </footer>
+  </section>
+</div>
+}

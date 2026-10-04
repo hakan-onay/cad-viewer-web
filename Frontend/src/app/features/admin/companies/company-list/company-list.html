@@ -1,0 +1,239 @@
+<header class="company-list-topbar">
+  <div class="brand-zone">
+    <app-navigation></app-navigation>
+
+    <a routerLink="/admin" class="brand">
+      <img
+        class="app-logo"
+        src="/assets/branding/cad-viewer-logo.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <span class="brand-copy">
+        <strong>OldCity Central</strong>
+      </span>
+    </a>
+  </div>
+
+  <div class="topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="company-list-page">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">ŞİRKET YÖNETİMİ</span>
+      <h1>Şirketler</h1>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-title">
+      <div class="table-title-copy">
+        <strong>{{ admin.companyCount() }} şirket</strong>
+        <span>{{ admin.activeCompanyCount() }} tanesi aktif</span>
+      </div>
+
+      <a routerLink="/admin/companies/new" class="new-company-button">
+        ＋ Yeni Şirket
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Şirket</th>
+            <th>İletişim</th>
+            <th>Vergi No</th>
+            <th>Durum</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (company of admin.companies(); track company.id) {
+          <tr>
+            <td>
+              <div class="company-cell">
+                <div class="avatar" [class.has-logo]="!!company.logoUrl">
+                  @if (company.logoUrl) {
+                  <img
+                    [appAuthenticatedSrc]="company.logoUrl"
+                    [alt]="company.name + ' logosu'"
+                    loading="lazy"
+                  />
+                  } @else {
+                  <span> {{ company.name.slice(0, 2).toUpperCase() }} </span>
+                  }
+                </div>
+
+                <div>
+                  <strong>{{ company.name }}</strong>
+                  <span> {{ company.address || 'Adres girilmedi' }} </span>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <strong>{{ company.email }}</strong>
+              <span>{{ company.phone }}</span>
+            </td>
+
+            <td>{{ company.taxNumber || '—' }}</td>
+
+            <td>
+              <button
+                class="status"
+                [class.passive]="!company.isActive"
+                type="button"
+                [disabled]="admin.isMutating()"
+                (click)="requestToggleCompany(company.id)"
+              >
+                {{ company.isActive ? 'Aktif' : 'Pasif' }}
+              </button>
+            </td>
+
+            <td>
+              <div class="actions">
+                <a
+                  class="edit-company"
+                  [routerLink]="[
+                      '/admin/companies',
+                      company.id
+                    ]"
+                  title="Şirketi düzenle"
+                  aria-label="Şirketi düzenle"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 20h4l10.6-10.6a2.1 2.1 0 0 0 0-3L17.6 5.4a2.1 2.1 0 0 0-3 0L4 16v4Z"
+                    />
+                    <path d="m13.8 6.2 4 4" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  class="toggle-company"
+                  [class.activate]="!company.isActive"
+                  [disabled]="admin.isMutating()"
+                  [title]="company.isActive ? 'Şirketi pasifleştir' : 'Şirketi aktifleştir'"
+                  [attr.aria-label]="company.isActive ? 'Şirketi pasifleştir' : 'Şirketi aktifleştir'"
+                  (click)="requestToggleCompany(company.id)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v9" />
+                    <path d="M7.1 5.8a8 8 0 1 0 9.8 0" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="empty">Henüz şirket tanımlanmadı.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+@if (pendingCompany(); as company) {
+<div
+  class="company-confirm-backdrop"
+  role="presentation"
+  (click)="cancelToggleCompany()"
+>
+  <section
+    class="company-confirm-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="company-status-dialog-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div
+      class="company-confirm-icon"
+      [class.activate]="!company.isActive"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3v9" />
+        <path d="M7.1 5.8a8 8 0 1 0 9.8 0" />
+      </svg>
+    </div>
+
+    <div class="company-confirm-copy">
+      <span>ŞİRKET DURUMU</span>
+
+      <h2 id="company-status-dialog-title">
+        {{ company.isActive ? 'Şirket pasifleştirilsin mi?' : 'Şirket
+        aktifleştirilsin mi?' }}
+      </h2>
+
+      <p>
+        <strong>{{ company.name }}</strong>
+        {{ company.isActive ? ' pasif duruma alınacak ve uygulama erişimi
+        kapatılacak.' : ' yeniden aktif duruma alınacak ve uygulama erişimi
+        açılacak.' }}
+      </p>
+    </div>
+
+    <div class="company-confirm-actions">
+      <button
+        type="button"
+        class="cancel"
+        [disabled]="admin.isMutating()"
+        (click)="cancelToggleCompany()"
+      >
+        Vazgeç
+      </button>
+
+      <button
+        type="button"
+        class="confirm"
+        [class.activate]="!company.isActive"
+        [disabled]="admin.isMutating()"
+        (click)="confirmToggleCompany()"
+      >
+        {{ admin.isMutating() ? 'Güncelleniyor…' : company.isActive ?
+        'Pasifleştir' : 'Aktifleştir' }}
+      </button>
+    </div>
+  </section>
+</div>
+} @if (toast(); as currentToast) {
+<div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+  <section
+    class="app-toast"
+    [class.toast-success]="currentToast.type === 'success'"
+    [class.toast-warning]="currentToast.type === 'warning'"
+    [class.toast-error]="currentToast.type === 'error'"
+    [class.toast-info]="currentToast.type === 'info'"
+    [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+  >
+    <div class="toast-icon" aria-hidden="true">
+      @switch (currentToast.type) { @case ('success') { ✓ } @case ('warning') {
+      ! } @case ('error') { × } @default { i } }
+    </div>
+
+    <div class="toast-copy">
+      <strong>{{ currentToast.title }}</strong>
+      <span>{{ currentToast.message }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="toast-close"
+      aria-label="Uyarıyı kapat"
+      (click)="closeToast()"
+    >
+      ×
+    </button>
+
+    <span class="toast-timer" aria-hidden="true"></span>
+  </section>
+</div>
+}

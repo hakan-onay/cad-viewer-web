@@ -1,0 +1,357 @@
+<!-- Hamburger -->
+<button
+  type="button"
+  class="nav-toggle"
+  [class.is-open]="menuOpen()"
+  [attr.aria-expanded]="menuOpen()"
+  aria-controls="main-sidenav"
+  aria-label="Ana menüyü aç veya kapat"
+  (click)="toggleMenu()"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+@if (menuOpen()) {
+<button
+  type="button"
+  class="sidenav-backdrop"
+  aria-label="Menüyü kapat"
+  (click)="closeMenu()"
+></button>
+}
+
+<aside
+  id="main-sidenav"
+  class="sidenav"
+  [class.is-open]="menuOpen()"
+  aria-label="Ana uygulama menüsü"
+>
+  <div class="sidenav-header">
+    <a
+      class="sidenav-brand"
+      routerLink="/dashboard"
+      aria-label="OldCity Central"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-logo">
+        <img src="/assets/branding/cad-viewer-logo.png" alt="" />
+      </span>
+
+      <span class="sidenav-brand-copy">
+        <strong>OldCity Central</strong>
+        <small>{{ company.companyName() || "Çalışma alanı" }}</small>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="sidenav-close"
+      aria-label="Menüyü kapat"
+      (click)="closeMenu()"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="sidenav-menu">
+    <p class="sidenav-heading">ÇALIŞMA ALANI</p>
+
+    <a
+      class="sidenav-item"
+      routerLink="/dashboard"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 11 12 4l8 7" />
+          <path d="M6 10v10h12V10" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Ana Sayfa</strong>
+        <small>Projeler ve özet</small>
+      </span>
+    </a>
+
+    <a
+      class="sidenav-item"
+      routerLink="/viewer"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 10h18M9 10v10" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Çizim Görüntüleyici</strong>
+        <small>DWG ve DXF</small>
+      </span>
+    </a>
+
+    @if (viewerActions()) {
+    <p class="sidenav-heading">PROJE İŞLEMLERİ</p>
+
+    <button class="sidenav-item" type="button" (click)="openProjectLibrary()">
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 5h6l2 2h8v12H4z" />
+          <path d="M8 11h8M8 15h5" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Projeler</strong>
+        <small>{{ session.recentProjects().length }} kayıtlı çalışma</small>
+      </span>
+    </button>
+
+    <button
+      class="sidenav-item"
+      type="button"
+      [disabled]="fileLoading()"
+      (click)="openFilePicker()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M5 4h9l5 5v11H5z" />
+          <path d="M14 4v5h5M12 12v6M9 15h6" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong
+          >{{ fileLoading() ? "Proje açılıyor…" : "Yeni Proje Aç" }}</strong
+        >
+        <small>DWG veya DXF seç</small>
+      </span>
+    </button>
+
+    @if (fileOpen()) {
+    <button
+      class="sidenav-item"
+      type="button"
+      [disabled]="saving() || fileLoading()"
+      (click)="shareProject()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M14 5h5v5" />
+          <path d="M10 14 19 5" />
+          <path d="M19 13v6H5V5h6" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Projeyi Paylaş</strong>
+        <small>İnceleme bağlantısı oluştur</small>
+      </span>
+    </button>
+
+    <button
+      class="sidenav-item sidenav-item-danger"
+      type="button"
+      (click)="closeCurrentFile()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Dosyayı Kapat</strong>
+        <small>Mevcut CAD projesini kapat</small>
+      </span>
+    </button>
+    } }
+
+    <p class="sidenav-heading">TEKLİFLER</p>
+
+    <a
+      class="sidenav-item"
+      routerLink="/teklifler"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M5 3h9l5 5v13H5z" />
+          <path d="M14 3v5h5M8 13h8M8 17h5" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Tekliflerim</strong>
+        <small>Şirket arşivi</small>
+      </span>
+    </a>
+
+    <a
+      class="sidenav-item"
+      routerLink="/teklif-hazirla"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Teklif Hazırla</strong>
+        <small>Malzeme ve işçilik</small>
+      </span>
+    </a>
+
+    <p class="sidenav-heading">MALZEMELER</p>
+
+    <a
+      class="sidenav-item"
+      routerLink="/malzemeler"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 7h16M6 7v12h12V7" />
+          <path d="M9 7V4h6v3M9 12h6M9 16h4" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Malzeme Kataloğu</strong>
+        <small>Şirket malzemelerini yönet</small>
+      </span>
+    </a>
+
+    <p class="sidenav-heading">HESAP</p>
+
+    <button class="sidenav-item" type="button" (click)="openSettings()">
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"
+          />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>
+          {{ auth.currentUser()?.role === "COMPANY_ADMIN" ? "Şirket Ayarları" :
+          "Hesap Ayarları" }}
+        </strong>
+        <small>Profil, şifre, logo</small>
+      </span>
+    </button>
+
+    @if (auth.currentUser()?.role === "COMPANY_ADMIN") {
+    <a
+      class="sidenav-item"
+      routerLink="/admin/users"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 20c.7-4 2.5-6 5.5-6s4.8 2 5.5 6" />
+          <path d="M16 7a3 3 0 0 1 0 6M16.5 15c2.2.5 3.6 2.2 4 5" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Şirket Kullanıcıları</strong>
+        <small>Çalışan hesaplarını yönet</small>
+      </span>
+    </a>
+    } @if (auth.currentUser()?.role === "SUPERUSER") {
+    <a
+      class="sidenav-item"
+      routerLink="/admin"
+      routerLinkActive="is-active"
+      (click)="closeMenu()"
+    >
+      <span class="sidenav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z" />
+        </svg>
+      </span>
+      <span class="sidenav-label">
+        <strong>Yönetim Paneli</strong>
+        <small>Şirket ve kullanıcı</small>
+      </span>
+    </a>
+    }
+  </nav>
+
+  <footer class="sidenav-foot">
+    <div class="sidenav-user">
+      <span class="sidenav-avatar" aria-hidden="true">
+        {{ (auth.currentUser()?.fullName || "K") .slice(0, 1)
+        .toLocaleUpperCase("tr-TR") }}
+      </span>
+      <span class="sidenav-user-copy">
+        <strong>{{ auth.currentUser()?.fullName }}</strong>
+        <small>{{ auth.currentUser()?.username }}</small>
+      </span>
+    </div>
+
+    <button type="button" class="sidenav-logout" (click)="logout()">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9" />
+      </svg>
+      <span>Çıkış Yap</span>
+    </button>
+  </footer>
+</aside>
+
+<app-profile-settings />
+
+@if (session.closeDialogOpen()) {
+<div class="save-dialog-backdrop" role="presentation">
+  <section
+    class="save-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="global-save-dialog-title"
+  >
+    <span class="save-dialog-icon" aria-hidden="true">⌁</span>
+    <h2 id="global-save-dialog-title">Değişiklikler kaydedilsin mi?</h2>
+    <p>
+      Ölçümler, malzeme listesi, katmanlar, zoom ve ekran konumu kaydedilecek.
+    </p>
+    <div class="save-dialog-actions">
+      <button type="button" (click)="session.cancelPendingAction()">
+        İptal
+      </button>
+      <button
+        type="button"
+        class="dialog-discard"
+        (click)="session.discardAndContinue()"
+      >
+        Kaydetme
+      </button>
+      <button
+        type="button"
+        class="dialog-save"
+        [disabled]="session.isSaving()"
+        (click)="session.saveAndContinue()"
+      >
+        {{ session.isSaving() ? "Kaydediliyor…" : "Kaydet" }}
+      </button>
+    </div>
+  </section>
+</div>
+}

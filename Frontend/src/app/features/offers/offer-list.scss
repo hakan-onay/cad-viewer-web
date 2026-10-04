@@ -1,0 +1,2106 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+
+  color: var(--cv-text);
+
+  background: var(--cv-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.offers-page {
+  height: 100dvh;
+  min-height: 100dvh;
+
+  padding-left: 0;
+
+  overflow: auto;
+
+  background: var(--cv-bg);
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.offers-topbar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.brand-zone {
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.brand-zone > a.brand {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-zone .app-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-copy strong,
+.brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+
+/* =========================================================
+   COMPANY
+   ========================================================= */
+
+.company-name {
+  justify-self: center;
+
+  min-width: 0;
+  max-width: min(360px, 34vw);
+
+  text-align: center;
+}
+
+.company-name small {
+  display: block;
+
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.company-name strong {
+  display: block;
+
+  max-width: 100%;
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   NEW OFFER
+   ========================================================= */
+
+.new-offer {
+  justify-self: end;
+
+  padding:
+    11px
+    15px;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  background:
+    var(--cv-accent);
+
+  border-radius: 10px;
+
+  font-size: 11px;
+
+  font-weight: 850;
+
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.new-offer:hover {
+  background:
+    var(--cv-accent-hover);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.offers-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 48px 24px 80px;
+  box-sizing: border-box;
+}
+
+.page-heading,
+.offer-stats,
+.offer-search,
+.offer-table {
+  width: 100%;
+
+  margin-inline: auto;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.page-heading span {
+  color: var(--cv-muted);
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.2px;
+}
+
+.page-heading h1 {
+  margin:
+    9px
+    0
+    0;
+
+  font-size: 34px;
+}
+
+.page-heading p {
+  margin:
+    10px
+    0
+    0;
+
+  color: var(--cv-muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.offer-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 13px;
+
+  margin-top: 30px;
+}
+
+.offer-stats article {
+  padding: 20px;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 14px;
+}
+
+.offer-stats span,
+.offer-stats strong,
+.offer-stats small {
+  display: block;
+}
+
+.offer-stats span {
+  color: var(--cv-muted);
+
+  font-size: 9px;
+}
+
+.offer-stats strong {
+  margin-top: 10px;
+
+  font-size: 22px;
+}
+
+.offer-stats small {
+  margin-top: 7px;
+
+  color: var(--cv-muted);
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   LIST SEARCH
+   ========================================================= */
+
+.offer-search {
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    space-between;
+
+  gap: 14px;
+
+  margin-top: 22px;
+
+  padding: 12px;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 12px;
+}
+
+.offer-search label {
+  position: relative;
+
+  display: block;
+
+  width:
+    min(620px, 100%);
+}
+
+.search-icon {
+  position: absolute;
+
+  top: 50%;
+  left: 12px;
+
+  color: var(--cv-muted);
+
+  font-size: 16px;
+
+  transform:
+    translateY(-50%);
+
+  pointer-events: none;
+}
+
+.offer-search input {
+  width: 100%;
+
+  height: 42px;
+
+  padding:
+    0
+    42px
+    0
+    38px;
+
+  color: var(--cv-text);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 9px;
+
+  outline: none;
+
+  font: inherit;
+
+  font-size: 10px;
+}
+
+.offer-search input:focus {
+  border-color:
+    var(--cv-border-strong);
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    color-mix(
+      in srgb,
+      var(--cv-accent) 12%,
+      transparent
+    );
+}
+
+.offer-search input::placeholder {
+  color: var(--cv-muted);
+}
+
+
+/* =========================================================
+   SEARCH META
+   ========================================================= */
+
+.search-meta {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  flex: none;
+
+  color: var(--cv-muted);
+
+  font-size: 9px;
+}
+
+.search-meta strong {
+  color: var(--cv-text);
+}
+
+.search-meta button,
+.clear-empty-search {
+  min-height: 32px;
+
+  padding:
+    0
+    10px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 7px;
+
+  font: inherit;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.search-meta button:hover,
+.clear-empty-search:hover {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+
+  border-color:
+    var(--cv-border-strong);
+}
+
+
+/* =========================================================
+   ADDRESS
+   ========================================================= */
+
+.offer-address {
+  max-width: 340px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.offer-table {
+  margin-top: 28px;
+
+  overflow: hidden;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 14px;
+}
+
+
+/* =========================================================
+   TABLE GRID
+   ========================================================= */
+
+.table-head,
+.offer-table article {
+  display: grid;
+
+  grid-template-columns:
+    minmax(250px, 1.5fr)
+    minmax(150px, 1fr)
+    minmax(140px, 0.8fr)
+    130px
+    110px;
+
+  align-items: center;
+
+  gap: 13px;
+}
+
+
+/* =========================================================
+   TABLE HEAD
+   ========================================================= */
+
+.table-head {
+  padding:
+    12px
+    18px;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    var(--cv-surface-2);
+
+  border-bottom:
+    1px solid var(--cv-border);
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   TABLE ROW
+   ========================================================= */
+
+.offer-table article {
+  min-height: 82px;
+
+  padding:
+    12px
+    18px;
+
+  border-bottom:
+    1px solid var(--cv-border);
+
+  transition:
+    background-color 0.15s ease;
+}
+
+.offer-table article:last-of-type {
+  border-bottom: 0;
+}
+
+.offer-table article:hover {
+  background:
+    var(--cv-hover);
+}
+
+
+/* =========================================================
+   MAIN OFFER
+   ========================================================= */
+
+.offer-main {
+  min-width: 0;
+
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.offer-main small,
+.offer-main strong,
+.offer-main span,
+.offer-table article > div small,
+.offer-table article > div strong {
+  display: block;
+}
+
+.offer-main small {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+}
+
+.offer-main strong {
+  margin-top: 6px;
+
+  overflow: hidden;
+
+  font-size: 12px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.offer-main > span,
+.offer-table article > div small {
+  margin-top: 5px;
+
+  color: var(--cv-muted);
+
+  font-size: 8px;
+}
+
+.offer-table article > div strong {
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   CUSTOMER / ADDRESS
+   ========================================================= */
+
+.customer-address {
+  min-width: 0;
+}
+
+.customer-address strong {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SOURCE
+   ========================================================= */
+
+.source {
+  min-width: 0;
+}
+
+.source > span {
+  display: inline-flex;
+
+  padding:
+    4px
+    6px;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    var(--cv-surface-3);
+
+  border-radius: 5px;
+
+  font-size: 7px;
+
+  font-weight: 900;
+}
+
+.source > span.cad {
+  color:
+    var(--cv-ok);
+
+  background:
+    var(--cv-ok-soft);
+}
+
+.source small {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   AMOUNT
+   ========================================================= */
+
+.amount {
+  font-size: 11px;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ROW ACTIONS
+   Offer Editor ile aynı kalem + çöp kutusu ikon dili
+   ========================================================= */
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.row-actions a,
+.row-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+  padding: 0;
+
+  color: var(--cv-muted);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 6px;
+
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.row-actions a:hover,
+.row-actions button:hover:not(:disabled) {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-border-strong);
+}
+
+.row-actions svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.row-actions .edit-offer:hover {
+  color: #ffffff;
+  background: #3f4650;
+  border-color: #737b86;
+}
+
+.row-actions .delete-offer {
+  color: #fda4af;
+}
+
+.row-actions .delete-offer:hover:not(:disabled) {
+  color: #ffffff;
+  background: #b42318;
+  border-color: #d92d20;
+}
+
+.row-actions .delete-offer:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .row-actions {
+    gap: 3px;
+  }
+
+  .row-actions a,
+  .row-actions button {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    min-height: 27px;
+    padding: 0;
+  }
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty-offers {
+  display: grid;
+
+  justify-items: center;
+
+  padding:
+    70px
+    20px;
+
+  text-align: center;
+}
+
+.empty-offers > span {
+  font-size: 30px;
+}
+
+.empty-offers strong {
+  margin-top: 12px;
+}
+
+.empty-offers p {
+  max-width: 500px;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11px;
+}
+
+.empty-offers a {
+  padding:
+    10px
+    14px;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  background:
+    var(--cv-accent);
+
+  border-radius: 9px;
+
+  font-size: 10px;
+
+  font-weight: 850;
+}
+
+.empty-offers a:hover {
+  background:
+    var(--cv-accent-hover);
+}
+
+.empty-offers
+.clear-empty-search {
+  margin-top: 4px;
+}
+
+
+/* =========================================================
+   DELETE BACKDROP
+   ========================================================= */
+
+.delete-backdrop {
+  position: fixed;
+
+  z-index: 2000;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 20px;
+
+  background:
+    rgba(0, 0, 0, 0.62);
+
+  backdrop-filter:
+    blur(6px);
+
+  animation:
+    delete-backdrop-enter
+    0.15s
+    ease-out;
+}
+
+
+/* =========================================================
+   DELETE DIALOG
+   ========================================================= */
+
+.delete-dialog {
+  width:
+    min(500px, 100%);
+
+  max-height:
+    calc(100dvh - 40px);
+
+  overflow-y: auto;
+
+  padding: 24px;
+
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 17px;
+
+  box-shadow:
+    0
+    26px
+    80px
+    rgba(0, 0, 0, 0.32);
+
+  animation:
+    delete-dialog-enter
+    0.18s
+    ease-out;
+}
+
+
+/* =========================================================
+   DELETE HEADER
+   ========================================================= */
+
+.delete-dialog-header {
+  display: flex;
+
+  align-items:
+    flex-start;
+
+  gap: 13px;
+}
+
+.delete-dialog-header > div {
+  min-width: 0;
+}
+
+.delete-dialog-icon {
+  display: grid;
+
+  place-items: center;
+
+  flex:
+    0
+    0
+    auto;
+
+  width: 42px;
+  height: 42px;
+
+  color: #b42318;
+
+  background: #fff4f2;
+
+  border:
+    1px solid #fecdca;
+
+  border-radius: 11px;
+}
+
+.delete-dialog-icon svg {
+  width: 19px;
+  height: 19px;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+.delete-eyebrow {
+  display: block;
+
+  margin-top: 1px;
+
+  color: #b42318;
+
+  font-size: 8px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.1px;
+}
+
+.delete-dialog h2 {
+  margin:
+    6px
+    0
+    0;
+
+  font-size: 19px;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.2px;
+}
+
+
+/* =========================================================
+   DELETE COPY
+   ========================================================= */
+
+.delete-dialog-copy {
+  margin-top: 20px;
+}
+
+.delete-dialog-copy > p {
+  margin: 0;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 10px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   DELETE TARGET
+   ========================================================= */
+
+.delete-target {
+  margin-top: 16px;
+
+  padding:
+    13px
+    14px;
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid var(--cv-border);
+
+  border-radius: 10px;
+}
+
+.delete-target span,
+.delete-target strong,
+.delete-target small {
+  display: block;
+}
+
+.delete-target span {
+  color:
+    var(--cv-muted);
+
+  font-size: 7px;
+
+  font-weight: 850;
+
+  letter-spacing: 0.8px;
+
+  text-transform: uppercase;
+}
+
+.delete-target strong {
+  margin-top: 5px;
+
+  color:
+    var(--cv-text);
+
+  font-size: 12px;
+}
+
+.delete-target small {
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 9px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   DELETE WARNING
+   ========================================================= */
+
+.delete-warning {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 12px;
+
+  padding:
+    10px
+    11px;
+
+  color: #b42318;
+
+  background: #fff4f2;
+
+  border:
+    1px solid #fecdca;
+
+  border-radius: 9px;
+}
+
+.delete-warning > span {
+  display: grid;
+
+  place-items: center;
+
+  flex:
+    0
+    0
+    auto;
+
+  width: 20px;
+  height: 20px;
+
+  background: #fee4e2;
+
+  border-radius: 50%;
+
+  font-size: 10px;
+
+  font-weight: 900;
+}
+
+.delete-warning p {
+  margin: 0;
+
+  color: inherit;
+
+  font-size: 9px;
+
+  line-height: 1.45;
+}
+
+.delete-warning strong {
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   DELETE ACTIONS
+   ========================================================= */
+
+.delete-dialog-actions {
+  display: flex;
+
+  justify-content:
+    flex-end;
+
+  gap: 8px;
+
+  margin-top: 22px;
+}
+
+.delete-dialog-actions button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 92px;
+
+  min-height: 38px;
+
+  padding:
+    0
+    14px;
+
+  border-radius: 9px;
+
+  font: inherit;
+
+  font-size: 9px;
+
+  font-weight: 850;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+.delete-cancel {
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface-2);
+
+  border:
+    1px solid var(--cv-border);
+}
+
+.delete-cancel:hover:not(:disabled) {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+
+  border-color:
+    var(--cv-border-strong);
+}
+
+
+/* =========================================================
+   CONFIRM BUTTON
+   ========================================================= */
+
+.delete-confirm {
+  color: #fff;
+
+  background: #b42318;
+
+  border:
+    1px solid #b42318;
+}
+
+.delete-confirm:hover:not(:disabled) {
+  background: #912018;
+
+  border-color: #912018;
+
+  transform:
+    translateY(-1px);
+}
+
+.delete-dialog-actions
+button:disabled {
+  cursor: wait;
+
+  opacity: 0.55;
+}
+
+
+/* =========================================================
+   DELETE SPINNER
+   ========================================================= */
+
+.delete-spinner {
+  width: 13px;
+  height: 13px;
+
+  border:
+    2px solid
+    rgba(255, 255, 255, 0.35);
+
+  border-top-color: #fff;
+
+  border-radius: 50%;
+
+  animation:
+    delete-spin
+    0.65s
+    linear
+    infinite;
+}
+
+@keyframes delete-spin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   DELETE ANIMATION
+   ========================================================= */
+
+@keyframes delete-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes delete-dialog-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(8px)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   APP TOAST
+   Teklif Hazırla ile aynı uyarı modeli
+   ========================================================= */
+
+.app-toast-wrap {
+  position: fixed;
+
+  z-index: 2500;
+
+  right: 18px;
+  bottom: 18px;
+
+  width:
+    min(
+      390px,
+      calc(100vw - 32px)
+    );
+
+  pointer-events: none;
+}
+
+.app-toast {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    34px
+    minmax(0, 1fr)
+    30px;
+
+  align-items: start;
+
+  gap: 10px;
+
+  min-height: 72px;
+
+  padding:
+    13px
+    12px
+    15px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border-strong);
+
+  border-radius: 14px;
+
+  box-shadow:
+    var(--cv-shadow-lg);
+
+  pointer-events: auto;
+
+  animation:
+    app-toast-in
+    180ms
+    cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    );
+}
+
+
+/* =========================================================
+   TOAST ICON
+   ========================================================= */
+
+.app-toast .toast-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  font-weight: 900;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   TOAST COPY
+   ========================================================= */
+
+.app-toast .toast-copy {
+  min-width: 0;
+
+  padding-top: 1px;
+}
+
+.app-toast .toast-copy strong,
+.app-toast .toast-copy span {
+  display: block;
+}
+
+.app-toast .toast-copy strong {
+  color:
+    var(--cv-text);
+
+  font-size: 12.5px;
+
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.app-toast .toast-copy span {
+  margin-top: 4px;
+
+  color:
+    var(--cv-text-2);
+
+  font-size: 11.5px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   TOAST CLOSE
+   ========================================================= */
+
+.app-toast .toast-close {
+  width:
+    30px !important;
+
+  min-width:
+    30px !important;
+
+  height:
+    30px !important;
+
+  min-height:
+    30px !important;
+
+  padding:
+    0 !important;
+
+  color:
+    var(--cv-muted);
+
+  background:
+    transparent;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  font: inherit;
+
+  font-size:
+    18px !important;
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.app-toast .toast-close:hover {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+}
+
+
+/* =========================================================
+   TOAST TIMER
+   ========================================================= */
+
+.app-toast .toast-timer {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 3px;
+
+  transform-origin:
+    left center;
+
+  animation:
+    app-toast-timer
+    5s
+    linear
+    forwards;
+}
+
+
+/* =========================================================
+   SUCCESS TOAST
+   ========================================================= */
+
+.app-toast.toast-success {
+  border-color:
+    var(--cv-ok-line);
+}
+
+.app-toast.toast-success
+.toast-icon {
+  color:
+    var(--cv-ok);
+
+  background:
+    var(--cv-ok-soft);
+}
+
+.app-toast.toast-success
+.toast-timer {
+  background:
+    var(--cv-ok);
+}
+
+
+/* =========================================================
+   WARNING TOAST
+   ========================================================= */
+
+.app-toast.toast-warning {
+  border-color:
+    color-mix(
+      in srgb,
+      var(--cv-warn) 40%,
+      var(--cv-border)
+    );
+}
+
+.app-toast.toast-warning
+.toast-icon {
+  color:
+    var(--cv-warn);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--cv-warn) 13%,
+      var(--cv-surface)
+    );
+}
+
+.app-toast.toast-warning
+.toast-timer {
+  background:
+    var(--cv-warn);
+}
+
+
+/* =========================================================
+   ERROR TOAST
+   ========================================================= */
+
+.app-toast.toast-error {
+  border-color:
+    var(--cv-danger-line);
+}
+
+.app-toast.toast-error
+.toast-icon {
+  color:
+    var(--cv-danger);
+
+  background:
+    var(--cv-danger-soft);
+}
+
+.app-toast.toast-error
+.toast-timer {
+  background:
+    var(--cv-danger);
+}
+
+
+/* =========================================================
+   INFO TOAST
+   ========================================================= */
+
+.app-toast.toast-info {
+  border-color:
+    var(--cv-accent-line);
+}
+
+.app-toast.toast-info
+.toast-icon {
+  color:
+    var(--cv-accent);
+
+  background:
+    var(--cv-accent-soft);
+}
+
+.app-toast.toast-info
+.toast-timer {
+  background:
+    var(--cv-accent);
+}
+
+
+/* =========================================================
+   TOAST ANIMATIONS
+   ========================================================= */
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(10px)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+@keyframes app-toast-timer {
+  from {
+    transform:
+      scaleX(1);
+  }
+
+  to {
+    transform:
+      scaleX(0);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .table-head {
+    display: none;
+  }
+
+  .offer-table article {
+    grid-template-columns:
+      1fr
+      auto;
+  }
+
+  .offer-table
+  article
+  > *:not(.offer-main):not(.amount):not(.row-actions) {
+    display: none;
+  }
+
+  .row-actions {
+    grid-column:
+      1 / -1;
+
+    justify-content:
+      flex-start;
+  }
+
+  .offer-stats {
+    grid-template-columns:
+      1fr;
+  }
+
+  .offers-topbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    padding-inline: 18px;
+  }
+
+  .company-name {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SEARCH RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .offer-search {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .offer-search label {
+    width: 100%;
+  }
+
+  .search-meta {
+    justify-content:
+      space-between;
+  }
+}
+
+
+/* =========================================================
+   TOAST MOBILE
+   ========================================================= */
+
+@media (max-width: 720px) {
+  .app-toast-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+
+    width: auto;
+  }
+
+  .app-toast {
+    grid-template-columns:
+      32px
+      minmax(0, 1fr)
+      30px;
+
+    min-height: 68px;
+
+    border-radius: 13px;
+  }
+
+  .app-toast
+  .toast-icon {
+    width: 32px;
+
+    height: 32px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .offers-topbar {
+    padding-inline: 12px;
+  }
+
+  .new-offer {
+    font-size: 0;
+  }
+
+  .new-offer::after {
+    content: "＋";
+
+    font-size: 17px;
+  }
+
+  .offers-content {
+    width: 100%;
+    padding: 30px 12px 80px;
+  }
+
+  .page-heading h1 {
+    font-size: 29px;
+  }
+
+  .offer-stats article {
+    padding: 17px;
+  }
+
+  .offer-table article {
+    padding:
+      13px
+      14px;
+  }
+
+  .amount {
+    text-align: right;
+  }
+
+  .delete-backdrop {
+    padding: 12px;
+  }
+
+  .delete-dialog {
+    padding: 19px;
+
+    border-radius: 14px;
+  }
+
+  .delete-dialog-header {
+    gap: 11px;
+  }
+
+  .delete-dialog h2 {
+    font-size: 17px;
+  }
+
+  .delete-dialog-actions {
+    display: grid;
+
+    grid-template-columns:
+      1fr
+      1fr;
+  }
+
+  .delete-dialog-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast {
+    animation: none;
+  }
+
+  .app-toast
+  .toast-timer {
+    animation: none;
+  }
+
+  .delete-backdrop,
+  .delete-dialog {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   CAD VIEWER TOPBAR EŞLEŞTİRME
+   Masaüstü ve mobil ölçüler CAD Viewer topbarıyla aynıdır.
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .offers-topbar {
+    gap: 10px;
+    padding: 0 12px 0 68px;
+  }
+}
+
+@media (max-width: 800px) {
+  .offers-topbar {
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .offers-topbar {
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding: 7px 10px 7px 60px;
+  }
+
+  .company-name {
+    display: none;
+  }
+
+  .brand-zone > a.brand {
+    grid-template-columns: 40px;
+    gap: 0;
+  }
+
+  .brand-zone .app-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-zone > a.brand {
+    grid-template-columns: 36px;
+  }
+
+  .brand-zone .app-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* =========================================================
+   2026-09-07 OFFER LIST OKUNABILIRLIK
+   Offer Editor ile aynı okunaklı tipografi ölçeği.
+   ========================================================= */
+
+.page-heading span {
+  font-size: 10.5px;
+}
+
+.page-heading h1 {
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+.offer-stats span {
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.offer-stats strong {
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.offer-stats small {
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.offer-search input {
+  font-size: 11.5px;
+}
+
+.search-meta {
+  font-size: 10.5px;
+}
+
+.search-meta button,
+.clear-empty-search {
+  min-height: 34px;
+  padding-inline: 12px;
+  font-size: 10px;
+}
+
+.table-head {
+  padding-block: 13px;
+  font-size: 10px;
+  letter-spacing: 0.55px;
+}
+
+.offer-table article {
+  min-height: 90px;
+  padding-block: 14px;
+}
+
+.offer-main small {
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.offer-main strong {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.offer-main > span,
+.offer-table article > div small {
+  margin-top: 6px;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.offer-table article > div strong {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.source > span {
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.amount {
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.row-actions a,
+.row-actions button {
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+  padding: 0;
+}
+
+.empty-offers strong {
+  font-size: 13px;
+}
+
+.empty-offers p {
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.empty-offers a {
+  font-size: 10.5px;
+}
+
+.delete-eyebrow {
+  font-size: 9.5px;
+}
+
+.delete-dialog h2 {
+  font-size: 20px;
+}
+
+.delete-dialog-copy > p {
+  font-size: 11.5px;
+}
+
+.delete-target span {
+  font-size: 9px;
+}
+
+.delete-target strong {
+  font-size: 13px;
+}
+
+.delete-target small {
+  font-size: 10.5px;
+}
+
+.delete-warning p {
+  font-size: 10.5px;
+}
+
+.delete-dialog-actions button {
+  font-size: 10.5px;
+}
+
+@media (max-width: 600px) {
+  .page-heading h1 {
+    font-size: 30px;
+  }
+
+  .offer-main strong {
+    font-size: 13px;
+  }
+
+  .amount {
+    font-size: 12.5px;
+  }
+}

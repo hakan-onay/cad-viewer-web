@@ -1,0 +1,7 @@
+package tr.com.cadviewer.common.exception;
+
+public class RateLimitExceededException extends RuntimeException {
+    public RateLimitExceededException(String message) {
+        super(message);
+    }
+}

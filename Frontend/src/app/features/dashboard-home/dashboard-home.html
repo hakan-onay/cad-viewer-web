@@ -1,0 +1,505 @@
+<header class="topbar">
+  <app-navigation />
+
+  <div class="brand">
+    <img
+      class="app-logo"
+      src="/assets/branding/cad-viewer-logo.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <div class="brand-copy">
+      <strong>OldCity Central</strong>
+    </div>
+  </div>
+</header>
+
+<main
+  class="dash"
+  [class.is-dragging]="isFileDragging()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <!-- =====================================================
+       GİZLİ DOSYA INPUT
+       ===================================================== -->
+
+  <input
+    #fileInput
+    type="file"
+    accept=".dwg,.dxf,application/acad,application/x-acad,application/dxf"
+    hidden
+    (change)="onFileSelected($event)"
+  />
+
+  <!-- =====================================================
+       ÜST ŞERİT
+       ===================================================== -->
+
+  <header class="dash-top">
+    <div class="dash-top-copy">
+      <span class="dash-kicker">
+        {{ company.companyName() }}
+      </span>
+
+      <h1>
+        {{ greeting() }}, {{ firstName() }}.
+      </h1>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       İSTATİSTİKLER
+       ===================================================== -->
+
+  <section
+    class="dash-stats"
+    aria-label="Şirket özeti"
+  >
+    <!-- PROJE -->
+
+    <article class="dash-stat">
+      <span
+        class="dash-stat-icon tone-brand"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="16"
+            rx="2"
+          />
+
+          <path d="M3 10h18M9 10v10" />
+        </svg>
+      </span>
+
+      <span class="dash-stat-label">
+        Şirket projeleri
+      </span>
+
+      <strong class="dash-stat-value">
+        {{ projectCount() }}
+      </strong>
+
+      <small>
+        {{ dwgCount() }} DWG ·
+        {{ dxfCount() }} DXF
+      </small>
+    </article>
+
+    <!-- TEKLİF -->
+
+    <article class="dash-stat">
+      <span
+        class="dash-stat-icon tone-info"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <path d="M5 3h9l5 5v13H5z" />
+
+          <path d="M14 3v5h5" />
+        </svg>
+      </span>
+
+      <span class="dash-stat-label">
+        Teklifler
+      </span>
+
+      <strong class="dash-stat-value">
+        {{ offerCount() }}
+      </strong>
+
+      <small>
+        Şirket genelindeki kayıtlar
+      </small>
+    </article>
+
+    <!-- TEKLİF HACMİ -->
+
+    <article class="dash-stat">
+      <span
+        class="dash-stat-icon tone-ok"
+        aria-hidden="true"
+      >
+        ₺
+      </span>
+
+      <span class="dash-stat-label">
+        Teklif hacmi
+      </span>
+
+      <strong class="dash-stat-value">
+        {{ formatCurrency(offerTotal()) }}
+      </strong>
+
+      <small>
+        KDV dahil toplam
+      </small>
+    </article>
+
+    <!-- SON ÇALIŞMA -->
+
+    <article class="dash-stat">
+      <span
+        class="dash-stat-icon tone-warn"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+          />
+
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </span>
+
+      <span class="dash-stat-label">
+        Son çalışma
+      </span>
+
+      @if (latestProject(); as project) {
+        <strong class="dash-stat-value small">
+          {{ formatRecentDate(project.lastOpenedAt) }}
+        </strong>
+
+        <small>
+          {{ project.name }}
+        </small>
+      } @else {
+        <strong class="dash-stat-value small">
+          —
+        </strong>
+
+        <small>
+          Henüz proje yok
+        </small>
+      }
+    </article>
+  </section>
+
+  <!-- =====================================================
+       ANA DASHBOARD
+       %50 PROJELER / %50 TEKLİFLER
+       ===================================================== -->
+
+  <div class="dash-grid">
+    <!-- ===================================================
+         SOL: ŞİRKET PROJELERİ
+         =================================================== -->
+
+    <section
+      class="dash-panel dash-main-panel"
+    >
+      <header class="dash-panel-head">
+        <div>
+          <h2>
+            Şirket projeleri
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          (click)="session.openProjectLibrary()"
+        >
+          Tümü
+        </button>
+      </header>
+
+      <div class="dash-projects">
+        @for (
+          project of recentProjects();
+          track project.id
+        ) {
+          <button
+            type="button"
+            class="dash-project"
+            (click)="openSavedProject(project.id)"
+          >
+            <span
+              class="dash-format"
+              [class.is-dwg]="project.format === 'dwg'"
+              [class.is-dxf]="project.format === 'dxf'"
+            >
+              {{ project.format.toUpperCase() }}
+            </span>
+
+            <span class="dash-project-copy">
+              <strong>
+                {{ project.name }}
+              </strong>
+
+              <small>
+                {{ project.originalFilename }}
+              </small>
+            </span>
+
+            <span class="dash-project-meta">
+              <small>
+                {{
+                  formatRecentDate(
+                    project.lastOpenedAt
+                  )
+                }}
+              </small>
+            </span>
+          </button>
+        } @empty {
+          <button
+            type="button"
+            class="dash-empty"
+            (click)="openFilePicker()"
+          >
+            <span
+              class="dash-empty-icon"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  d="M12 16V4M7 9l5-5 5 5M5 14v5h14v-5"
+                />
+              </svg>
+            </span>
+
+            <strong>
+              Henüz kayıtlı proje yok
+            </strong>
+
+            <small>
+              İlk DWG veya DXF dosyanızı açarak
+              şirket proje arşivini başlatın.
+            </small>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SAĞ: SON TEKLİFLER
+         =================================================== -->
+
+    <section
+      class="dash-panel dash-main-panel"
+    >
+      <header class="dash-panel-head">
+        <div>
+          <h2>
+            Son teklifler
+          </h2>
+        </div>
+
+        <a routerLink="/teklifler">
+          Tümü
+        </a>
+      </header>
+
+      <div class="dash-offers">
+        @for (
+          offer of recentOffers();
+          track offer.id
+        ) {
+          <a
+            [routerLink]="[
+              '/teklifler',
+              offer.id
+            ]"
+            class="dash-offer"
+          >
+            <span class="dash-offer-main">
+              <span class="dash-offer-head">
+                <span class="dash-offer-no">
+                  {{ offer.offerNumber }}
+                </span>
+
+                <span
+                  class="cv-pill"
+                  [class.is-ok]="
+                    !!offer.sourceProjectId
+                  "
+                >
+                  {{
+                    offer.sourceProjectId
+                      ? "CAD"
+                      : "MANUEL"
+                  }}
+                </span>
+              </span>
+
+              <strong>
+                {{
+                  offer.subject ||
+                    "Başlıksız teklif"
+                }}
+              </strong>
+
+              <small>
+                {{
+                  offer.related ||
+                    "Müşteri bilgisi girilmedi"
+                }}
+              </small>
+            </span>
+
+            <span class="dash-offer-foot">
+              <small>
+                {{ offer.itemCount }} kalem
+              </small>
+
+              <b>
+                {{
+                  formatCurrency(
+                    offer.grandTotal
+                  )
+                }}
+              </b>
+            </span>
+          </a>
+        } @empty {
+          <a
+            routerLink="/teklif-hazirla"
+            class="dash-empty"
+          >
+            <span
+              class="dash-empty-icon"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  d="M12 5v14M5 12h14"
+                />
+              </svg>
+            </span>
+
+            <strong>
+              Henüz teklif yok
+            </strong>
+
+            <small>
+              İlk teklifinizi hazırlayarak şirket
+              teklif arşivini oluşturun.
+            </small>
+          </a>
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================
+       DOSYA SÜRÜKLEME KATMANI
+       ===================================================== -->
+
+  @if (isFileDragging()) {
+    <div
+      class="dash-dropzone"
+      aria-hidden="true"
+    >
+      <div>
+        <strong>
+          Dosyayı buraya bırakın
+        </strong>
+
+        <small>
+          DWG veya DXF
+        </small>
+      </div>
+    </div>
+  }
+
+  <!-- =====================================================
+       YÜKLENİYOR
+       ===================================================== -->
+
+  @if (isBusy()) {
+    <div
+      class="dash-loading"
+      role="status"
+      aria-live="polite"
+    >
+      <span
+        class="dash-spinner"
+        aria-hidden="true"
+      ></span>
+
+      <strong>
+        {{
+          session.isRestoring()
+            ? "Proje açılıyor"
+            : "Çizim hazırlanıyor"
+        }}
+      </strong>
+
+      <small>
+        Dosya ve kayıtlı çalışma durumu yükleniyor…
+      </small>
+    </div>
+  }
+
+  <!-- =====================================================
+       HATA
+       ===================================================== -->
+
+  @if (
+    cadFile.errorMessage() ||
+    session.errorMessage()
+  ) {
+    <div
+      class="dash-error"
+      role="alert"
+    >
+      <span aria-hidden="true">
+        !
+      </span>
+
+      <div>
+        <strong>
+          İşlem tamamlanamadı
+        </strong>
+
+        <small>
+          {{
+            cadFile.errorMessage() ||
+              session.errorMessage()
+          }}
+        </small>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Kapat"
+        (click)="closeToast()"
+      >
+        ×
+      </button>
+    </div>
+  }
+</main>
+
+@defer (on idle) {
+  <app-project-library />
+}

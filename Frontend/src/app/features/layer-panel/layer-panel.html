@@ -1,0 +1,141 @@
+<aside
+  class="layer-panel"
+  [class.is-open]="!cadState.layersCollapsed()"
+  [attr.aria-hidden]="cadState.layersCollapsed()"
+>
+  @if (!cadState.layersCollapsed()) {
+    <header class="panel-header">
+      <div>
+        <span>ÇİZİM GEZGİNİ</span>
+        <h2>Katmanlar</h2>
+      </div>
+
+      <button
+        type="button"
+        class="panel-collapse"
+        title="Katmanlar panelini kapat"
+        aria-label="Katmanlar panelini kapat"
+        (click)="togglePanel()"
+      >
+        ×
+      </button>
+    </header>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-4-4"></path>
+      </svg>
+
+      <input
+        type="search"
+        placeholder="Katman ara"
+        aria-label="Katmanlarda ara"
+        [value]="searchTerm()"
+        (input)="onSearchInput($event)"
+      />
+
+      @if (hasSearchTerm()) {
+        <button
+          type="button"
+          class="clear-search"
+          title="Aramayı temizle"
+          aria-label="Katman aramasını temizle"
+          (click)="clearSearch()"
+        >
+          ×
+        </button>
+      }
+    </div>
+
+    <div class="layer-actions">
+      <button
+        type="button"
+        [disabled]="cadState.allLayersVisible()"
+        (click)="cadState.showAllLayers()"
+      >
+        Tümünü göster
+      </button>
+
+      <button
+        type="button"
+        [disabled]="cadState.allLayersHidden()"
+        (click)="cadState.hideAllLayers()"
+      >
+        Tümünü gizle
+      </button>
+    </div>
+
+    <div class="layer-count">
+      <span>
+        @if (hasSearchTerm()) {
+          {{ filteredLayers().length }} / {{ cadState.layers().length }} katman
+        } @else {
+          {{ cadState.layers().length }} katman
+        }
+      </span>
+
+      <span>{{ cadState.visibleLayerCount() }} görünür</span>
+    </div>
+
+    <section class="layer-list">
+      @for (layer of filteredLayers(); track layer.id) {
+        <div class="layer-row" [class.layer-hidden]="!layer.visible">
+          <button
+            type="button"
+            class="visibility-button"
+            [attr.aria-label]="
+              layer.visible
+                ? layer.name + ' katmanını gizle'
+                : layer.name + ' katmanını göster'
+            "
+            (click)="toggleLayerVisibility(layer.id)"
+          >
+            @if (layer.visible) {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 3 18 18"></path>
+                <path d="M10.5 6.2A10 10 0 0 1 12 6c6.5 0 10 6 10 6a16 16 0 0 1-2.2 2.8"></path>
+                <path d="M6.5 6.5C3.6 8.3 2 12 2 12s3.5 6 10 6a10 10 0 0 0 4-.8"></path>
+              </svg>
+            }
+          </button>
+
+          <span
+            class="layer-color"
+            [style.background-color]="layer.color"
+            [style.color]="layer.color"
+          ></span>
+
+          <div class="layer-info">
+            <strong [title]="layer.name">{{ layer.name }}</strong>
+            <span>{{ layer.entityCount }} nesne</span>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-layers">
+          <strong>Katman bulunamadı</strong>
+          <span>“{{ searchTerm() }}” aramasıyla eşleşen katman yok.</span>
+          <button type="button" (click)="clearSearch()">
+            Aramayı temizle
+          </button>
+        </div>
+      }
+    </section>
+
+    <footer class="panel-footer">
+      <div>
+        <span>Toplam nesne</span>
+        <strong>{{ cadState.totalEntityCount() }}</strong>
+      </div>
+
+      @if (cadState.hiddenLayerCount() > 0) {
+        <small>{{ cadState.hiddenLayerCount() }} gizli katman</small>
+      }
+    </footer>
+  }
+</aside>

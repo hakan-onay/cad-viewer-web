@@ -1,0 +1,157 @@
+<header class="topbar">
+  <app-navigation
+    [viewerActions]="true"
+    [fileOpen]="cadFile.hasOpenFile()"
+    [fileLoading]="cadFile.isLoading()"
+    [saving]="session.isSaving()"
+    (projectLibraryRequested)="openProjectLibrary()"
+    (openFileRequested)="openFilePicker()"
+    (shareProjectRequested)="shareProject()"
+    (closeFileRequested)="closeFile()"
+  />
+
+  <a
+    class="brand"
+    routerLink="/dashboard"
+    aria-label="OldCity Central dashboarduna git"
+    title="Dashboard'a git"
+  >
+    <img
+      class="app-logo"
+      src="/assets/branding/cad-viewer-logo.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <div class="brand-copy">
+      <strong>OldCity Central</strong>
+
+      @if (cadFile.isLoading()) {
+        <span>{{ cadFile.importProgressMessage() }}</span>
+      } @else if (cadFile.importSummary(); as summary) {
+        <span [title]="cadFile.importWarningsText()">
+          {{ cadFile.selectedFileName() }} ·
+          {{ cadFile.selectedFileSize() }} ·
+          {{ cadFile.selectedFileFormat() }} ·
+          {{ summary.entityCount }} nesne ·
+          {{ summary.layerNames.length }} katman
+          @if (summary.unsupportedEntityCount > 0) {
+            · {{ summary.unsupportedEntityCount }} özel nesne notu
+          }
+        </span>
+      } @else {
+      }
+    </div>
+  </a>
+
+  @if (cadFile.isLoading()) {
+    <div
+      class="import-progress"
+      role="progressbar"
+      aria-label="CAD dosyası içe aktarılıyor"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="cadFile.importProgressPercent()"
+    >
+      <span [style.width.%]="cadFile.importProgressPercent()"></span>
+    </div>
+  }
+
+  <div class="file-actions">
+    <!-- Masaüstü proje aksiyonları. Mobilde aynı işlevler tek app-navigation menüsündedir. -->
+
+    @if (cadFile.hasOpenFile()) {
+      <button
+        type="button"
+        class="share-button"
+        [disabled]="session.isSaving() || cadFile.isLoading()"
+        title="Projeyi ölçüm destekli inceleme bağlantısıyla paylaş"
+        (click)="shareProject()"
+      >
+        <span aria-hidden="true">↗</span>
+        Paylaş
+      </button>
+    }
+
+    <button
+      type="button"
+      class="projects-button"
+      title="Son yüklenen DWG ve DXF projeleri"
+      (click)="openProjectLibrary()"
+    >
+      <span aria-hidden="true">▤</span>
+      Projeler
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".dwg,.dxf,application/acad,application/x-acad,application/autocad_dwg,image/vnd.dwg"
+      hidden
+      (change)="onFileSelected($event)"
+    />
+
+    <button
+      type="button"
+      class="open-button"
+      title="DWG veya DXF aç"
+      [disabled]="cadFile.isLoading()"
+      (click)="openFilePicker()"
+    >
+      <span aria-hidden="true">＋</span>
+      {{ cadFile.isLoading() ? 'Okunuyor...' : 'Yeni Proje Aç' }}
+      <kbd>Ctrl O</kbd>
+    </button>
+  </div>
+</header>
+
+@if (isFileDragging()) {
+  <div class="drop-overlay" aria-hidden="true">
+    <div>
+      <strong>DWG veya DXF dosyasını bırak</strong>
+      <span>Dosya yalnızca bu tarayıcı sekmesinde işlenecek.</span>
+    </div>
+  </div>
+}
+
+@if (toast(); as message) {
+  <div
+    class="app-toast-wrap"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <section
+      class="app-toast"
+      [class.toast-success]="message.kind === 'success'"
+      [class.toast-warning]="message.kind === 'warning'"
+      [class.toast-error]="message.kind === 'error'"
+      [class.toast-info]="message.kind === 'info'"
+      [attr.role]="message.kind === 'error' ? 'alert' : 'status'"
+    >
+      <div class="toast-icon" aria-hidden="true">
+        @switch (message.kind) {
+          @case ('success') { ✓ }
+          @case ('warning') { ! }
+          @case ('error') { × }
+          @default { i }
+        }
+      </div>
+
+      <div class="toast-copy">
+        <strong>{{ message.title }}</strong>
+        <span>{{ message.message }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Uyarıyı kapat"
+        (click)="dismissToast()"
+      >
+        ×
+      </button>
+
+      <span class="toast-timer" aria-hidden="true"></span>
+    </section>
+  </div>
+}

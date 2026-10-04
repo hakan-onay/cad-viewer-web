@@ -1,0 +1,775 @@
+<main class="editor-page">
+  <header class="editor-topbar">
+    <div class="brand-zone">
+      <app-navigation></app-navigation>
+      <a routerLink="/dashboard" class="brand">
+        <img
+          class="app-logo"
+          src="/assets/branding/cad-viewer-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <span class="brand-copy">
+          <strong>OldCity Central</strong>
+        </span>
+      </a>
+    </div>
+    <div class="document-title">
+      <div class="document-meta">
+        <small>{{ offerNumber() || 'YENİ TEKLİF' }}</small>
+
+        @if (sourceProjectId()) {
+        <span class="source-badge cad">CAD KAYNAKLI</span>
+        } @else if (persistedOfferId()) {
+        <span class="source-badge manual">MANUEL</span>
+        }
+      </div>
+      
+    </div>
+    <div class="top-actions"></div>
+  </header>
+
+  @if (isInitializing()) {
+  <div class="editor-loading">Teklif hazırlanıyor…</div>
+  } @else {
+  <section class="editor-shell">
+    <section class="material-workspace">
+      <section class="offer-meta-bar" aria-label="Teklif bilgileri">
+        <div class="offer-meta-grid">
+          <label class="meta-field meta-subject">
+            <span>Konu</span>
+            <input
+              type="text"
+              [value]="estimate.header().subject"
+              placeholder="Teklif konusu"
+              (input)="updateHeaderText('subject',$event)"
+            />
+          </label>
+
+          <label class="meta-field meta-related">
+            <span>İlgili / Müşteri</span>
+            <input
+              type="text"
+              [value]="estimate.header().related"
+              placeholder="Müşteri veya ilgili kişi"
+              (input)="updateHeaderText('related',$event)"
+            />
+          </label>
+
+          <label class="meta-field meta-address">
+            <span>Adres</span>
+            <input
+              type="text"
+              [value]="estimate.header().address"
+              placeholder="Proje / teslimat adresi"
+              (input)="updateHeaderText('address',$event)"
+            />
+          </label>
+
+          <label class="meta-field meta-date">
+            <span>Tarih</span>
+            <input
+              type="date"
+              [value]="estimate.header().date"
+              (input)="updateHeaderText('date',$event)"
+            />
+          </label>
+
+          <label class="meta-field meta-vat">
+            <span>KDV %</span>
+            <div class="vat-stepper">
+              <input
+                class="vat-input"
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                [value]="estimate.header().vatRate"
+                (input)="updateVat($event)"
+              />
+
+              <span class="quantity-stepper-buttons">
+                <button
+                  type="button"
+                  tabindex="-1"
+                  [disabled]="estimate.header().vatRate >= 100"
+                  aria-label="KDV oranını artır"
+                  (click)="changeVat(1)"
+                >
+                  <svg viewBox="0 0 14 9" aria-hidden="true">
+                    <path d="M2 7 7 2l5 5" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  tabindex="-1"
+                  [disabled]="estimate.header().vatRate <= 0"
+                  aria-label="KDV oranını azalt"
+                  (click)="changeVat(-1)"
+                >
+                  <svg viewBox="0 0 14 9" aria-hidden="true">
+                    <path d="m2 2 5 5 5-5" />
+                  </svg>
+                </button>
+              </span>
+            </div>
+          </label>
+
+          <label class="meta-field meta-section">
+            <span>Bölüm Başlığı</span>
+            <input
+              type="text"
+              [value]="estimate.header().sectionTitle"
+              placeholder="Örn. Mekanik Tesisat"
+              (input)="updateHeaderText('sectionTitle',$event)"
+            />
+          </label>
+        </div>
+      </section>
+
+      <header class="material-heading">
+        <div>
+          <h1>Teklif Hazırla</h1>
+        </div>
+</header>
+      <div class="table-toolbar">
+        <div class="selection-tools">
+          <span
+            ><strong>{{ estimate.items().length }}</strong> Malzeme Kalemi</span
+          >
+          <button
+            type="button"
+            [disabled]="estimate.allSelected()"
+            (click)="estimate.setAllSelected(true)"
+          >
+            Tümünü Seç
+          </button>
+          <button
+            type="button"
+            [disabled]="estimate.selectedItems().length === 0"
+            (click)="estimate.setAllSelected(false)"
+          >
+            Seçimi Kaldır
+          </button>
+        </div>
+
+        <div class="toolbar-center" aria-label="Toplam araçları">
+          <div
+            class="sum-tools"
+            [class.mode-active]="estimate.cellSelectionMode()"
+          >
+            <button
+              type="button"
+              [class.active]="estimate.cellSelectionMode()"
+              (click)="estimate.toggleCellSelectionMode()"
+            >
+              Hücre Toplamı
+            </button>
+            @if (estimate.cellSelectionMode()) {
+            <span [class.ready]="estimate.selectedCellSummary().ready">
+              @if (estimate.selectedCellSummary().count === 0) { Uygun hücreleri
+              seçin } @else if (estimate.selectedCellSummary().count === 1) {
+              Bir hücre daha seçin } @else { {{
+              estimate.selectedCellSummary().count }} hücre ·
+              <strong>{{ formatCellSelection() }}</strong> }
+            </span>
+            <button
+              type="button"
+              [disabled]="estimate.selectedCellSummary().count === 0"
+              (click)="estimate.clearSelectedCells()"
+            >
+              Temizle
+            </button>
+            }
+          </div>
+
+          <div class="aggregate-tools">
+            <button
+              type="button"
+              [class.active]="summaryMode() === 'ROW'"
+              (click)="toggleSummaryMode('ROW')"
+            >
+              Satır Toplamı
+            </button>
+
+            <button
+              type="button"
+              [class.active]="summaryMode() === 'COLUMN'"
+              (click)="toggleSummaryMode('COLUMN')"
+            >
+              Sütun Toplamı
+            </button>
+          </div>
+        </div>
+
+        <div class="heading-actions toolbar-actions" aria-label="Teklif işlemleri">
+          <button
+            type="button"
+            class="heading-save-button"
+            [disabled]="offers.isSaving() || isPdfPreparing()"
+            (click)="saveChanges()"
+          >
+            {{ offers.isSaving() ? 'Kaydediliyor…' : 'Kaydet' }}
+          </button>
+
+          <button
+            type="button"
+            class="pdf-export-button"
+            [disabled]="isPdfPreparing() || offers.isSaving()"
+            (click)="export('pdf')"
+          >
+            {{ offers.isSaving() ? 'Kaydediliyor…' : isPdfPreparing() ? 'Hazırlanıyor…' : 'PDF' }}
+          </button>
+
+          <button
+            type="button"
+            class="excel-export-button"
+            [disabled]="isPdfPreparing() || offers.isSaving()"
+            (click)="export('excel')"
+          >
+            {{ offers.isSaving() ? 'Kaydediliyor…' : 'Excel' }}
+          </button>
+        </div>
+
+      </div>
+
+      @if (summaryMode() === 'ROW') {
+      <section
+        class="aggregate-summary row-summary"
+        aria-label="Satır toplamları"
+      >
+        <div>
+          <span>Seçili Satır</span>
+          <strong>{{ rowSummary().count }}</strong>
+        </div>
+
+        <div>
+          <span>Malzeme Toplamı</span>
+          <strong>{{ formatCurrency(rowSummary().material) }}</strong>
+        </div>
+
+        <div>
+          <span>İşçilik Toplamı</span>
+          <strong>{{ formatCurrency(rowSummary().labor) }}</strong>
+        </div>
+
+        <div class="aggregate-grand">
+          <span>Satır Genel Toplamı</span>
+          <strong>{{ formatCurrency(rowSummary().total) }}</strong>
+        </div>
+      </section>
+      } @else if (summaryMode() === 'COLUMN') {
+      <section
+        class="aggregate-summary column-summary"
+        aria-label="Sütun toplamları"
+      >
+        <div class="quantity-summary">
+          <span>Miktar</span>
+          <strong>{{ columnSummary().quantities || '0' }}</strong>
+        </div>
+
+        <div>
+          <span>Malzeme B.F.</span>
+          <strong
+            >{{ formatCurrency(columnSummary().materialUnitPrice) }}</strong
+          >
+        </div>
+
+        <div>
+          <span>Malzeme fiyatı</span>
+          <strong>{{ formatCurrency(columnSummary().materialPrice) }}</strong>
+        </div>
+
+        <div>
+          <span>İşçilik B.F.</span>
+          <strong>{{ formatCurrency(columnSummary().laborUnitPrice) }}</strong>
+        </div>
+
+        <div>
+          <span>İşçilik fiyatı</span>
+          <strong>{{ formatCurrency(columnSummary().laborPrice) }}</strong>
+        </div>
+
+        <div class="aggregate-grand">
+          <span>Tutar</span>
+          <strong>{{ formatCurrency(columnSummary().totalPrice) }}</strong>
+        </div>
+      </section>
+      }
+      <div #tableScroll class="material-table-wrap">
+        <table>
+          <colgroup>
+            <col class="select-column" />
+            <col class="order-column" />
+            <col class="description-column" />
+            <col class="unit-column" />
+            <col class="quantity-column" />
+            <col class="brand-column" />
+            <col class="price-column" />
+            <col class="total-column" />
+            <col class="price-column" />
+            <col class="total-column" />
+            <col class="total-column" />
+            <col class="action-column" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th aria-label="Seçim"></th>
+              <th>Sıra</th>
+              <th>Malzeme Cinsi</th>
+              <th>Birim</th>
+              <th>Miktar</th>
+              <th>Marka</th>
+              <th>Malzeme<br />Birim Fiyatı</th>
+              <th>Malzeme<br />Fiyatı</th>
+              <th>İşçilik<br />Birim Fiyatı</th>
+              <th>İşçilik<br />Fiyatı</th>
+              <th>Tutar</th>
+              <th aria-label="Satır işlemleri"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(item of estimate.items(); track item.id){
+            <tr [class.row-unselected]="!item.selected">
+              <td class="checkbox-cell">
+                <input
+                  type="checkbox"
+                  [checked]="item.selected"
+                  (change)="estimate.toggleItem(item.id)"
+                />
+              </td>
+              <td class="order-cell">{{ item.order }}</td>
+              <td class="description-cell">
+                <input
+                  type="text"
+                  autocomplete="off"
+                  [value]="item.description"
+                  [attr.data-offer-row]="item.id"
+                  data-offer-cell="description"
+                  placeholder="Malzeme ara veya yeni malzeme yaz"
+                  (focus)="onDescriptionFocus()"
+                  (input)="updateText(item.id, 'description', $event)"
+                  (keydown)="onDescriptionKeydown(item, $event)"
+                />
+
+                @if (activeSuggestionItemId() === item.id &&
+                item.description.trim()) {
+                <div
+                  class="suggestions"
+                  role="listbox"
+                  aria-label="Malzeme önerileri"
+                >
+                  @if (catalog.isManaging() && catalog.companyMaterials().length
+                  === 0) {
+                  <div class="catalog-state">Malzemeler yükleniyor…</div>
+                  } @if (catalog.isLoading()) {
+                  <div class="catalog-state">Aranıyor…</div>
+                  } @for ( suggestion of materialSuggestions(item); track
+                  suggestion.id; let suggestionIndex = $index ) {
+                  <button
+                    type="button"
+                    class="catalog-suggestion"
+                    [class.keyboard-active]="activeSuggestionIndex() === suggestionIndex"
+                    role="option"
+                    [attr.aria-selected]="activeSuggestionIndex() === suggestionIndex"
+                    (mouseenter)="activeSuggestionIndex.set(suggestionIndex)"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="selectSuggestion(item.id, suggestion)"
+                  >
+                    <span class="suggestion-title-row">
+                      <strong>{{ suggestion.name }}</strong>
+
+                      <span
+                        class="catalog-scope"
+                        [class.system]="suggestion.scope === 'SYSTEM'"
+                        [class.company]="suggestion.scope === 'COMPANY'"
+                      >
+                        {{ suggestion.scope === 'SYSTEM' ? 'SİSTEM' : 'ŞİRKET'
+                        }}
+                      </span>
+                    </span>
+
+                    <small>
+                      {{ suggestion.defaultUnit }} · {{ suggestion.usageCount }}
+                      kullanım
+                    </small>
+                  </button>
+                  } @empty { @if (!catalog.isLoading() && !catalog.isManaging())
+                  {
+                  <div class="catalog-state">Kayıtlı eşleşme bulunamadı.</div>
+                  } } @if (item.description.trim() &&
+                  !hasExactSuggestion(item.description)) {
+                  <button
+                    type="button"
+                    class="add-catalog"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="addCurrentToCatalog(item)"
+                  >
+                    ＋ “{{ item.description }}” şirket kataloğuna ekle
+                  </button>
+                  }
+                </div>
+                }
+              </td>
+              <td>
+                <select
+                  [value]="item.unit"
+                  [attr.data-offer-row]="item.id"
+                  data-offer-cell="unit"
+                  (change)="updateUnit(item.id,$event)"
+                  (keydown)="onUnitKeydown(item, $event)"
+                >
+                  @for(unit of estimate.units;track unit){
+                  <option [value]="unit">{{ unit }}</option>
+                  }
+                </select>
+              </td>
+              <td
+                class="numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'quantity')"
+                (click)="selectNumericCell(item, 'quantity', $event)"
+              >
+                <div class="quantity-stepper">
+                  <input
+                    class="quantity-input"
+                    type="number"
+                    min="0"
+                    [step]="quantityStep(item.unit)"
+                    [attr.inputmode]="quantityInputMode(item.unit)"
+                    [value]="item.quantity"
+                    [readOnly]="estimate.cellSelectionMode()"
+                    [attr.data-offer-row]="item.id"
+                    data-offer-cell="quantity"
+                    (keydown)="guardQuantityKey(item.unit, $event)"
+                    (keydown.enter)="onEditableCellEnter(item, 'quantity', $event)"
+                    (input)="updateNumber(item.id,'quantity',$event)"
+                  />
+
+                  <span class="quantity-stepper-buttons">
+                    <button
+                      type="button"
+                      class="quantity-step-up"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode()"
+                      [attr.aria-label]="item.unit + ' miktarını artır'"
+                      (click)="changeQuantity(item, 1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="M2 7 7 2l5 5" />
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="quantity-step-down"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode() || item.quantity <= 0"
+                      [attr.aria-label]="item.unit + ' miktarını azalt'"
+                      (click)="changeQuantity(item, -1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="m2 2 5 5 5-5" />
+                      </svg>
+                    </button>
+                  </span>
+                </div>
+              </td>
+              <td>
+                <input
+                  type="text"
+                  [value]="item.brand"
+                  [attr.data-offer-row]="item.id"
+                  data-offer-cell="brand"
+                  (input)="updateText(item.id,'brand',$event)"
+                  (keydown.enter)="onEditableCellEnter(item, 'brand', $event)"
+                />
+              </td>
+              <td
+                class="numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'materialUnitPrice')"
+                (click)="selectNumericCell(item, 'materialUnitPrice', $event)"
+              >
+                <div class="quantity-stepper">
+                  <input
+                    class="quantity-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="item.materialUnitPrice"
+                    [readOnly]="estimate.cellSelectionMode()"
+                    [attr.data-offer-row]="item.id"
+                    data-offer-cell="materialUnitPrice"
+                    (input)="updateNumber(item.id,'materialUnitPrice',$event)"
+                    (keydown.enter)="onEditableCellEnter(item, 'materialUnitPrice', $event)"
+                  />
+
+                  <span class="quantity-stepper-buttons">
+                    <button
+                      type="button"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode()"
+                      aria-label="Malzeme birim fiyatını artır"
+                      (click)="changeUnitPrice(item, 'materialUnitPrice', 1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="M2 7 7 2l5 5" />
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode() || item.materialUnitPrice <= 0"
+                      aria-label="Malzeme birim fiyatını azalt"
+                      (click)="changeUnitPrice(item, 'materialUnitPrice', -1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="m2 2 5 5 5-5" />
+                      </svg>
+                    </button>
+                  </span>
+                </div>
+              </td>
+              <td
+                class="money-cell numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'materialPrice')"
+                (click)="selectNumericCell(item, 'materialPrice', $event)"
+              >
+                {{ formatCurrency(estimate.materialPrice(item)) }}
+              </td>
+              <td
+                class="numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'laborUnitPrice')"
+                (click)="selectNumericCell(item, 'laborUnitPrice', $event)"
+              >
+                <div class="quantity-stepper">
+                  <input
+                    class="quantity-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="item.laborUnitPrice"
+                    [readOnly]="estimate.cellSelectionMode()"
+                    [attr.data-offer-row]="item.id"
+                    data-offer-cell="laborUnitPrice"
+                    (input)="updateNumber(item.id,'laborUnitPrice',$event)"
+                    (keydown.enter)="onEditableCellEnter(item, 'laborUnitPrice', $event)"
+                  />
+
+                  <span class="quantity-stepper-buttons">
+                    <button
+                      type="button"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode()"
+                      aria-label="İşçilik birim fiyatını artır"
+                      (click)="changeUnitPrice(item, 'laborUnitPrice', 1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="M2 7 7 2l5 5" />
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      tabindex="-1"
+                      [disabled]="estimate.cellSelectionMode() || item.laborUnitPrice <= 0"
+                      aria-label="İşçilik birim fiyatını azalt"
+                      (click)="changeUnitPrice(item, 'laborUnitPrice', -1)"
+                    >
+                      <svg viewBox="0 0 14 9" aria-hidden="true">
+                        <path d="m2 2 5 5 5-5" />
+                      </svg>
+                    </button>
+                  </span>
+                </div>
+              </td>
+              <td
+                class="money-cell numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'laborPrice')"
+                (click)="selectNumericCell(item, 'laborPrice', $event)"
+              >
+                {{ formatCurrency(estimate.laborPrice(item)) }}
+              </td>
+              <td
+                class="money-cell row-total numeric-cell"
+                [class.selection-mode]="estimate.cellSelectionMode()"
+                [class.cell-selected]="estimate.isNumericCellSelected(item.id, 'totalPrice')"
+                (click)="selectNumericCell(item, 'totalPrice', $event)"
+              >
+                {{ formatCurrency(estimate.totalPrice(item)) }}
+              </td>
+              <td class="row-tools">
+                <button
+                  type="button"
+                  class="row-edit-button"
+                  title="Düzenle"
+                  aria-label="Malzemeyi düzenle"
+                  (click)="editRow(item.id)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="row-delete-button"
+                  title="Kaldır"
+                  aria-label="Malzemeyi kaldır"
+                  (click)="estimate.removeItem(item.id)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="12" class="empty-row">
+                <strong>Malzeme listesi boş</strong
+                ><button type="button" (click)="addRowAndScroll()">
+                  İlk satırı ekle
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+
+          @if (estimate.items().length > 0) {
+          <tfoot>
+            <tr class="add-row-footer">
+              <td colspan="12">
+                <button
+                  type="button"
+                  class="table-add-row-button"
+                  (click)="addRowAndScroll()"
+                >
+                  ＋ Yeni Satır
+                </button>
+              </td>
+            </tr>
+          </tfoot>
+          }
+        </table>
+      </div>
+      <section class="offer-footer">
+        <label
+          ><span>Teklif Notu</span
+          ><textarea
+            rows="1"
+            [value]="estimate.header().note"
+            (input)="updateNote($event)"
+          ></textarea>
+        </label>
+        <div class="totals">
+          <span
+            >Malzeme
+            <strong
+              >{{ formatCurrency(estimate.totals().materialSubtotal) }}</strong
+            ></span
+          ><span
+            >İşçilik
+            <strong
+              >{{ formatCurrency(estimate.totals().laborSubtotal) }}</strong
+            ></span
+          ><span
+            >KDV Hariç
+            <strong
+              >{{ formatCurrency(estimate.totals().subtotal) }}</strong
+            ></span
+          ><span class="grand"
+            >KDV Dahil
+            <strong
+              >{{ formatCurrency(estimate.totals().grandTotal) }}</strong
+            ></span
+          >
+        </div>
+
+      </section>
+    </section>
+  </section>
+  } @if (pdfPreviewUrl(); as previewUrl) {
+  <div
+    class="pdf-preview-backdrop"
+    role="presentation"
+    (click)="closePdfPreview()"
+  >
+    <section
+      class="pdf-preview-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pdf-preview-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="pdf-preview-header">
+        <div class="pdf-preview-title">
+          <span>PDF ÖNİZLEME</span>
+          <strong id="pdf-preview-title">{{ pdfPreviewFileName() }}</strong>
+        </div>
+
+        <div class="pdf-preview-actions">
+          <button
+            type="button"
+            class="pdf-preview-close"
+            (click)="closePdfPreview()"
+          >
+            Kapat
+          </button>
+
+          <button
+            type="button"
+            class="pdf-preview-save"
+            [disabled]="!pdfPreviewReady()"
+            (click)="savePreviewPdf()"
+          >
+            PDF Kaydet
+          </button>
+        </div>
+      </header>
+
+      <div class="pdf-preview-content">
+        <iframe [src]="previewUrl" title="Teklif PDF önizlemesi"></iframe>
+      </div>
+    </section>
+  </div>
+  } @if (toast(); as currentToast) {
+  <div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+    <section
+      class="app-toast"
+      [class.toast-success]="currentToast.type === 'success'"
+      [class.toast-warning]="currentToast.type === 'warning'"
+      [class.toast-error]="currentToast.type === 'error'"
+      [class.toast-info]="currentToast.type === 'info'"
+      [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+    >
+      <div class="toast-icon" aria-hidden="true">
+        @switch (currentToast.type) { @case ('success') { ✓ } @case ('warning')
+        { ! } @case ('error') { × } @default { i } }
+      </div>
+
+      <div class="toast-copy">
+        <strong>{{ currentToast.title }}</strong>
+        <span>{{ currentToast.message }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Uyarıyı kapat"
+        (click)="closeToast()"
+      >
+        ×
+      </button>
+
+      <span class="toast-timer" aria-hidden="true"></span>
+    </section>
+  </div>
+  }
+</main>
