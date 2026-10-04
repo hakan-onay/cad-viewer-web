@@ -1,0 +1,412 @@
+<header class="company-form-topbar">
+<a routerLink="/admin" class="brand">
+    <img
+      class="app-logo"
+      src="/assets/branding/cad-viewer-logo.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <span class="brand-copy">
+      <strong>OldCity Central</strong>
+    </span>
+  </a>
+
+  <div class="topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="company-form-page">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">
+        ŞİRKET YÖNETİMİ
+      </span>
+
+      <h1>
+        {{
+          isEditMode
+            ? 'Şirketi Düzenle'
+            : 'Yeni Şirket'
+        }}
+      </h1>
+    </div>
+  </section>
+
+  <form
+    class="form-grid"
+    [class.validation-blur]="
+      submitAttempted() &&
+      hasFormErrors()
+    "
+    [formGroup]="form"
+    (ngSubmit)="save()"
+  >
+    @if (
+      submitAttempted() &&
+      hasFormErrors()
+    ) {
+      <div
+        class="validation-summary"
+        role="alert"
+      >
+        <div class="validation-summary-icon">
+          !
+        </div>
+
+        <div class="validation-summary-content">
+          <strong>
+            Eksik veya hatalı bilgiler var
+          </strong>
+
+          <span>
+            Kırmızı ile işaretlenen alanları kontrol edin.
+          </span>
+        </div>
+      </div>
+    }
+
+    <section class="form-card main-form">
+      <div class="card-head">
+        <span>01</span>
+
+        <div>
+          <strong>
+            Şirket Bilgileri
+          </strong>
+
+          <small>
+            * Zorunlu alanlar.
+          </small>
+        </div>
+      </div>
+
+      <div class="fields">
+
+        <!-- ===================================================
+             ŞİRKET ADI
+             =================================================== -->
+
+        <label
+          class="wide"
+          [class.field-invalid]="
+            showNameRequiredError() ||
+            showNameMinLengthError()
+          "
+        >
+          <span>
+            Şirket Adı *
+          </span>
+
+          <input
+            type="text"
+            formControlName="name"
+            autocomplete="organization"
+            placeholder="Örn. Onay Tesisat"
+            [attr.aria-invalid]="
+              showNameRequiredError() ||
+              showNameMinLengthError()
+            "
+          />
+
+          @if (
+            showNameRequiredError()
+          ) {
+            <small class="field-error">
+              Şirket adı zorunludur.
+            </small>
+          }
+
+          @if (
+            showNameMinLengthError()
+          ) {
+            <small class="field-error">
+              Şirket adı en az 2 karakter olmalıdır.
+            </small>
+          }
+        </label>
+
+        <!-- ===================================================
+             VERGİ NUMARASI
+             =================================================== -->
+
+        <label
+          [class.field-invalid]="
+            showTaxNumberError()
+          "
+        >
+          <span>
+            Vergi Numarası
+          </span>
+
+          <input
+            type="text"
+            formControlName="taxNumber"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="off"
+            placeholder="1234567890"
+            (input)="onTaxNumberInput($event)"
+            [attr.aria-invalid]="
+              showTaxNumberError()
+            "
+          />
+
+          @if (
+            showTaxNumberError()
+          ) {
+            <small class="field-error">
+              Vergi numarası tam 10 hane olmalıdır.
+            </small>
+          }
+        </label>
+
+        <!-- ===================================================
+             VERGİ DAİRESİ
+             =================================================== -->
+
+        <label>
+          <span>
+            Vergi Dairesi
+          </span>
+
+          <input
+            type="text"
+            formControlName="taxOffice"
+            autocomplete="off"
+            placeholder="Örn. Eskişehir Vergi Dairesi"
+          />
+        </label>
+
+        <!-- ===================================================
+             TELEFON
+             =================================================== -->
+
+        <label
+          [class.field-invalid]="
+            showRequiredError(
+              form.controls.phone
+            ) ||
+            showPhoneError()
+          "
+        >
+          <span>
+            Telefon *
+          </span>
+
+          <input
+            type="tel"
+            formControlName="phone"
+            inputmode="tel"
+            autocomplete="tel"
+            maxlength="17"
+            placeholder="+90 312 123 45 67"
+            (focus)="onPhoneFocus()"
+            (input)="onPhoneInput($event)"
+            [attr.aria-invalid]="
+              showRequiredError(
+                form.controls.phone
+              ) ||
+              showPhoneError()
+            "
+          />
+
+          @if (
+            showRequiredError(
+              form.controls.phone
+            )
+          ) {
+            <small class="field-error">
+              Telefon numarası zorunludur.
+            </small>
+          }
+
+          @if (
+            showPhoneError()
+          ) {
+            <small class="field-error">
+              Telefon numarası +90 XXX XXX XX XX
+              formatında ve +90 sonrasında tam
+              10 hane olmalıdır.
+            </small>
+          }
+        </label>
+
+        <!-- ===================================================
+             E-POSTA
+             =================================================== -->
+
+        <label
+          [class.field-invalid]="
+            showRequiredError(
+              form.controls.email
+            ) ||
+            showEmailError()
+          "
+        >
+          <span>
+            E-posta *
+          </span>
+
+          <input
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="ornek@sirket.com"
+            [attr.aria-invalid]="
+              showRequiredError(
+                form.controls.email
+              ) ||
+              showEmailError()
+            "
+          />
+
+          @if (
+            showRequiredError(
+              form.controls.email
+            )
+          ) {
+            <small class="field-error">
+              E-posta adresi zorunludur.
+            </small>
+          }
+
+          @if (
+            showEmailError()
+          ) {
+            <small class="field-error">
+              Geçerli bir e-posta adresi girin.
+            </small>
+          }
+        </label>
+
+        <!-- ===================================================
+             ADRES
+             =================================================== -->
+
+        <label class="wide">
+          <span>
+            Adres
+          </span>
+
+          <textarea
+            class="address-input"
+            formControlName="address"
+            autocomplete="street-address"
+            placeholder="Mahalle, cadde, sokak, bina no, ilçe / il"
+          ></textarea>
+        </label>
+      </div>
+    </section>
+
+    <aside class="side-column">
+
+      <!-- =====================================================
+           LOGO
+           ===================================================== -->
+
+      <section class="form-card">
+        <div class="card-head">
+          <span>
+            02
+          </span>
+
+          <div>
+            <strong>
+              Logo
+            </strong>
+          </div>
+        </div>
+
+        <label class="upload-box">
+          <input
+            type="file"
+            accept="image/png"
+            (change)="onLogoSelected($event)"
+          />
+
+          @if (
+            logoPreview()
+          ) {
+            <img
+              [src]="logoPreview()!"
+              alt="Şirket logosu"
+            />
+          } @else {
+            <strong>
+              Şirket Logosu
+            </strong>
+
+            <span>
+              PNG seç · en fazla 2 MB
+            </span>
+          }
+        </label>
+
+        @if (
+          logoError()
+        ) {
+          <div
+            class="logo-error"
+            role="alert"
+          >
+            {{ logoError() }}
+          </div>
+        }
+      </section>
+
+      <!-- =====================================================
+           ŞİRKET DURUMU
+           ===================================================== -->
+
+      <section class="form-card">
+        <div class="toggle-row">
+          <div>
+            <strong>
+              Şirket Aktiflik Durumu
+            </strong>
+
+            <span>
+              Pasif şirket mensupları giriş yapamaz.
+            </span>
+          </div>
+
+          <label class="switch">
+            <input
+              type="checkbox"
+              formControlName="isActive"
+            />
+
+            <span></span>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- =======================================================
+         ACTIONS
+         ======================================================= -->
+
+    <div class="form-actions">
+      <a routerLink="/admin/companies">
+        İptal
+      </a>
+
+      <button
+        type="submit"
+        [disabled]="
+          admin.isMutating()
+        "
+      >
+        {{
+          admin.isMutating()
+            ? 'Kaydediliyor…'
+            : (
+                isEditMode
+                  ? 'Değişiklikleri Kaydet'
+                  : 'Şirketi Kaydet'
+              )
+        }}
+      </button>
+    </div>
+  </form>
+</main>

@@ -1,0 +1,116 @@
+spring:
+  application:
+    name: cad-viewer-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cadviewer}
+    username: ${DB_USERNAME:cadviewer}
+    password: ${DB_PASSWORD:cadviewer-dev-only}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:16}
+      minimum-idle: ${DB_MIN_IDLE:2}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:10000}
+      validation-timeout: ${DB_VALIDATION_TIMEOUT_MS:5000}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        jdbc.time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:false}
+    baseline-version: ${FLYWAY_BASELINE_VERSION:0}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+    redis.repositories.enabled: false
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:250MB}
+      max-request-size: ${MAX_REQUEST_SIZE:260MB}
+      file-size-threshold: 2MB
+  jackson:
+    default-property-inclusion: non_null
+    deserialization.fail-on-unknown-properties: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain,text/css,application/javascript
+
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+  endpoint.health:
+    probes.enabled: true
+    show-details: never
+
+app:
+  superuser:
+    username: ${SUPERUSER_USERNAME:}
+    password: ${SUPERUSER_PASSWORD:}
+    full-name: ${SUPERUSER_FULL_NAME:CAD Viewer SuperUser}
+  security:
+    issuer: ${JWT_ISSUER:cad-viewer-api}
+    audience: ${JWT_AUDIENCE:cad-viewer-web}
+    jwt-secret-base64: ${JWT_SECRET_BASE64:}
+    access-token-ttl: ${ACCESS_TOKEN_TTL:10m}
+    refresh-token-ttl: ${REFRESH_TOKEN_TTL:30d}
+    refresh-cookie-name: ${REFRESH_COOKIE_NAME:cad_refresh}
+    secure-cookie: ${SECURE_COOKIE:false}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+    login-max-attempts: ${LOGIN_MAX_ATTEMPTS:8}
+    account-lock-duration: ${ACCOUNT_LOCK_DURATION:15m}
+    rate-limit-enabled: ${RATE_LIMIT_ENABLED:true}
+    rate-limit-fail-closed: ${RATE_LIMIT_FAIL_CLOSED:false}
+    turnstile-enabled: ${TURNSTILE_ENABLED:false}
+    turnstile-secret: ${TURNSTILE_SECRET:}
+  files:
+    max-size-bytes: ${MAX_FILE_SIZE_BYTES:262144000}
+    chunk-size-bytes: ${FILE_CHUNK_SIZE_BYTES:1048576}
+  storage:
+    ftp:
+      host: ${FTP_HOST:}
+      port: ${FTP_PORT:21}
+      username: ${FTP_USERNAME:}
+      password: ${FTP_PASSWORD:}
+      base-path: ${FTP_BASE_PATH:cad-viewer}
+      tls-enabled: ${FTP_TLS_ENABLED:true}
+      implicit-tls: ${FTP_TLS_IMPLICIT:false}
+      passive-mode: ${FTP_PASSIVE_MODE:true}
+      allow-plaintext: ${FTP_ALLOW_PLAINTEXT:false}
+      connect-timeout: ${FTP_CONNECT_TIMEOUT:10s}
+      data-timeout: ${FTP_DATA_TIMEOUT:10m}
+      legacy-migration-enabled: ${FTP_LEGACY_MIGRATION_ENABLED:true}
+      migration-batch-size: ${FTP_MIGRATION_BATCH_SIZE:5}
+      migration-initial-delay: ${FTP_MIGRATION_INITIAL_DELAY:20s}
+      migration-interval: ${FTP_MIGRATION_INTERVAL:1m}
+      cleanup-initial-delay: ${FTP_CLEANUP_INITIAL_DELAY:30s}
+      cleanup-interval: ${FTP_CLEANUP_INTERVAL:5m}
+  retention:
+    enabled: ${DATA_RETENTION_ENABLED:true}
+    session-grace: ${SESSION_RETENTION_GRACE:7d}
+    share-grace: ${SHARE_RETENTION_GRACE:30d}
+    deleted-project-grace: ${DELETED_PROJECT_RETENTION:30d}
+    inactive-catalog-grace: ${INACTIVE_CATALOG_RETENTION:90d}
+    audit-log-retention: ${AUDIT_LOG_RETENTION:365d}
+    cron: ${DATA_RETENTION_CRON:0 17 3 * * *}
+
+logging.level:
+  root: INFO
+  org.springframework.security: WARN
+  org.hibernate.SQL: WARN

@@ -1,0 +1,38 @@
+<footer class="statusbar">
+  <div class="status-group">
+    <span class="status-item ready-status">
+      <span class="status-dot"></span>
+      Hazır
+    </span>
+
+    <span class="status-item layers-status">
+      Katman: {{ cadState.visibleLayerCount() }}/{{ cadState.layers().length }}
+    </span>
+
+    <span class="status-item entity-status">
+      Nesne: {{ cadState.totalEntityCount() }}
+    </span>
+
+    <span class="status-item selection-status">
+      Seçim: {{ cadState.selectedEntity()?.id ?? 'Yok' }}
+    </span>
+  </div>
+
+  <div class="status-group">
+    <span class="status-item coordinate">
+      X: {{ cadState.cursorPosition().x }} {{ coordinateUnit() }}
+    </span>
+
+    <span class="status-item coordinate">
+      Y: {{ cadState.cursorPosition().y }} {{ coordinateUnit() }}
+    </span>
+
+    <span class="status-item unit-status"> Birim: {{ unitName() }} </span>
+
+    <span class="status-item zoom-status">
+      Yakınlaştırma: {{ cadState.zoomPercent() }}%
+    </span>
+
+    <span class="status-item active-tool"> Araç: {{ activeToolLabel() }} </span>
+  </div>
+</footer>

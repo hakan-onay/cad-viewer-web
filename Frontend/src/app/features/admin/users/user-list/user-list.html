@@ -1,0 +1,531 @@
+<header class="user-list-topbar">
+  <div class="user-list-brand-zone">
+    <app-navigation></app-navigation>
+
+    <a
+      [routerLink]="isSuperuser() ? '/admin' : '/dashboard'"
+      class="user-list-brand"
+    >
+      <img
+        class="user-list-logo"
+        src="/assets/branding/cad-viewer-logo.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <span class="user-list-brand-copy">
+        <strong>OldCity Central</strong>
+      </span>
+    </a>
+  </div>
+
+  <div class="user-list-topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="user-list-page">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">KULLANICI YÖNETİMİ</span>
+      <h1>{{ isSuperuser() ? 'Şirket Yöneticileri' : 'Kullanıcılar' }}</h1>
+    </div>
+  </section>
+
+<section class="company-selector">
+  <div class="company-picker">
+    <label class="company-search-label">
+      <span>ŞİRKET ARA</span>
+
+      <div class="company-search">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+
+        <input
+          type="search"
+          autocomplete="off"
+          placeholder="Şirket ara..."
+          [value]="companySearch()"
+          (input)="searchCompany($event)"
+        />
+      </div>
+    </label>
+
+    @if (companySearch().trim().length > 0) {
+    <div class="company-results">
+      @for (company of filteredCompanies(); track company.id) {
+      <button
+        type="button"
+        class="company-result"
+        [class.selected]="selectedCompany()?.id === company.id"
+        [class.inactive]="!company.isActive"
+        (click)="selectCompanyById(company.id)"
+      >
+        <div
+          class="company-result-logo"
+          [class.no-logo]="!companyLogo(company)"
+        >
+          @if (companyLogo(company); as logo) {
+          <img
+            [appAuthenticatedSrc]="logo"
+            [alt]="company.name + ' logosu'"
+            loading="lazy"
+          />
+          } @else {
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+            <path d="M16 8h2a2 2 0 0 1 2 2v11"></path>
+            <path d="M8 7h4"></path>
+            <path d="M8 11h4"></path>
+            <path d="M8 15h4"></path>
+            <path d="M3 21h18"></path>
+          </svg>
+          }
+        </div>
+
+        <div class="company-result-info">
+          <strong>{{ company.name }}</strong>
+
+          <small> {{ company.email || 'E-posta yok' }} </small>
+        </div>
+
+        <span class="company-result-status" [class.passive]="!company.isActive">
+          {{ company.isActive ? 'AKTİF' : 'PASİF' }}
+        </span>
+      </button>
+      } @empty {
+      <div class="company-results-empty">Şirket bulunamadı</div>
+      }
+    </div>
+    }
+  </div>
+
+  @if (selectedCompany(); as company) {
+  <div class="selected-company">
+    <div class="selected-company-logo" [class.no-logo]="!companyLogo(company)">
+      @if (companyLogo(company); as logo) {
+      <img
+        [appAuthenticatedSrc]="logo"
+        [alt]="company.name + ' logosu'"
+        loading="lazy"
+      />
+      } @else {
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+
+        <path d="M16 8h2a2 2 0 0 1 2 2v11"></path>
+
+        <path d="M8 7h4"></path>
+        <path d="M8 11h4"></path>
+        <path d="M8 15h4"></path>
+        <path d="M3 21h18"></path>
+      </svg>
+      }
+    </div>
+
+    <div class="selected-company-info">
+      <strong> {{ company.name }} </strong>
+
+      <small>
+        {{ company.email }} · {{ company.phone || 'Telefon yok' }}
+      </small>
+    </div>
+
+    <b [class.passive]="!company.isActive">
+      {{ company.isActive ? 'AKTİF' : 'PASİF' }}
+    </b>
+  </div>
+  } @else {
+  <div class="no-company-selected">
+    <span>Bir şirket seçin</span>
+
+    <small>
+      Soldaki şirketlerden birine tıklayarak çalışanlarını görüntüleyin.
+    </small>
+  </div>
+  }
+</section>
+
+<section class="table-card">
+  <div class="table-title">
+    <div class="table-title-copy">
+          <strong> {{ companyUsers().length }} {{ isSuperuser() ? 'yönetici' : 'çalışan' }} </strong>
+      <span> {{ activeCount() }} aktif hesap </span>
+    </div>
+
+    @if (selectedCompany(); as company) {
+    <a
+      [routerLink]="['/admin/users/new']"
+      [queryParams]="{ companyId: company.id }"
+      class="new-user-button"
+    >
+      ＋ Yeni Kullanıcı
+    </a>
+    }
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kullanıcı</th>
+          <th>Rol</th>
+          <th>Şifre Kullanımı</th>
+          <th>Durum</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of companyUsers(); track user.id) {
+        <tr>
+          <td>
+            <div class="user-cell">
+              <div class="avatar">
+                {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+              </div>
+
+              <div>
+                <strong> {{ user.firstName }} {{ user.lastName }} </strong>
+
+                <span>
+                  {{ user.username }} · {{ user.phone || 'Telefon yok' }}
+                </span>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <span class="role"> {{ roleLabel(user.role) }} </span>
+          </td>
+
+          <td>
+            <span
+              class="password-state"
+              [class.is-temporary]="user.mustChangePassword"
+            >
+              {{ user.mustChangePassword ? 'Geçici Şifre · Değişim Bekliyor' :
+              'Kendi Şifresi' }}
+            </span>
+          </td>
+
+          <td>
+            <button
+              class="status"
+              [class.passive]="!user.isActive"
+              type="button"
+              [disabled]="admin.isMutating()"
+              (click)="requestToggleUser(user.id)"
+            >
+              {{ user.isActive ? 'Aktif' : 'Pasif' }}
+            </button>
+          </td>
+
+          <td>
+            <div class="actions">
+              <a
+                class="edit-user"
+                [routerLink]="['/admin/users', user.id]"
+                title="Kullanıcıyı düzenle"
+                aria-label="Kullanıcıyı düzenle"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20h4l10.6-10.6a2.1 2.1 0 0 0 0-3L17.6 5.4a2.1 2.1 0 0 0-3 0L4 16v4Z" />
+                  <path d="m13.8 6.2 4 4" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                class="password-action"
+                [disabled]="admin.isMutating()"
+                title="Geçici şifre ata"
+                aria-label="Geçici şifre ata"
+                (click)="openPasswordReset(user.id)"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="8" cy="12" r="4" />
+                  <path d="m12 12 8-8M16 8l2 2M18 6l2 2" />
+                </svg>
+              </button>
+
+              <button
+                class="delete"
+                type="button"
+                [disabled]="admin.isMutating()"
+                title="Kullanıcıyı kaldır"
+                aria-label="Kullanıcıyı kaldır"
+                (click)="requestDeleteUser(user.id)"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        @if (passwordUserId() === user.id) {
+        <tr class="password-reset-row">
+          <td colspan="5">
+            <div class="password-reset">
+              <div>
+                <strong>
+                  {{ user.firstName }} {{ user.lastName }} için geçici şifre
+                </strong>
+
+                <small>
+                  Boş bırakırsanız sistem güçlü bir şifre üretir. Kullanıcı bu
+                  şifreyle giriş yapar ve ilk adımda kendi şifresini belirlemek
+                  zorundadır.
+                </small>
+              </div>
+
+              <input
+                type="text"
+                autocomplete="off"
+                minlength="12"
+                maxlength="128"
+                placeholder="Boş bırakın = otomatik üret"
+                [value]="temporaryPassword()"
+                (input)="
+                      temporaryPassword.set(
+                        $any($event.target).value
+                      )
+                    "
+              />
+
+              <button type="button" (click)="closePasswordReset()">
+                İptal
+              </button>
+
+              <button
+                type="button"
+                class="save-password"
+                [disabled]="!canAssign"
+                (click)="resetTemporaryPassword(user.id)"
+              >
+                {{ admin.isMutating() ? 'Kaydediliyor…' : 'Şifreyi Ata' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+        } @if (issuedFor() === user.id) {
+        <tr class="password-issued-row">
+          <td colspan="5">
+            <div class="password-issued">
+              <div class="issued-copy">
+                <strong> Geçici şifre oluşturuldu </strong>
+
+                <small>
+                  Bu şifre yalnızca şimdi görüntülenir. {{ issuedUserName() }}
+                  adlı kullanıcıya iletin; ekranı kapattığınızda bir daha
+                  okunamaz.
+                </small>
+              </div>
+
+              <code class="issued-value"> {{ issuedPassword() }} </code>
+
+              <button
+                type="button"
+                class="issued-copy-btn"
+                (click)="copyIssued()"
+              >
+                {{ copied() ? 'Kopyalandı ✓' : 'Kopyala' }}
+              </button>
+
+              <button type="button" (click)="dismissIssued()">Kapat</button>
+            </div>
+          </td>
+        </tr>
+        } } @empty {
+        <tr>
+          <td colspan="5" class="empty">
+            @if (selectedCompany()) { Bu şirkette kayıtlı kullanıcı bulunmuyor.
+            } @else { Çalışanları görüntülemek için bir şirket seçin. }
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+@if (pendingStatusUser(); as user) {
+<div
+  class="user-confirm-backdrop"
+  role="presentation"
+  (click)="cancelToggleUser()"
+>
+  <section
+    class="user-confirm-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="user-status-dialog-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div
+      class="user-confirm-icon status-icon"
+      [class.activate]="!user.isActive"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3v9" />
+        <path d="M7.1 5.8a8 8 0 1 0 9.8 0" />
+      </svg>
+    </div>
+
+    <div class="user-confirm-copy">
+      <span>KULLANICI DURUMU</span>
+
+      <h2 id="user-status-dialog-title">
+        {{ user.isActive ? 'Kullanıcı pasifleştirilsin mi?' : 'Kullanıcı aktifleştirilsin mi?' }}
+      </h2>
+
+      <p>
+        <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+        {{ user.isActive
+          ? ' pasif duruma alınacak ve giriş erişimi kapatılacak.'
+          : ' yeniden aktif duruma alınacak ve giriş erişimi açılacak.' }}
+      </p>
+    </div>
+
+    <div class="user-confirm-actions">
+      <button
+        type="button"
+        class="cancel"
+        [disabled]="admin.isMutating()"
+        (click)="cancelToggleUser()"
+      >
+        Vazgeç
+      </button>
+
+      <button
+        type="button"
+        class="confirm status-confirm"
+        [class.activate]="!user.isActive"
+        [disabled]="admin.isMutating()"
+        (click)="confirmToggleUser()"
+      >
+        {{
+          admin.isMutating()
+            ? 'Güncelleniyor…'
+            : user.isActive
+              ? 'Pasifleştir'
+              : 'Aktifleştir'
+        }}
+      </button>
+    </div>
+  </section>
+</div>
+}
+
+@if (pendingDeleteUser(); as user) {
+<div
+  class="user-confirm-backdrop"
+  role="presentation"
+  (click)="cancelDeleteUser()"
+>
+  <section
+    class="user-confirm-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="user-delete-dialog-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="user-confirm-icon delete-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+      </svg>
+    </div>
+
+    <div class="user-confirm-copy">
+      <span>KULLANICIYI KALDIR</span>
+
+      <h2 id="user-delete-dialog-title">
+        Kullanıcı şirketten çıkarılsın mı?
+      </h2>
+
+      <p>
+        <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+        için giriş erişimi kalıcı olarak kapatılacak. Geçmiş proje ve teklif
+        kayıtları korunacak.
+      </p>
+    </div>
+
+    <div class="user-confirm-actions">
+      <button
+        type="button"
+        class="cancel"
+        [disabled]="admin.isMutating()"
+        (click)="cancelDeleteUser()"
+      >
+        Vazgeç
+      </button>
+
+      <button
+        type="button"
+        class="confirm delete-confirm"
+        [disabled]="admin.isMutating()"
+        (click)="confirmDeleteUser()"
+      >
+        {{ admin.isMutating() ? 'Kaldırılıyor…' : 'Kullanıcıyı Kaldır' }}
+      </button>
+    </div>
+  </section>
+</div>
+}
+
+@if (toast(); as currentToast) {
+<div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+  <section
+    class="app-toast"
+    [class.toast-success]="currentToast.type === 'success'"
+    [class.toast-warning]="currentToast.type === 'warning'"
+    [class.toast-error]="currentToast.type === 'error'"
+    [class.toast-info]="currentToast.type === 'info'"
+    [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+  >
+    <div class="toast-icon" aria-hidden="true">
+      @switch (currentToast.type) {
+        @case ('success') { ✓ }
+        @case ('warning') { ! }
+        @case ('error') { × }
+        @default { i }
+      }
+    </div>
+
+    <div class="toast-copy">
+      <strong>{{ currentToast.title }}</strong>
+      <span>{{ currentToast.message }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="toast-close"
+      aria-label="Uyarıyı kapat"
+      (click)="closeToast()"
+    >
+      ×
+    </button>
+
+    <span class="toast-timer" aria-hidden="true"></span>
+  </section>
+</div>
+}

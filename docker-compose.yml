@@ -1,0 +1,263 @@
+name: cad-viewer
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB .env içinde zorunlu}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER .env içinde zorunlu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde zorunlu}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - data
+
+    security_opt:
+      - no-new-privileges:true
+
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD .env içinde zorunlu}
+
+    command:
+      [
+        "sh",
+        "-c",
+        "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""
+      ]
+
+    volumes:
+      - redis_data:/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - data
+
+    security_opt:
+      - no-new-privileges:true
+
+
+  ftp:
+    image: stilliard/pure-ftpd:trixie-1.0.50
+    restart: unless-stopped
+
+    environment:
+      PUBLICHOST: ftp
+
+      FTP_USER_NAME: ${FTP_USERNAME:?FTP_USERNAME .env içinde zorunlu}
+      FTP_USER_PASS: ${FTP_PASSWORD:?FTP_PASSWORD .env içinde zorunlu}
+      FTP_USER_HOME: /home/ftpusers/cadviewer
+
+      FTP_PASSIVE_PORTS: "30000:30009"
+
+    volumes:
+      - ftp_data:/home/ftpusers/cadviewer
+
+    expose:
+      - "21"
+      - "30000-30009"
+
+    networks:
+      - data
+
+    security_opt:
+      - no-new-privileges:true
+
+
+  backend:
+    build:
+      context: ./Backend
+
+    restart: unless-stopped
+
+    environment:
+      # =====================================================
+      # DATABASE
+      # =====================================================
+
+      DATABASE_PROVIDER: local
+
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:?POSTGRES_DB .env içinde zorunlu}
+      DB_USERNAME: ${POSTGRES_USER:?POSTGRES_USER .env içinde zorunlu}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde zorunlu}
+
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+      DB_MIN_IDLE: ${DB_MIN_IDLE:-1}
+
+      # =====================================================
+      # REDIS
+      # =====================================================
+
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD .env içinde zorunlu}
+
+      # =====================================================
+      # JWT
+      # =====================================================
+
+      JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?JWT_SECRET_BASE64 .env içinde zorunlu}
+      JWT_ISSUER: ${JWT_ISSUER:-cad-viewer-api}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-cad-viewer-web}
+
+      # =====================================================
+      # SUPERUSER
+      # =====================================================
+
+      SUPERUSER_USERNAME: ${SUPERUSER_USERNAME:-superuser}
+      SUPERUSER_PASSWORD: ${SUPERUSER_PASSWORD:-Superuser.123}
+      SUPERUSER_FULL_NAME: ${SUPERUSER_FULL_NAME:-CAD Viewer SuperUser}
+
+      # =====================================================
+      # CORS / COOKIE
+      # =====================================================
+
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+
+      # =====================================================
+      # SECURITY
+      # =====================================================
+
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_FAIL_CLOSED: ${RATE_LIMIT_FAIL_CLOSED:-true}
+
+      LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-8}
+      ACCOUNT_LOCK_DURATION: ${ACCOUNT_LOCK_DURATION:-15m}
+
+      TURNSTILE_ENABLED: ${TURNSTILE_ENABLED:-false}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+
+      # =====================================================
+      # DWG / DXF / PNG - INTERNAL FTP
+      # =====================================================
+
+      FTP_HOST: ftp
+      FTP_PORT: 21
+
+      FTP_USERNAME: ${FTP_USERNAME:?FTP_USERNAME .env içinde zorunlu}
+      FTP_PASSWORD: ${FTP_PASSWORD:?FTP_PASSWORD .env içinde zorunlu}
+
+      FTP_BASE_PATH: ${FTP_BASE_PATH:-cad-viewer}
+
+      FTP_TLS_ENABLED: false
+      FTP_TLS_IMPLICIT: false
+      FTP_PASSIVE_MODE: true
+      FTP_ALLOW_PLAINTEXT: true
+
+      FTP_CONNECT_TIMEOUT: ${FTP_CONNECT_TIMEOUT:-10s}
+      FTP_DATA_TIMEOUT: ${FTP_DATA_TIMEOUT:-10m}
+
+      FTP_LEGACY_MIGRATION_ENABLED: ${FTP_LEGACY_MIGRATION_ENABLED:-true}
+      FTP_MIGRATION_BATCH_SIZE: ${FTP_MIGRATION_BATCH_SIZE:-5}
+
+      # =====================================================
+      # RETENTION
+      # =====================================================
+
+      DATA_RETENTION_ENABLED: ${DATA_RETENTION_ENABLED:-true}
+      SESSION_RETENTION_GRACE: ${SESSION_RETENTION_GRACE:-7d}
+      SHARE_RETENTION_GRACE: ${SHARE_RETENTION_GRACE:-30d}
+      DELETED_PROJECT_RETENTION: ${DELETED_PROJECT_RETENTION:-30d}
+      INACTIVE_CATALOG_RETENTION: ${INACTIVE_CATALOG_RETENTION:-90d}
+      AUDIT_LOG_RETENTION: ${AUDIT_LOG_RETENTION:-365d}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      redis:
+        condition: service_healthy
+
+      ftp:
+        condition: service_started
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "http://127.0.0.1:8080/actuator/health/readiness"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+    networks:
+      - app
+      - data
+
+    security_opt:
+      - no-new-privileges:true
+
+
+  frontend:
+    build:
+      context: ./Frontend
+
+    restart: unless-stopped
+
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "--spider",
+          "http://127.0.0.1:8080/healthz"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - app
+
+    security_opt:
+      - no-new-privileges:true
+
+
+networks:
+  app:
+
+  data:
+    internal: true
+
+
+volumes:
+  postgres_data:
+  redis_data:
+  ftp_data:

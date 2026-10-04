@@ -1,0 +1,80 @@
+<aside
+  class="properties-panel"
+  [class.is-open]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
+  aria-label="Seçili nesne özellikleri"
+>
+  @if (cadState.selectedEntity(); as entity) {
+    <header class="panel-header">
+      <div>
+        <span>DENETÇİ</span>
+        <h2>Özellikler</h2>
+      </div>
+
+      <div class="panel-header-actions">
+        <button
+          type="button"
+          class="panel-close"
+          title="Özellikler panelini kapat"
+          aria-label="Özellikler panelini kapat"
+          (click)="clearSelection()"
+        >
+          ×
+        </button>
+      </div>
+    </header>
+
+    <section class="panel-content">
+      <div class="selected-entity">
+        <div
+          class="entity-icon"
+          [style.color]="entity.color"
+          [style.border-color]="entity.color"
+        >
+          {{ entity.type.charAt(0) }}
+        </div>
+
+        <div class="entity-title">
+          <span>SEÇİLİ NESNE</span>
+          <strong>{{ entity.name }}</strong>
+          <small>{{ entity.type }} · {{ entity.id }}</small>
+        </div>
+      </div>
+
+      <div class="property-group">
+        <h3>Genel</h3>
+
+        <div class="property-row">
+          <span>Tür</span>
+          <strong>{{ entity.type }}</strong>
+        </div>
+
+        <div class="property-row">
+          <span>Katman</span>
+          <strong>
+            <i [style.background-color]="entity.color"></i>
+            {{ entity.layerName }}
+          </strong>
+        </div>
+
+        <div class="property-row">
+          <span>Renk</span>
+          <strong>{{ entity.color }}</strong>
+        </div>
+      </div>
+
+      @if (entity.properties.length > 0) {
+        <div class="property-group">
+          <h3>Geometri</h3>
+
+          @for (property of entity.properties; track property.label) {
+            <div class="property-row">
+              <span>{{ property.label }}</span>
+              <strong>{{ property.value }}</strong>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+</aside>

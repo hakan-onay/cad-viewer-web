@@ -1,0 +1,614 @@
+<main class="offers-page">
+  <!-- =========================================================
+       TOPBAR
+       ========================================================= -->
+
+  <header class="offers-topbar">
+    <div class="brand-zone">
+      <app-navigation></app-navigation>
+
+      <a routerLink="/dashboard" class="brand">
+        <img
+          class="app-logo"
+          src="/assets/branding/cad-viewer-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <span class="brand-copy">
+          <strong>OldCity Central</strong>
+        </span>
+      </a>
+    </div>
+  </header>
+
+
+  <!-- =========================================================
+       CONTENT
+       ========================================================= -->
+
+  <section class="offers-content">
+
+    <!-- =======================================================
+         PAGE HEADER
+         ======================================================= -->
+
+    <header class="page-heading">
+      <div>
+        <span>TEKLİFLER</span>
+
+        <h1>Tekliflerim</h1>
+      </div>
+    </header>
+
+
+    <!-- =======================================================
+         STATS
+         ======================================================= -->
+
+    <section class="offer-stats">
+      <article>
+        <span>
+          Toplam liste
+        </span>
+
+        <strong>
+          {{ api.offers().length }}
+        </strong>
+
+        <small>
+          Şirket genelindeki kayıtlar
+        </small>
+      </article>
+
+      <article>
+        <span>
+          Toplam liste değeri
+        </span>
+
+        <strong>
+          {{ formatCurrency(totalValue()) }}
+        </strong>
+
+        <small>
+          KDV dahil toplam değer
+        </small>
+      </article>
+
+      <article>
+        <span>
+          CAD kaynaklı
+        </span>
+
+        <strong>
+          {{ cadOfferCount() }}
+        </strong>
+
+        <small>
+          DWG / DXF çizimlerinden oluşturulan
+        </small>
+      </article>
+    </section>
+
+
+    <!-- =======================================================
+         SEARCH
+         ======================================================= -->
+
+    <section
+      class="offer-search"
+      aria-label="Liste arama"
+    >
+      <label>
+        <span
+          class="search-icon"
+          aria-hidden="true"
+        >
+          ⌕
+        </span>
+
+        <input
+          type="search"
+          autocomplete="off"
+          [value]="searchTerm()"
+          placeholder="Liste numarası veya adres ile ara"
+          (input)="updateSearch($event)"
+        />
+      </label>
+
+      <div class="search-meta">
+        <span>
+          <strong>
+            {{ visibleOffers().length }}
+          </strong>
+
+          /
+          {{ api.offers().length }}
+          liste
+        </span>
+
+        @if (searchTerm()) {
+          <button
+            type="button"
+            (click)="clearSearch()"
+          >
+            Temizle
+          </button>
+        }
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         OFFER TABLE
+         ======================================================= -->
+
+    <section class="offer-table">
+
+      <!-- =====================================================
+           TABLE HEAD
+           ===================================================== -->
+
+      <div class="table-head">
+        <span>Liste</span>
+
+        <span>
+          Müşteri / Adres
+        </span>
+
+        <span>Kaynak</span>
+
+        <span>Toplam</span>
+
+        <span></span>
+      </div>
+
+
+      <!-- =====================================================
+           OFFER ROWS
+           ===================================================== -->
+
+      @for (
+        offer of visibleOffers();
+        track offer.id
+      ) {
+        <article>
+
+          <!-- =================================================
+               OFFER MAIN
+               ================================================= -->
+
+          <a
+            [routerLink]="[
+              '/teklifler',
+              offer.id
+            ]"
+            class="offer-main"
+          >
+            <small>
+              {{ offer.offerNumber }}
+              ·
+              {{ formatDate(offer.updatedAt) }}
+            </small>
+
+            <strong>
+              {{
+                offer.subject ||
+                "Başlıksız liste"
+              }}
+            </strong>
+
+            <span>
+              {{ offer.itemCount }}
+              malzeme kalemi
+            </span>
+          </a>
+
+
+          <!-- =================================================
+               CUSTOMER
+               ================================================= -->
+
+          <div class="customer-address">
+            <strong>
+              {{
+                offer.related ||
+                "İlgili belirtilmedi"
+              }}
+            </strong>
+
+            <small class="offer-address">
+              {{
+                offerAddress(offer.id) ||
+                "Adres belirtilmedi"
+              }}
+            </small>
+          </div>
+
+
+          <!-- =================================================
+               SOURCE
+               ================================================= -->
+
+          <div class="source">
+            <span
+              [class.cad]="offer.sourceProjectId"
+            >
+              {{
+                offer.sourceProjectId
+                  ? "CAD"
+                  : "MANUEL"
+              }}
+            </span>
+
+            <small>
+              {{
+                offer.sourceProjectName ||
+                ""
+              }}
+            </small>
+          </div>
+
+
+          <!-- =================================================
+               TOTAL
+               ================================================= -->
+
+          <strong class="amount">
+            {{
+              formatCurrency(
+                offer.grandTotal
+              )
+            }}
+          </strong>
+
+
+          <!-- =================================================
+               ACTIONS
+               ================================================= -->
+
+          <div class="row-actions">
+            <a
+              class="edit-offer"
+              [routerLink]="[
+                '/teklifler',
+                offer.id
+              ]"
+              title="Düzenle"
+              aria-label="Teklifi düzenle"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="delete-offer"
+              title="Sil"
+              aria-label="Teklifi sil"
+              [disabled]="api.isSaving()"
+              (click)="
+                requestDelete(
+                  offer.id,
+                  offer.offerNumber,
+                  offer.subject ||
+                    'Başlıksız liste'
+                )
+              "
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      } @empty {
+
+        <!-- ===================================================
+             EMPTY
+             =================================================== -->
+
+        <div class="empty-offers">
+          <span aria-hidden="true">
+            ▤
+          </span>
+
+          @if (
+            api.offers().length > 0 &&
+            searchTerm()
+          ) {
+            <strong>
+              Aramayla eşleşen liste
+              bulunamadı
+            </strong>
+
+            <p>
+              Liste numarasını veya adresi
+              kontrol edip tekrar deneyin.
+            </p>
+
+            <button
+              type="button"
+              class="clear-empty-search"
+              (click)="clearSearch()"
+            >
+              Aramayı temizle
+            </button>
+          } @else {
+            <strong>
+              Henüz malzeme listesi
+              bulunmuyor
+            </strong>
+
+            <p>
+              Yeni bir liste hazırlayın veya
+              CAD ekranındaki malzeme listesini
+              kaydedin.
+            </p>
+
+            <a routerLink="/teklif-hazirla">
+              İlk listeyi hazırla
+            </a>
+          }
+        </div>
+      }
+    </section>
+  </section>
+
+
+  <!-- =========================================================
+       APP TOAST
+       Teklif Hazırla ekranıyla aynı sistem
+       ========================================================= -->
+
+  @if (toast(); as currentToast) {
+    <div
+      class="app-toast-wrap"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <section
+        class="app-toast"
+        [class.toast-success]="
+          currentToast.type === 'success'
+        "
+        [class.toast-warning]="
+          currentToast.type === 'warning'
+        "
+        [class.toast-error]="
+          currentToast.type === 'error'
+        "
+        [class.toast-info]="
+          currentToast.type === 'info'
+        "
+        [attr.role]="
+          currentToast.type === 'error'
+            ? 'alert'
+            : 'status'
+        "
+      >
+        <!-- ICON -->
+
+        <div
+          class="toast-icon"
+          aria-hidden="true"
+        >
+          @switch (currentToast.type) {
+            @case ('success') {
+              ✓
+            }
+
+            @case ('warning') {
+              !
+            }
+
+            @case ('error') {
+              ×
+            }
+
+            @default {
+              i
+            }
+          }
+        </div>
+
+
+        <!-- COPY -->
+
+        <div class="toast-copy">
+          <strong>
+            {{ currentToast.title }}
+          </strong>
+
+          <span>
+            {{ currentToast.message }}
+          </span>
+        </div>
+
+
+        <!-- CLOSE -->
+
+        <button
+          type="button"
+          class="toast-close"
+          aria-label="Uyarıyı kapat"
+          (click)="closeToast()"
+        >
+          ×
+        </button>
+
+
+        <!-- TIMER -->
+
+        <span
+          class="toast-timer"
+          aria-hidden="true"
+        ></span>
+      </section>
+    </div>
+  }
+</main>
+
+
+<!-- =========================================================
+     DELETE CONFIRMATION MODAL
+     ========================================================= -->
+
+@if (deleteTarget(); as target) {
+  <div
+    class="delete-backdrop"
+    role="presentation"
+    (click)="
+      api.isSaving()
+        ? null
+        : cancelDelete()
+    "
+  >
+    <section
+      class="delete-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-offer-title"
+      aria-describedby="delete-offer-description"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- =====================================================
+           HEADER
+           ===================================================== -->
+
+      <header class="delete-dialog-header">
+        <span
+          class="delete-dialog-icon"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d="M4 7h16"
+            ></path>
+
+            <path
+              d="M9 7V4h6v3"
+            ></path>
+
+            <path
+              d="M6.5 7l.8 13h9.4l.8-13"
+            ></path>
+
+            <path
+              d="M10 11v5"
+            ></path>
+
+            <path
+              d="M14 11v5"
+            ></path>
+          </svg>
+        </span>
+
+        <div>
+          <span class="delete-eyebrow">
+            GERİ ALINAMAZ İŞLEM
+          </span>
+
+          <h2 id="delete-offer-title">
+            Malzeme listesini silmek
+            üzeresiniz
+          </h2>
+        </div>
+      </header>
+
+
+      <!-- =====================================================
+           COPY
+           ===================================================== -->
+
+      <div class="delete-dialog-copy">
+        <p id="delete-offer-description">
+          Bu işlem seçilen listeyi ve
+          listeye bağlı tüm malzeme
+          kalemlerini kalıcı olarak
+          kaldıracaktır.
+        </p>
+
+
+        <!-- ===================================================
+             TARGET
+             =================================================== -->
+
+        <div class="delete-target">
+          <span>
+            Silinecek liste
+          </span>
+
+          <strong>
+            {{ target.offerNumber }}
+          </strong>
+
+          <small>
+            {{ target.subject }}
+          </small>
+        </div>
+
+
+        <!-- ===================================================
+             WARNING
+             =================================================== -->
+
+        <div class="delete-warning">
+          <span aria-hidden="true">
+            !
+          </span>
+
+          <p>
+            <strong>
+              Dikkat:
+            </strong>
+
+            Silinen liste daha sonra
+            geri getirilemez.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- =====================================================
+           ACTIONS
+           ===================================================== -->
+
+      <div class="delete-dialog-actions">
+        <button
+          type="button"
+          class="delete-cancel"
+          [disabled]="api.isSaving()"
+          (click)="cancelDelete()"
+        >
+          Vazgeç
+        </button>
+
+        <button
+          type="button"
+          class="delete-confirm"
+          [disabled]="api.isSaving()"
+          (click)="confirmDelete()"
+        >
+          @if (api.isSaving()) {
+            <span
+              class="delete-spinner"
+              aria-hidden="true"
+            ></span>
+
+            Siliniyor…
+          } @else {
+            Listeyi Sil
+          }
+        </button>
+      </div>
+    </section>
+  </div>
+}

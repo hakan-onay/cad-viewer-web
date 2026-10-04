@@ -1,0 +1,248 @@
+<main class="auth-page">
+  <div class="auth-blueprint" aria-hidden="true">
+    <svg viewBox="0 0 1400 900">
+      <g>
+        <path
+          d="M90 95h420v280H90zM124 129h352v212H124zM290 129v212M306 129v212M124 235h166M306 258h170"
+        ></path>
+        <path
+          d="M880 500h410v270H880zM915 535h340v200H915zM1080 535v200M915 642h165M1097 642h158"
+        ></path>
+        <circle cx="215" cy="282" r="25"></circle>
+        <path d="M190 282h50M215 257v50"></path>
+      </g>
+    </svg>
+  </div>
+
+  <div class="auth-shell">
+    <span class="auth-shell-glow" aria-hidden="true"></span>
+
+    <aside class="auth-showcase" aria-label="OldCity Central özellikleri">
+      <div class="auth-brand auth-brand-large">
+        <span class="auth-mark" aria-hidden="true">
+          <img src="/assets/branding/cad-viewer-logo.png" alt="" />
+        </span>
+
+        <div>
+          <strong>OldCity Central</strong>
+          <span>Profesyonel proje çalışma alanı</span>
+        </div>
+      </div>
+
+      <div class="showcase-copy">
+        <span class="showcase-kicker">ÇİZİMDEN TEKLİFE TEK PLATFORM</span>
+        <h2>Teknik projelerinizi daha hızlı sonuçlandırın.</h2>
+        <p>
+          Çizimi açın, ölçün, metraj çıkarın ve müşterinizle paylaşın.
+          Bütün çalışma aynı projede kalsın.
+        </p>
+      </div>
+
+      <div class="auth-plan-preview" aria-hidden="true">
+        <svg viewBox="0 0 420 190">
+          <g class="auth-plan-lines">
+            <path
+              d="M28 22h362v145H28zM48 42h322v105H48zM166 42v105M181 42v105M282 42v105M297 42v105"
+            ></path>
+            <path d="M48 96h118M181 112h101M297 86h73"></path>
+          </g>
+
+          <g class="auth-dimension">
+            <path d="M28 10h362M28 6v8M390 6v8"></path>
+            <text x="183" y="8">9.820 mm</text>
+          </g>
+        </svg>
+
+        <span class="auth-scan"></span>
+        <small><i></i> Proje görünümü hazır</small>
+      </div>
+
+      <div class="showcase-features">
+        <div>
+          <span>01</span>
+          <p>
+            <strong>Kaldığınız yerden devam</strong>
+            <small>Dosyayı tekrar yüklemeden projenizi açın.</small>
+          </p>
+        </div>
+
+        <div>
+          <span>02</span>
+          <p>
+            <strong>Hızlı metraj ve teklif</strong>
+            <small>Ölçümleri malzeme listesine dönüştürün.</small>
+          </p>
+        </div>
+
+        <div>
+          <span>03</span>
+          <p>
+            <strong>Tek bağlantıyla paylaşım</strong>
+            <small>Müşteriniz çizimi tarayıcıdan incelesin.</small>
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        <i aria-hidden="true"></i>
+        DWG, DXF, ölçüm, metraj ve paylaşım bir arada
+      </footer>
+    </aside>
+
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-brand auth-brand-mobile">
+        <span class="auth-mark" aria-hidden="true">
+          <img src="/assets/branding/cad-viewer-logo.png" alt="" />
+        </span>
+
+        <div>
+          <strong>OldCity Central</strong>
+          <span>Proje ve metraj platformu</span>
+        </div>
+      </div>
+
+      <header>
+        <p>PROJE MERKEZİNE GİRİŞ</p>
+        <h1 id="login-title">Çalışma alanınıza giriş yapın</h1>
+        <span>
+          Kayıtlı projelerinizi görüntüleyin veya yeni bir CAD dosyası açın.
+        </span>
+      </header>
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+        [class.validation-blur]="submitAttempted() && hasMissingRequiredFields()"
+        novalidate
+      >
+        @if (submitAttempted() && form.invalid) {
+          <div class="validation-summary" role="alert" aria-live="polite">
+            <span class="validation-summary-icon" aria-hidden="true">!</span>
+
+            <div>
+              <strong>Giriş bilgilerinizi kontrol edin</strong>
+
+              <p>
+                @if (hasMissingRequiredFields()) {
+                  Kullanıcı adı ve şifre alanlarında eksik bilgi var.
+                } @else {
+                  Kullanıcı adınız geçerli görünmüyor.
+                }
+              </p>
+            </div>
+          </div>
+        }
+
+        <label
+          class="auth-field"
+          [class.field-invalid]="showUsernameError()"
+        >
+          <span>Kullanıcı Adı</span>
+
+          <input
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="64"
+            placeholder="Kullanıcı adınızı girin"
+            [attr.aria-invalid]="showUsernameError()"
+          />
+
+          @if (showUsernameError()) {
+            <small class="field-error">
+              @if (form.controls.username.hasError("required")) {
+                Kullanıcı adı boş bırakılamaz.
+              } @else {
+                3-64 karakter; harf, rakam, nokta, tire veya alt çizgi kullanın.
+              }
+            </small>
+          }
+        </label>
+
+        <label
+          class="auth-field"
+          [class.field-invalid]="showPasswordError()"
+        >
+          <span>Şifre</span>
+
+          <span class="password-field">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              maxlength="128"
+              placeholder="Şifrenizi girin"
+              [attr.aria-invalid]="showPasswordError()"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="
+                showPassword()
+                  ? 'Şifreyi gizle'
+                  : 'Şifreyi göster'
+              "
+              [attr.title]="
+                showPassword()
+                  ? 'Şifreyi gizle'
+                  : 'Şifreyi göster'
+              "
+            >
+              @if (showPassword()) {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3l18 18"></path>
+                  <path d="M10.6 10.7a2 2 0 0 0 2.7 2.7"></path>
+                  <path
+                    d="M9.9 4.3A9.7 9.7 0 0 1 12 4c5.2 0 9 4.5 10 6.1.2.4.2.8 0 1.2a17 17 0 0 1-3.1 3.7"
+                  ></path>
+                  <path
+                    d="M6.2 6.2A16.8 16.8 0 0 0 2 10.1c-.2.4-.2.8 0 1.2C3 12.9 6.8 17.4 12 17.4c1.2 0 2.3-.2 3.3-.6"
+                  ></path>
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 10.8C3.2 8.8 6.7 4.5 12 4.5s8.8 4.3 10 6.3a2.1 2.1 0 0 1 0 2.4c-1.2 2-4.7 6.3-10 6.3S3.2 15.2 2 13.2a2.1 2.1 0 0 1 0-2.4Z"
+                  ></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              }
+            </button>
+          </span>
+
+          @if (showPasswordError()) {
+            <small class="field-error">
+              Şifre alanı boş bırakılamaz.
+            </small>
+          }
+        </label>
+
+        <label class="remember-row">
+          <input type="checkbox" formControlName="rememberUsername" />
+
+          <span>
+            <strong>Beni hatırla</strong>
+            <small>Yalnızca kullanıcı adınız bu cihazda saklanır.</small>
+          </span>
+        </label>
+
+        @if (auth.errorMessage(); as message) {
+          <p class="auth-error" role="alert">{{ message }}</p>
+        }
+
+        <button
+          class="submit-button"
+          type="submit"
+          [disabled]="auth.isBusy()"
+        >
+          {{ auth.isBusy() ? 'Giriş yapılıyor…' : 'Giriş Yap' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,100 @@
+<div
+  class="app-shell"
+  (dragenter)="onDragEnter($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  (dragend)="onDragEnd()"
+>
+  <app-topbar />
+
+  <section
+    class="workspace"
+    [class.layers-collapsed]="cadState.layersCollapsed()"
+    [class.mobile-layers-open]="cadState.mobileSidePanel() === 'layers'"
+    [class.mobile-properties-open]="cadState.mobileSidePanel() === 'properties'"
+  >
+    <app-layer-panel />
+
+    <app-cad-viewport />
+
+    <app-properties-panel />
+  </section>
+
+  <app-statusbar />
+  <app-project-library />
+  <app-share-dialog />
+
+  @if (isFileDragging()) {
+  <div class="drop-overlay" aria-hidden="true">
+    <div class="drop-card">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 16V4"></path>
+        <path d="m7 9 5-5 5 5"></path>
+        <path d="M5 14v5h14v-5"></path>
+      </svg>
+
+      <strong>Dosyayı buraya bırak</strong>
+
+      <span>Dosya tarayıcı içerisinde açılacak</span>
+    </div>
+  </div>
+  } @if (cadFile.isLoading() || session.isRestoring()) {
+  <div class="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <span class="loading-spinner"></span>
+
+      <strong
+        >{{ session.isRestoring() ? 'Kayıtlı proje açılıyor' : 'Dosya
+        hazırlanıyor' }}</strong
+      >
+
+      <span> Çizim nesneleri ve katmanlar işleniyor... </span>
+    </div>
+  </div>
+  } @if (cadFile.errorMessage(); as errorMessage) {
+  <div class="error-notification" role="alert" aria-live="assertive">
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v6"></path>
+        <path d="M12 17h.01"></path>
+      </svg>
+    </div>
+
+    <div class="error-content">
+      <strong>Dosya açılamadı</strong>
+
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <button
+      type="button"
+      title="Bildirimi kapat"
+      aria-label="Hata bildirimini kapat"
+      (click)="cadFile.clearError()"
+    >
+      ×
+    </button>
+  </div>
+  } @if (session.errorMessage(); as errorMessage) {
+  <div
+    class="error-notification session-error"
+    role="alert"
+    aria-live="assertive"
+  >
+    <div class="error-icon">!</div>
+    <div class="error-content">
+      <strong>Proje işlemi tamamlanamadı</strong>
+      <span>{{ errorMessage }}</span>
+    </div>
+    <button
+      type="button"
+      aria-label="Bildirimi kapat"
+      (click)="session.clearError()"
+    >
+      ×
+    </button>
+  </div>
+  }
+</div>

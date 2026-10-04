@@ -1,0 +1,1762 @@
+/*
+ * Dashboard.
+ *
+ * Bütün sınıflar .dash-* önekli
+ * tutulmuştur.
+ */
+
+:host {
+  display: block;
+
+  height: 100dvh;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   CAD VIEWER TOPBAR
+   CAD Viewer ekranındaki üst bar ile aynı gövde.
+   Sayfaya özel aksiyon butonları bu dosyada ayrıca eklenebilir.
+   ========================================================= */
+
+.topbar {
+  position: relative;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+
+  border-bottom: 1px solid var(--cv-border);
+
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 2%);
+
+  flex: 0 0 64px;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.app-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-copy strong,
+.brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+
+/* =========================================================
+   SAYFA
+   ========================================================= */
+
+.dash {
+  height: calc(100dvh - 64px);
+
+  padding:
+    24px 26px 40px;
+
+  overflow-y: auto;
+
+  background:
+    var(--cv-bg);
+}
+
+/* =========================================================
+   ÜST ŞERİT
+   ========================================================= */
+
+.dash-top {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: flex-end;
+
+  justify-content:
+    space-between;
+
+  gap: 16px;
+
+  padding-bottom: 20px;
+
+  border-bottom:
+    1px solid
+    var(--cv-border);
+}
+
+.dash-kicker {
+  display: block;
+
+  color:
+    var(--cv-accent);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    0.08em;
+
+  text-transform:
+    uppercase;
+}
+
+.dash-top-copy h1 {
+  margin:
+    6px 0 0;
+
+  color:
+    var(--cv-text);
+
+  font-size: 25px;
+
+  font-weight: 750;
+
+  letter-spacing:
+    -0.02em;
+}
+
+.dash-top-copy p {
+  max-width: 56ch;
+
+  margin:
+    6px 0 0;
+
+  color:
+    var(--cv-text-2);
+
+  font-size: 13.5px;
+
+  line-height: 1.55;
+}
+
+/* =========================================================
+   ÜST BUTON
+   ========================================================= */
+
+.dash-top-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.dash-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  height: 40px;
+
+  padding:
+    0 16px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius:
+    var(--cv-radius-sm);
+
+  font-size: 13px;
+
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.dash-btn:hover:not(:disabled) {
+  color:
+    var(--cv-text);
+
+  background:
+    var(--cv-hover);
+
+  border-color:
+    var(--cv-border-strong);
+}
+
+.dash-btn svg {
+  width: 15px;
+  height: 15px;
+
+  stroke-width: 2.1;
+
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
+}
+
+.dash-btn-primary {
+  color:
+    var(--cv-on-accent);
+
+  background:
+    var(--cv-accent);
+
+  border-color:
+    var(--cv-accent);
+
+  box-shadow:
+    var(--cv-shadow-sm);
+}
+
+.dash-btn-primary:hover:not(:disabled) {
+  color:
+    var(--cv-on-accent);
+
+  background:
+    var(--cv-accent-hover);
+
+  border-color:
+    var(--cv-accent-hover);
+
+  transform:
+    translateY(-1px);
+}
+
+.dash-btn:disabled {
+  opacity: 0.55;
+
+  cursor:
+    not-allowed;
+}
+
+/* =========================================================
+   İSTATİSTİKLER
+   ========================================================= */
+
+.dash-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-top: 22px;
+}
+
+.dash-stat {
+  min-width: 0;
+
+  padding: 16px;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius:
+    var(--cv-radius-lg);
+
+  box-shadow:
+    var(--cv-shadow-sm);
+}
+
+.dash-stat-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+}
+
+.dash-stat-icon svg {
+  width: 17px;
+  height: 17px;
+
+  stroke-width: 1.8;
+
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
+}
+
+.tone-brand {
+  color:
+    var(--cv-accent);
+
+  background:
+    var(--cv-accent-soft);
+}
+
+.tone-info {
+  color:
+    var(--cv-info);
+
+  background:
+    var(--cv-info-soft);
+}
+
+.tone-ok {
+  color:
+    var(--cv-ok);
+
+  background:
+    var(--cv-ok-soft);
+}
+
+.tone-warn {
+  color:
+    var(--cv-warn);
+
+  background:
+    var(--cv-warn-soft);
+}
+
+.dash-stat-label {
+  display: block;
+
+  margin-top: 13px;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11.5px;
+
+  font-weight: 650;
+}
+
+.dash-stat-value {
+  display: block;
+
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-text);
+
+  font-size: 24px;
+
+  font-weight: 750;
+
+  letter-spacing:
+    -0.02em;
+
+  line-height: 1.15;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-stat-value.small {
+  font-size: 16px;
+}
+
+.dash-stat small {
+  display: block;
+
+  margin-top: 4px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11.5px;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+/* =========================================================
+   ANA GRID
+   %50 / %50
+   ========================================================= */
+
+.dash-grid {
+  display: grid;
+
+  /*
+   * İki panel tam eşit.
+   */
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  align-items: stretch;
+
+  gap: 16px;
+
+  margin-top: 16px;
+}
+
+/* =========================================================
+   PANEL
+   ========================================================= */
+
+.dash-panel {
+  min-width: 0;
+
+  padding:
+    6px 16px 16px;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius:
+    var(--cv-radius-lg);
+
+  box-shadow:
+    var(--cv-shadow-sm);
+}
+
+/*
+ * Sol ve sağ panel aynı yüksekliği
+ * paylaşır.
+ */
+.dash-main-panel {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  height: 100%;
+}
+
+.dash-panel-head {
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    space-between;
+
+  gap: 12px;
+
+  flex: 0 0 auto;
+
+  padding:
+    14px 0 12px;
+
+  border-bottom:
+    1px solid
+    var(--cv-border-soft);
+}
+
+.dash-panel-head > div {
+  min-width: 0;
+}
+
+.dash-panel-head h2 {
+  margin: 0;
+
+  color:
+    var(--cv-text);
+
+  font-size: 14.5px;
+
+  font-weight: 700;
+}
+
+.dash-panel-head
+> div
+> small {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11.5px;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-panel-head button,
+.dash-panel-head a {
+  flex: none;
+
+  padding:
+    5px 11px;
+
+  color:
+    var(--cv-accent);
+
+  background:
+    var(--cv-accent-soft);
+
+  border:
+    1px solid
+    var(--cv-accent-line);
+
+  border-radius: 99px;
+
+  font-size: 11.5px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.dash-panel-head
+button:hover,
+.dash-panel-head
+a:hover {
+  background:
+    var(--cv-surface);
+
+  border-color:
+    var(--cv-accent);
+}
+
+/* =========================================================
+   PROJELER
+   ========================================================= */
+
+.dash-projects {
+  display: grid;
+
+  align-content: start;
+
+  gap: 6px;
+
+  flex: 1;
+
+  margin-top: 12px;
+}
+
+.dash-project {
+  display: grid;
+
+  grid-template-columns:
+    46px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding:
+    11px 12px;
+
+  color: inherit;
+
+  background:
+    var(--cv-sunken);
+
+  border:
+    1px solid
+    var(--cv-border-soft);
+
+  border-radius:
+    var(--cv-radius);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.dash-project:hover {
+  background:
+    var(--cv-surface);
+
+  border-color:
+    var(--cv-accent-line);
+
+  transform:
+    translateX(2px);
+}
+
+.dash-format {
+  display: grid;
+
+  place-items: center;
+
+  height: 34px;
+
+  color:
+    var(--cv-text-2);
+
+  background:
+    var(--cv-surface);
+
+  border:
+    1px solid
+    var(--cv-border);
+
+  border-radius:
+    var(--cv-radius-sm);
+
+  font-size: 10.5px;
+
+  font-weight: 850;
+
+  letter-spacing:
+    0.04em;
+}
+
+.dash-format.is-dwg {
+  color:
+    var(--cv-info);
+
+  background:
+    var(--cv-info-soft);
+
+  border-color:
+    var(--cv-info-line);
+}
+
+.dash-format.is-dxf {
+  color:
+    var(--cv-accent);
+
+  background:
+    var(--cv-accent-soft);
+
+  border-color:
+    var(--cv-accent-line);
+}
+
+.dash-project-copy {
+  min-width: 0;
+}
+
+.dash-project-copy strong {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-text);
+
+  font-size: 13.5px;
+
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-project-copy small {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11.5px;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-project-meta {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 4px;
+}
+
+.dash-project-meta small {
+  color:
+    var(--cv-muted);
+
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SON TEKLİFLER
+   ========================================================= */
+
+.dash-offers {
+  display: grid;
+
+  align-content: start;
+
+  gap: 6px;
+
+  flex: 1;
+
+  margin-top: 12px;
+}
+
+.dash-offer {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  padding:
+    11px 12px;
+
+  color: inherit;
+
+  background:
+    var(--cv-sunken);
+
+  border:
+    1px solid
+    var(--cv-border-soft);
+
+  border-radius:
+    var(--cv-radius);
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.dash-offer:hover {
+  background:
+    var(--cv-surface);
+
+  border-color:
+    var(--cv-accent-line);
+
+  transform:
+    translateX(2px);
+}
+
+.dash-offer-main {
+  display: block;
+
+  min-width: 0;
+}
+
+.dash-offer-head {
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    space-between;
+
+  gap: 8px;
+
+  margin-bottom: 4px;
+}
+
+.dash-offer-no {
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 10.5px;
+
+  font-weight: 750;
+
+  letter-spacing:
+    0.03em;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-offer-main
+> strong {
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-text);
+
+  font-size: 13.5px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-offer-main
+> small {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 11.5px;
+
+  white-space: nowrap;
+
+  text-overflow:
+    ellipsis;
+}
+
+.dash-offer-foot {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  justify-content: center;
+
+  gap: 3px;
+
+  min-width: 112px;
+
+  padding-left: 12px;
+
+  border-left:
+    1px solid
+    var(--cv-border-soft);
+}
+
+.dash-offer-foot small {
+  color:
+    var(--cv-muted);
+
+  font-size: 10.5px;
+
+  white-space: nowrap;
+}
+
+.dash-offer-foot b {
+  color:
+    var(--cv-text);
+
+  font-size: 14px;
+
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BOŞ DURUM
+   ========================================================= */
+
+.dash-empty {
+  display: grid;
+
+  justify-items: center;
+
+  align-content: center;
+
+  gap: 4px;
+
+  width: 100%;
+
+  min-height: 150px;
+
+  padding:
+    30px 20px;
+
+  color: inherit;
+
+  background:
+    var(--cv-sunken);
+
+  border:
+    1px dashed
+    var(--cv-border-strong);
+
+  border-radius:
+    var(--cv-radius);
+
+  text-align: center;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.dash-empty:hover {
+  background:
+    var(--cv-surface);
+
+  border-color:
+    var(--cv-accent);
+}
+
+.dash-empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  margin-bottom: 6px;
+
+  color:
+    var(--cv-accent);
+
+  background:
+    var(--cv-accent-soft);
+
+  border-radius: 50%;
+}
+
+.dash-empty-icon svg {
+  width: 18px;
+  height: 18px;
+
+  stroke-width: 1.9;
+
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
+}
+
+.dash-empty strong {
+  color:
+    var(--cv-text);
+
+  font-size: 13.5px;
+
+  font-weight: 700;
+}
+
+.dash-empty small {
+  max-width: 330px;
+
+  color:
+    var(--cv-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   DRAG & DROP
+   ========================================================= */
+
+.dash-dropzone {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: grid;
+
+  place-items: center;
+
+  background:
+    rgb(
+      31 111 95 / 12%
+    );
+
+  backdrop-filter:
+    blur(2px);
+}
+
+.dash-dropzone > div {
+  display: grid;
+
+  justify-items: center;
+
+  gap: 4px;
+
+  padding:
+    34px 52px;
+
+  background:
+    var(--cv-surface);
+
+  border:
+    2px dashed
+    var(--cv-accent);
+
+  border-radius:
+    var(--cv-radius-lg);
+
+  box-shadow:
+    var(--cv-shadow-lg);
+}
+
+.dash-dropzone strong {
+  color:
+    var(--cv-text);
+
+  font-size: 16px;
+
+  font-weight: 750;
+}
+
+.dash-dropzone small {
+  color:
+    var(--cv-muted);
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.dash-loading {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1010;
+
+  display: grid;
+
+  align-content: center;
+
+  justify-items: center;
+
+  gap: 5px;
+
+  background:
+    rgb(
+      234 238 244 / 82%
+    );
+
+}
+
+.dash-loading strong {
+  color:
+    var(--cv-text);
+
+  font-size: 14.5px;
+
+  font-weight: 700;
+}
+
+.dash-loading small {
+  color:
+    var(--cv-muted);
+
+  font-size: 12px;
+}
+
+.dash-spinner {
+  width: 30px;
+  height: 30px;
+
+  margin-bottom: 10px;
+
+  border:
+    3px solid
+    var(--cv-border);
+
+  border-top-color:
+    var(--cv-accent);
+
+  border-radius: 50%;
+
+  animation:
+    dash-spin
+    0.8s
+    linear
+    infinite;
+}
+
+@keyframes dash-spin {
+  to {
+    transform:
+      rotate(
+        360deg
+      );
+  }
+}
+
+
+/* =========================================================
+   TOPBAR RESPONSIVE
+   CAD Viewer topbar kırılımlarıyla aynı.
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .topbar {
+    gap: 10px;
+    padding: 0 12px 0 68px;
+  }
+}
+
+@media (max-width: 800px) {
+  .topbar {
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding: 7px 10px 7px 60px;
+
+    flex-basis: 58px;
+  }
+
+  .dash {
+    height: calc(100dvh - 58px);
+  }
+
+  .brand {
+    grid-template-columns: 40px;
+
+    flex: 0 0 40px;
+
+    gap: 0;
+  }
+
+  .app-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    grid-template-columns: 36px;
+
+    gap: 0;
+  }
+
+  .app-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/*
+ * Masaüstünde iki panel mümkün
+ * olduğunca yan yana tutulur.
+ */
+@media (
+  max-width: 1050px
+) {
+  .dash-stats {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  /*
+   * Tablet boyutunda:
+   *
+   * Projeler
+   * Teklifler
+   *
+   * alt alta geçer.
+   */
+  .dash-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+@media (
+  max-width: 1100px
+) {
+  .dash {
+    padding:
+      20px 18px 36px;
+  }
+}
+
+@media (
+  max-width: 640px
+) {
+  .dash {
+    padding:
+      16px 12px 30px;
+  }
+
+  .dash-stats {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .dash-top-copy h1 {
+    font-size: 21px;
+  }
+
+  .dash-top-copy p {
+    font-size: 12.5px;
+  }
+
+  .dash-top-actions {
+    width: 100%;
+  }
+
+  .dash-top-actions
+  .dash-btn {
+    flex: 1;
+
+    justify-content:
+      center;
+  }
+
+  .dash-panel {
+    padding:
+      5px 12px 13px;
+  }
+
+  .dash-panel-head {
+    gap: 8px;
+  }
+
+  .dash-panel-head
+  > div
+  > small {
+    white-space: normal;
+  }
+
+  .dash-project {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr);
+  }
+
+  .dash-project-meta {
+    grid-column:
+      1 / -1;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content:
+      flex-end;
+  }
+
+  .dash-offer {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .dash-offer-foot {
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content:
+      space-between;
+
+    min-width: 0;
+
+    padding:
+      8px 0 0;
+
+    border-left: 0;
+
+    border-top:
+      1px solid
+      var(--cv-border-soft);
+  }
+}
+
+/* =========================================================
+   DASHBOARD HİZALAMA DÜZELTMELERİ
+   ========================================================= */
+
+/*
+ * Dört istatistik kartında değer satırı aynı yüksekliği kullanır.
+ * Böylece "1 DWG...", "Şirket genelindeki kayıtlar", "KDV dahil toplam"
+ * ve "Isıtma Tesisatı" aynı yatay çizgi üzerinde başlar.
+ */
+.dash-stat-value {
+  display: flex;
+  align-items: flex-end;
+  min-height: 28px;
+}
+
+.dash-stat-value.small {
+  min-height: 28px;
+  font-size: 16px;
+}
+
+/*
+ * Teklif kartı:
+ * metin | CAD/MANUEL | tutar
+ *
+ * Badge artık başlık satırında yukarıda kalmaz; kartın dikey merkezindedir.
+ */
+.dash-offer {
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    auto;
+}
+
+.dash-offer-head {
+  justify-content: flex-start;
+  margin-bottom: 4px;
+}
+
+.dash-offer-type {
+  align-self: center;
+  justify-self: center;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 66px;
+  min-height: 25px;
+  margin: 0 2px;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   APP TOAST
+   Topbar ve Offer Editor ile aynı görünüm.
+   ========================================================= */
+
+.app-toast-wrap {
+  position: fixed;
+  z-index: 2500;
+  right: 18px;
+  bottom: 18px;
+
+  width: min(390px, calc(100vw - 32px));
+
+  pointer-events: none;
+}
+
+.app-toast {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 10px;
+
+  min-height: 72px;
+  padding: 13px 12px 15px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border-strong);
+  border-radius: 14px;
+
+  box-shadow: var(--cv-shadow-lg);
+
+  pointer-events: auto;
+
+  animation: app-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-toast .toast-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.app-toast .toast-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.app-toast .toast-copy strong,
+.app-toast .toast-copy span {
+  display: block;
+}
+
+.app-toast .toast-copy strong {
+  color: var(--cv-text);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-toast .toast-copy span {
+  margin-top: 4px;
+
+  color: var(--cv-text-2);
+
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.app-toast .toast-close {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+
+  color: var(--cv-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+
+  font-size: 18px !important;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.app-toast .toast-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.app-toast .toast-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 3px;
+
+  transform-origin: left center;
+
+  animation: app-toast-timer 5s linear forwards;
+}
+
+.app-toast.toast-success {
+  border-color: var(--cv-ok-line);
+}
+
+.app-toast.toast-success .toast-icon {
+  color: var(--cv-ok);
+  background: var(--cv-ok-soft);
+}
+
+.app-toast.toast-success .toast-timer {
+  background: var(--cv-ok);
+}
+
+.app-toast.toast-warning {
+  border-color: color-mix(
+    in srgb,
+    var(--cv-warn) 40%,
+    var(--cv-border)
+  );
+}
+
+.app-toast.toast-warning .toast-icon {
+  color: var(--cv-warn);
+  background: color-mix(
+    in srgb,
+    var(--cv-warn) 13%,
+    var(--cv-surface)
+  );
+}
+
+.app-toast.toast-warning .toast-timer {
+  background: var(--cv-warn);
+}
+
+.app-toast.toast-error {
+  border-color: var(--cv-danger-line);
+}
+
+.app-toast.toast-error .toast-icon {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+}
+
+.app-toast.toast-error .toast-timer {
+  background: var(--cv-danger);
+}
+
+.app-toast.toast-info {
+  border-color: var(--cv-accent-line);
+}
+
+.app-toast.toast-info .toast-icon {
+  color: var(--cv-accent);
+  background: var(--cv-accent-soft);
+}
+
+.app-toast.toast-info .toast-timer {
+  background: var(--cv-accent);
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes app-toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .app-toast-wrap {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+  }
+
+  .app-toast {
+    grid-template-columns: 32px minmax(0, 1fr) 30px;
+    min-height: 68px;
+    border-radius: 13px;
+  }
+
+  .app-toast .toast-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-offer {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .dash-offer-type {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .dash-offer-foot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast {
+    animation: none;
+  }
+
+  .app-toast .toast-timer {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   DASHBOARD BAŞLIK BASELINE FİX
+   "Isıtma Tesisatı" ile "Başlıksız teklif" aynı hizada başlar.
+   ========================================================= */
+
+/*
+ * Teklif kartında subject'in üstünde offer number satırı var.
+ * Proje kartında böyle bir üst satır olmadığı için başlık daha yukarıda kalıyordu.
+ *
+ * Çözüm:
+ * Proje kartı başlığının üstüne aynı yükseklikte görünmez spacer ekliyoruz.
+ * Böylece iki panel item'larının başlık baseline'ı eşitlenir.
+ */
+.dash-project-copy {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.dash-project-copy::before {
+  content: "";
+  display: block;
+  height: 15px;
+}
+
+.dash-project-copy strong,
+.dash-offer-main > strong {
+  line-height: 1.22;
+}
+
+.dash-project-copy small,
+.dash-offer-main > small {
+  line-height: 1.35;
+}
+
+.dash-offer-head {
+  min-height: 15px;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 640px) {
+  /*
+   * Mobilde dikey alan daha dar olduğu için spacer biraz küçülür.
+   */
+  .dash-project-copy::before,
+  .dash-offer-head {
+    min-height: 13px;
+    height: 13px;
+  }
+}

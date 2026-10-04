@@ -1,0 +1,201 @@
+<div class="admin-shell">
+  <!-- Normal kullanıcı menüsüyle aynı hamburger -->
+  <button
+    type="button"
+    class="nav-toggle"
+    [class.is-open]="sidebarOpen()"
+    [attr.aria-expanded]="sidebarOpen()"
+    aria-controls="admin-sidenav"
+    aria-label="Yönetim menüsünü aç veya kapat"
+    (click)="toggleSidebar()"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  @if (sidebarOpen()) {
+  <button
+    type="button"
+    class="sidenav-backdrop"
+    aria-label="Menüyü kapat"
+    (click)="closeSidebar()"
+  ></button>
+  }
+
+  <!-- Normal kullanıcı navbarı ile aynı drawer yapısı -->
+  <aside
+    id="admin-sidenav"
+    class="sidenav"
+    [class.is-open]="sidebarOpen()"
+    aria-label="Yönetim menüsü"
+  >
+    <div class="sidenav-header">
+      <a
+        class="sidenav-brand"
+        [routerLink]="auth.currentUser()?.role === 'SUPERUSER' ? '/admin/dashboard' : '/admin/users'"
+        aria-label="OldCity Central Yönetim Paneli"
+        (click)="closeSidebar()"
+      >
+        <span class="sidenav-logo">
+          <img src="/assets/branding/cad-viewer-logo.png" alt="" />
+        </span>
+
+        <span class="sidenav-brand-copy">
+          <strong>OldCity Central</strong>
+          <small>Yönetim Paneli</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="sidenav-close"
+        aria-label="Menüyü kapat"
+        (click)="closeSidebar()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidenav-menu">
+      @if (auth.currentUser()?.role === "SUPERUSER") {
+      <p class="sidenav-heading">GENEL</p>
+      <a
+        class="sidenav-item"
+        routerLink="/admin/dashboard"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeSidebar()"
+      >
+        <span class="sidenav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M4 11 12 4l8 7" />
+            <path d="M6 10v10h12V10" />
+          </svg>
+        </span>
+
+        <span class="sidenav-label">
+          <strong>Genel Bakış</strong>
+          <small>Sistem özeti ve durum</small>
+        </span>
+      </a>
+      }
+
+      <p class="sidenav-heading">YÖNETİM</p>
+
+      @if (auth.currentUser()?.role === "SUPERUSER") {
+      <a
+        class="sidenav-item"
+        routerLink="/admin/companies"
+        routerLinkActive="is-active"
+        (click)="closeSidebar()"
+      >
+        <span class="sidenav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M4 20V7l8-4 8 4v13" />
+            <path d="M8 10h2M14 10h2M8 14h2M14 14h2" />
+            <path d="M9 20v-3h6v3" />
+          </svg>
+        </span>
+
+        <span class="sidenav-label">
+          <strong>Şirketler</strong>
+          <small>Şirket hesaplarını yönet</small>
+        </span>
+      </a>
+      }
+
+      <a
+        class="sidenav-item"
+        routerLink="/admin/users"
+        routerLinkActive="is-active"
+        (click)="closeSidebar()"
+      >
+        <span class="sidenav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3.5 20c.7-4 2.5-6 5.5-6s4.8 2 5.5 6" />
+            <path d="M16 7a3 3 0 0 1 0 6M16.5 15c2.2.5 3.6 2.2 4 5" />
+          </svg>
+        </span>
+
+        <span class="sidenav-label">
+          <strong>Kullanıcılar</strong>
+          <small>Şirket çalışanlarını yönet</small>
+        </span>
+      </a>
+    </nav>
+
+    <footer class="sidenav-foot">
+      <a
+        class="sidenav-return"
+        routerLink="/dashboard"
+        (click)="closeSidebar()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
+          <path d="M9 12h11" />
+        </svg>
+        <span>OldCity Central'a Dön</span>
+      </a>
+
+      <div class="sidenav-user">
+        <span class="sidenav-avatar" aria-hidden="true">
+          {{ (auth.currentUser()?.fullName || "A") .slice(0, 1)
+          .toLocaleUpperCase("tr-TR") }}
+        </span>
+
+        <span class="sidenav-user-copy">
+          <strong>{{ auth.currentUser()?.fullName || "Admin" }}</strong>
+          <small>{{ auth.currentUser()?.username || "sistem" }}</small>
+        </span>
+      </div>
+
+      <button type="button" class="sidenav-logout" (click)="logout()">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M9 21H5V3h4" />
+          <path d="M16 17l5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
+        <span>Çıkış Yap</span>
+      </button>
+    </footer>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-content">
+      @if (admin.errorMessage()) {
+      <div class="admin-error" role="alert">
+        <span>{{ admin.errorMessage() }}</span>
+
+        <button
+          type="button"
+          aria-label="Hata mesajını kapat"
+          (click)="admin.errorMessage.set(null)"
+        >
+          ×
+        </button>
+      </div>
+      }
+
+      <router-outlet />
+    </div>
+  </main>
+</div>

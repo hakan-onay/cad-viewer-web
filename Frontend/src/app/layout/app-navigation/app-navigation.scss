@@ -1,0 +1,782 @@
+:host {
+  display: contents;
+}
+
+/* =========================================================
+   HAMBURGER BUTTON
+   ========================================================= */
+
+.nav-toggle {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 850;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  color: var(--cv-text);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+  border-radius: 8px;
+
+  box-shadow: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.nav-toggle:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+  border-color: var(--cv-accent-line);
+  box-shadow: none;
+}
+
+.nav-toggle:active {
+  transform: scale(0.96);
+}
+
+.nav-toggle span {
+  display: block;
+
+  width: 16px;
+  height: 2px;
+
+  margin: 2.5px 0;
+
+  background: currentcolor;
+  border-radius: 999px;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Açıkken hamburger -> X */
+
+.nav-toggle.is-open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   BACKDROP
+   ========================================================= */
+
+.sidenav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 880;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  background: rgb(10 15 23 / 45%);
+  border: 0;
+
+  backdrop-filter: blur(2px);
+
+  cursor: default;
+
+  animation: backdropFade 0.18s ease;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   SIDENAV
+   ========================================================= */
+
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900;
+
+  width: min(286px, calc(100vw - 20px));
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 14px 12px;
+
+  background: var(--cv-surface);
+  border-right: 1px solid var(--cv-border);
+
+  box-shadow: 18px 0 50px rgb(0 0 0 / 24%);
+
+  transform: translateX(-105%);
+
+  visibility: hidden;
+
+  transition:
+    transform 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.24s;
+}
+
+.sidenav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sidenav-header {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding-bottom: 8px;
+}
+
+.sidenav-brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 10px;
+
+  padding: 8px;
+
+  color: inherit;
+
+  border-radius: var(--cv-radius);
+
+  text-decoration: none;
+
+  transition: background-color 0.15s ease;
+}
+
+.sidenav-brand:hover {
+  background: var(--cv-hover);
+}
+
+.sidenav-logo {
+  display: grid;
+  place-items: center;
+
+  flex: none;
+
+  width: 38px;
+  height: 38px;
+
+  background: var(--cv-accent-soft);
+
+  border: 1px solid var(--cv-accent-line);
+  border-radius: 11px;
+
+  overflow: hidden;
+}
+
+.sidenav-logo img {
+  width: 25px;
+  height: 25px;
+
+  object-fit: contain;
+}
+
+.sidenav-brand-copy {
+  min-width: 0;
+}
+
+.sidenav-brand-copy strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 14px;
+  font-weight: 750;
+
+  letter-spacing: -0.01em;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidenav-brand-copy small {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color: var(--cv-muted);
+
+  font-size: 11px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Menü içi kapatma butonu */
+
+.sidenav-close {
+  display: grid;
+  place-items: center;
+
+  flex: none;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border-soft);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.sidenav-close:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.sidenav-close:active {
+  transform: scale(0.95);
+}
+
+.sidenav-close svg {
+  width: 17px;
+  height: 17px;
+
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.sidenav-menu {
+  flex: 1;
+
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin-top: 8px;
+
+  padding-right: 2px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+}
+
+.sidenav-heading {
+  margin: 17px 0 5px;
+
+  padding: 0 10px;
+
+  color: var(--cv-faint);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.09em;
+}
+
+.sidenav-heading:first-child {
+  margin-top: 5px;
+}
+
+.sidenav-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+
+  padding: 9px 10px;
+
+  color: var(--cv-text-2);
+  background: none;
+
+  border: 0;
+  border-radius: var(--cv-radius-sm);
+
+  font: inherit;
+
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.sidenav-item:hover {
+  color: var(--cv-text);
+  background: var(--cv-hover);
+}
+
+.sidenav-item:active {
+  transform: scale(0.99);
+}
+
+/* Aktif sayfa */
+
+.sidenav-item.is-active {
+  color: var(--cv-accent);
+  background: var(--cv-accent-soft);
+}
+
+.sidenav-item.is-active::before {
+  content: "";
+
+  position: absolute;
+
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+
+  width: 3px;
+
+  background: var(--cv-accent);
+
+  border-radius: 0 4px 4px 0;
+}
+
+.sidenav-item.is-active .sidenav-label strong {
+  color: var(--cv-accent);
+}
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.sidenav-icon {
+  display: grid;
+  place-items: center;
+
+  flex: none;
+
+  width: 32px;
+  height: 32px;
+
+  color: currentcolor;
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border-soft);
+  border-radius: 9px;
+}
+
+.sidenav-item.is-active .sidenav-icon {
+  background: var(--cv-surface);
+  border-color: var(--cv-accent-line);
+}
+
+.sidenav-icon svg {
+  width: 16px;
+  height: 16px;
+
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.sidenav-label {
+  min-width: 0;
+}
+
+.sidenav-label strong {
+  display: block;
+
+  color: var(--cv-text);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.sidenav-label small {
+  display: block;
+
+  margin-top: 1px;
+
+  overflow: hidden;
+
+  color: var(--cv-muted);
+
+  font-size: 10.5px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.sidenav-foot {
+  flex: none;
+
+  margin-top: 12px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--cv-border-soft);
+}
+
+.sidenav-user {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 10px;
+
+  background: var(--cv-sunken);
+
+  border: 1px solid var(--cv-border-soft);
+  border-radius: var(--cv-radius-sm);
+}
+
+.sidenav-avatar {
+  display: grid;
+  place-items: center;
+
+  flex: none;
+
+  width: 32px;
+  height: 32px;
+
+  color: var(--cv-on-accent);
+  background: var(--cv-accent);
+
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sidenav-user-copy {
+  min-width: 0;
+}
+
+.sidenav-user-copy strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 12.5px;
+  font-weight: 650;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidenav-user-copy small {
+  display: block;
+
+  margin-top: 1px;
+
+  overflow: hidden;
+
+  color: var(--cv-muted);
+
+  font-size: 10.5px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.sidenav-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  height: 38px;
+
+  margin-top: 8px;
+
+  color: var(--cv-text-2);
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+  border-radius: var(--cv-radius-sm);
+
+  font-size: 12.5px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sidenav-logout:hover {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+
+  border-color: var(--cv-danger-line);
+}
+
+.sidenav-logout svg {
+  width: 15px;
+  height: 15px;
+
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    top: 11px;
+    left: 12px;
+
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidenav {
+    width: min(286px, calc(100vw - 20px));
+  }
+}
+
+/* =========================================================
+   SAVE DIALOG
+   ========================================================= */
+
+.save-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1900;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgb(16 24 38 / 46%);
+
+  backdrop-filter: blur(2px);
+}
+
+.save-dialog {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 24px;
+
+  text-align: center;
+
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+  border-radius: var(--cv-radius-lg);
+
+  box-shadow: var(--cv-shadow-lg);
+}
+
+.save-dialog-icon {
+  display: inline-grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--cv-accent);
+  background: var(--cv-accent-soft);
+
+  border-radius: var(--cv-radius);
+
+  font-size: 20px;
+}
+
+.save-dialog h2 {
+  margin: 14px 0 0;
+
+  color: var(--cv-text);
+
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.save-dialog p {
+  margin: 8px 0 0;
+
+  color: var(--cv-text-2);
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.save-dialog-actions {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+.save-dialog-actions button {
+  flex: 1;
+
+  height: 38px;
+
+  border-radius: var(--cv-radius-sm);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s ease;
+}
+
+.save-dialog-actions button:first-child {
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+
+  border: 1px solid var(--cv-border);
+}
+
+.save-dialog-actions button:first-child:hover {
+  background: var(--cv-hover);
+}
+
+.dialog-discard {
+  color: var(--cv-danger);
+  background: var(--cv-danger-soft);
+
+  border: 1px solid var(--cv-danger-line);
+}
+
+.dialog-save {
+  color: var(--cv-on-accent);
+  background: var(--cv-accent);
+
+  border: 1px solid var(--cv-accent);
+}
+
+.dialog-save:hover:not(:disabled) {
+  background: var(--cv-accent-hover);
+}
+
+.dialog-save:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   THEME-AWARE NAVIGATION
+   ---------------------------------------------------------
+   Renkler artık sabit siyah değildir.
+   Viewer .app-shell altında koyu tokenları miras alır.
+   Dashboard / teklifler / admin ise açık :root tokenlarını kullanır.
+   ========================================================= */
+
+.nav-toggle,
+.sidenav,
+.sidenav-close,
+.sidenav-icon,
+.sidenav-user,
+.sidenav-logout {
+  color-scheme: inherit;
+}
+
+/* Drawer açıldığında backdrop her temada aynı kalabilir. */
+.sidenav-backdrop {
+  background: rgb(5 10 16 / 42%);
+}
+
+/* Açık sayfalarda daha doğal gölge, koyu viewer'da da yeterli kontrast. */
+.sidenav {
+  box-shadow: 14px 0 42px rgb(0 0 0 / 22%);
+}
+
+/* =========================================================
+   VIEWER PROJE AKSİYONLARI
+   Tek hamburger menüsü içinde Topbar mobil işlevlerini taşır.
+   ========================================================= */
+
+.sidenav-item:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.sidenav-item-danger .sidenav-icon,
+.sidenav-item-danger .sidenav-label strong {
+  color: var(--cv-danger, #ef4444);
+}
+
+.sidenav-item-danger:hover {
+  background: var(--cv-danger-soft, rgba(239, 68, 68, 0.08));
+  border-color: var(--cv-danger-line, rgba(239, 68, 68, 0.28));
+}
+

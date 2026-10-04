@@ -1,0 +1,91 @@
+{
+    "$schema":  "./node_modules/@angular/cli/lib/config/schema.json",
+    "version":  1,
+    "cli":  {
+                "packageManager": "npm",
+                "analytics": false
+            },
+    "newProjectRoot":  "projects",
+    "projects":  {
+                     "cad-viewer-web":  {
+                                            "projectType":  "application",
+                                            "schematics":  {
+                                                               "@schematics/angular:component":  {
+                                                                                                     "style":  "scss"
+                                                                                                 }
+                                                           },
+                                            "root":  "",
+                                            "sourceRoot":  "src",
+                                            "prefix":  "app",
+                                            "architect":  {
+                                                              "build":  {
+                                                                            "builder":  "@angular/build:application",
+                                                                            "options":  {
+                                                                                            "browser":  "src/main.ts",
+                                                                                            "tsConfig":  "tsconfig.app.json",
+                                                                                            "inlineStyleLanguage":  "scss",
+                                                                                            "allowedCommonJsDependencies":  [
+                                                                                                                                "loglevel",
+                                                                                                                                "html2canvas",
+                                                                                                                                "canvg",
+                                                                                                                                "core-js",
+                                                                                                                                "raf",
+                                                                                                                                "rgbcolor"
+                                                                                                                            ],
+                                                                                            "assets":  [
+                                                                                                           {
+                                                                                                               "glob":  "**/*",
+                                                                                                               "input":  "public"
+                                                                                                           }
+                                                                                                       ],
+                                                                                            "styles":  [
+                                                                                                           "src/styles.scss",
+                                                                                                           "src/styles/cad-responsive.scss"
+                                                                                                       ],
+                                                                                            "externalDependencies":  [
+                                                                                                                         "node:module"
+                                                                                                                     ]
+                                                                                        },
+                                                                            "configurations":  {
+                                                                                                   "production":  {
+                                                                                                                      "budgets":  [
+                                                                                                                                      {
+                                                                                                                                          "type":  "initial",
+                                                                                                                                          "maximumWarning":  "500kB",
+                                                                                                                                          "maximumError":  "1MB"
+                                                                                                                                      },
+                                                                                                                                      {
+                                                                                                                                          "type":  "anyComponentStyle",
+                                                                                                                                          "maximumWarning":  "28kB",
+                                                                                                                                          "maximumError":  "36kB"
+                                                                                                                                      }
+                                                                                                                                  ],
+                                                                                                                      "outputHashing":  "all"
+                                                                                                                  },
+                                                                                                   "development":  {
+                                                                                                                       "optimization":  false,
+                                                                                                                       "extractLicenses":  false,
+                                                                                                                       "sourceMap":  true
+                                                                                                                   }
+                                                                                               },
+                                                                            "defaultConfiguration":  "production"
+                                                                        },
+                                                              "serve":  {
+                                                                            "builder":  "@angular/build:dev-server",
+                                                                            "configurations":  {
+                                                                                                   "production":  {
+                                                                                                                      "buildTarget":  "cad-viewer-web:build:production"
+                                                                                                                  },
+                                                                                                   "development":  {
+                                                                                                                       "buildTarget":  "cad-viewer-web:build:development"
+                                                                                                                   }
+                                                                                               },
+                                                                            "defaultConfiguration":  "development"
+                                                                        },
+                                                              "test":  {
+                                                                           "builder":  "@angular/build:unit-test"
+                                                                       }
+                                                          }
+                                        }
+                 }
+}

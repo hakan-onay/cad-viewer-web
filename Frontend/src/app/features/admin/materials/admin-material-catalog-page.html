@@ -1,0 +1,560 @@
+<header class="admin-material-topbar">
+  <div class="admin-material-brand-zone">
+<a routerLink="/admin" class="admin-material-brand">
+      <img
+        class="admin-material-logo"
+        src="/assets/branding/cad-viewer-logo.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <span class="admin-material-brand-copy">
+        <strong>OldCity Central</strong>
+      </span>
+    </a>
+  </div>
+
+  <div class="admin-material-topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="admin-material-page">
+  <section class="page-head">
+    <div>
+      <span class="eyebrow">MALZEME YÖNETİMİ</span>
+      <h1>Ortak Malzemeler</h1>
+    </div>
+  </section>
+
+
+<section class="catalog-card">
+
+  <!-- =====================================================
+       ÜST ARAÇ ÇUBUĞU
+       ===================================================== -->
+
+  <div class="catalog-toolbar">
+
+    <label class="search-box">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle
+          cx="11"
+          cy="11"
+          r="7"
+        ></circle>
+
+        <path
+          d="m20 20-3.2-3.2"
+        ></path>
+      </svg>
+
+      <input
+        type="search"
+        placeholder="Ortak malzeme veya birim ara..."
+        [value]="searchQuery()"
+        (input)="updateSearch($event)"
+      />
+
+    </label>
+
+    <div class="catalog-toolbar-actions">
+      <span class="result-count">
+        {{ catalog.adminSystemTotalElements() }} kayıt
+      </span>
+
+      <button
+        type="button"
+        class="admin-material-primary"
+        (click)="openCreate()"
+      >
+        ＋ Yeni Ortak Malzeme
+      </button>
+    </div>
+
+  </div>
+
+  <!-- =====================================================
+       YÜKLENİYOR
+       ===================================================== -->
+
+  @if (catalog.isAdminSystemLoading()) {
+
+    <div class="catalog-loading">
+      Ortak malzemeler yükleniyor…
+    </div>
+
+  } @else {
+
+    <!-- ===================================================
+         MALZEME TABLOSU
+         =================================================== -->
+
+    <div class="table-wrap">
+
+      <!-- TABLO BAŞLIĞI -->
+
+      <div class="table-head">
+
+        <span>
+          Malzeme
+        </span>
+
+        <span>
+          Varsayılan Birim
+        </span>
+
+        <span>
+          İşlemler
+        </span>
+
+      </div>
+
+      <!-- MALZEMELER -->
+
+      @for (
+        item of materials();
+        track item.id
+      ) {
+
+        <article class="material-row">
+
+          <!-- MALZEME -->
+
+          <div class="material-main">
+
+            <span
+              class="material-icon"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  d="M4 6h16v12H4z"
+                />
+
+                <path
+                  d="M8 6V4h8v2M8 11h8M8 15h5"
+                />
+              </svg>
+            </span>
+
+            <div>
+
+              <strong>
+                {{ item.name }}
+              </strong>
+
+              <small>
+                Tüm şirketlerde görünür
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- BİRİM -->
+
+          <span class="unit-badge">
+            {{ item.defaultUnit }}
+          </span>
+
+          <!-- İŞLEMLER -->
+
+          <div class="row-actions">
+
+            <button
+              type="button"
+              class="edit"
+              title="Ortak malzemeyi düzenle"
+              aria-label="Ortak malzemeyi düzenle"
+              (click)="openEdit(item)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h4l10.6-10.6a2.1 2.1 0 0 0 0-3L17.6 5.4a2.1 2.1 0 0 0-3 0L4 16v4Z" />
+                <path d="m13.8 6.2 4 4" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="delete"
+              title="Ortak malzemeyi kaldır"
+              aria-label="Ortak malzemeyi kaldır"
+              (click)="requestDelete(item.id)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6m-8 4h10m-9 0 .7 12h6.6L16 7M10 10v6m4-6v6" />
+              </svg>
+            </button>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <!-- =================================================
+             BOŞ DURUM
+             ================================================= -->
+
+        <div class="empty-catalog">
+
+          <span
+            class="empty-icon"
+            aria-hidden="true"
+          >
+            ▤
+          </span>
+
+          @if (searchQuery().trim()) {
+
+            <strong>
+              Aramanızla eşleşen ortak malzeme yok
+            </strong>
+
+            <p>
+              Arama ifadesini değiştirin veya yeni bir kayıt ekleyin.
+            </p>
+
+          } @else {
+
+            <strong>
+              Ortak katalog henüz boş
+            </strong>
+
+            <p>
+              Buraya eklenen kayıtlar bütün şirketlerin
+              autocomplete sonuçlarında görünür.
+            </p>
+
+          }
+
+          <button
+            type="button"
+            (click)="openCreate()"
+          >
+            İlk ortak malzemeyi ekle
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- ===================================================
+         SAYFALAMA
+         =================================================== -->
+
+    @if (catalog.adminSystemTotalPages() > 1) {
+
+      <nav
+        class="catalog-pagination"
+        aria-label="Ortak malzeme sayfaları"
+      >
+
+        <button
+          type="button"
+          [disabled]="
+            catalog.adminSystemPage() === 0 ||
+            catalog.isAdminSystemLoading()
+          "
+          (click)="previousPage()"
+        >
+          ← Önceki
+        </button>
+
+        <span>
+          Sayfa
+          <strong>
+            {{ pageNumber() }}
+          </strong>
+
+          /
+
+          {{ totalPages() }}
+
+          ·
+
+          {{ catalog.adminSystemTotalElements() }} kayıt
+        </span>
+
+        <button
+          type="button"
+          [disabled]="
+            catalog.adminSystemPage() + 1 >=
+              catalog.adminSystemTotalPages() ||
+            catalog.isAdminSystemLoading()
+          "
+          (click)="nextPage()"
+        >
+          Sonraki →
+        </button>
+
+      </nav>
+
+    }
+
+  }
+
+</section>
+
+<!-- =========================================================
+     MALZEME EKLE / DÜZENLE MODAL
+     ========================================================= -->
+
+@if (editorOpen()) {
+
+  <div
+    class="modal-backdrop"
+    role="presentation"
+    (click)="closeEditor()"
+  >
+
+    <section
+      class="material-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-material-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- MODAL HEADER -->
+
+      <header>
+
+        <div>
+
+          <span>
+            {{
+              editingId()
+                ? "ORTAK MALZEMEYİ DÜZENLE"
+                : "YENİ ORTAK MALZEME"
+            }}
+          </span>
+
+          <h2 id="admin-material-dialog-title">
+            {{
+              editingId()
+                ? "Sistem kataloğunu güncelle"
+                : "Bütün şirketlere ekle"
+            }}
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="dialog-close"
+          aria-label="Pencereyi kapat"
+          (click)="closeEditor()"
+        >
+          ×
+        </button>
+
+      </header>
+
+      <!-- MODAL BODY -->
+
+      <div class="dialog-body">
+
+        <!-- MALZEME ADI -->
+
+        <label>
+
+          <span>
+            Malzeme Adı
+          </span>
+
+          <input
+            type="text"
+            maxlength="300"
+            autocomplete="off"
+            placeholder="Örn. DN50 Küresel Vana"
+            [value]="formName()"
+            (input)="updateName($event)"
+          />
+
+        </label>
+
+        <!-- BİRİM -->
+
+        <label>
+
+          <span>
+            Varsayılan Birim
+          </span>
+
+          <select
+            [value]="formUnit()"
+            (change)="updateUnit($event)"
+          >
+
+            @for (
+              unit of estimate.units;
+              track unit
+            ) {
+
+              <option [value]="unit">
+                {{ unit }}
+              </option>
+
+            }
+
+          </select>
+
+        </label>
+
+      </div>
+
+      <!-- MODAL FOOTER -->
+
+      <footer>
+
+        <button
+          type="button"
+          class="cancel"
+          (click)="closeEditor()"
+        >
+          Vazgeç
+        </button>
+
+        <button
+          type="button"
+          class="save"
+          [disabled]="
+            catalog.isSaving() ||
+            !formName().trim()
+          "
+          (click)="save()"
+        >
+          {{
+            catalog.isSaving()
+              ? "Kaydediliyor…"
+              : editingId()
+                ? "Güncelle"
+                : "Ortak Kataloğa Ekle"
+          }}
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}
+
+<!-- =========================================================
+     SİLME ONAY MODALI
+     ========================================================= -->
+
+@if (confirmDeleteId()) {
+
+  <div
+    class="modal-backdrop"
+    role="presentation"
+  >
+
+    <section
+      class="delete-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-material-title"
+    >
+
+      <span
+        class="delete-icon"
+        aria-hidden="true"
+      >
+        !
+      </span>
+
+      <h2 id="delete-material-title">
+        Ortak malzeme kaldırılsın mı?
+      </h2>
+
+      <p>
+        Kayıt fiziksel olarak silinmez; pasife alınır.
+        Geçmiş teklifler etkilenmez ancak yeni
+        aramalardan kaybolur.
+      </p>
+
+      <div>
+
+        <button
+          type="button"
+          class="cancel"
+          (click)="cancelDelete()"
+        >
+          İptal
+        </button>
+
+        <button
+          type="button"
+          class="danger"
+          [disabled]="catalog.isSaving()"
+          (click)="confirmDelete()"
+        >
+          {{
+            catalog.isSaving()
+              ? "Kaldırılıyor…"
+              : "Sistemden Kaldır"
+          }}
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}
+
+@if (toast(); as currentToast) {
+<div class="app-toast-wrap" aria-live="polite" aria-atomic="true">
+  <section
+    class="app-toast"
+    [class.toast-success]="currentToast.type === 'success'"
+    [class.toast-warning]="currentToast.type === 'warning'"
+    [class.toast-error]="currentToast.type === 'error'"
+    [class.toast-info]="currentToast.type === 'info'"
+    [attr.role]="currentToast.type === 'error' ? 'alert' : 'status'"
+  >
+    <div class="toast-icon" aria-hidden="true">
+      @switch (currentToast.type) {
+        @case ('success') { ✓ }
+        @case ('warning') { ! }
+        @case ('error') { × }
+        @default { i }
+      }
+    </div>
+
+    <div class="toast-copy">
+      <strong>{{ currentToast.title }}</strong>
+      <span>{{ currentToast.message }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="toast-close"
+      aria-label="Uyarıyı kapat"
+      (click)="closeToast()"
+    >
+      ×
+    </button>
+
+    <span class="toast-timer" aria-hidden="true"></span>
+  </section>
+</div>
+}
+
+</main>

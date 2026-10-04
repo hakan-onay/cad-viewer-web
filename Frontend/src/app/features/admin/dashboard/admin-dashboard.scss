@@ -1,0 +1,677 @@
+:host {
+  display: block;
+
+  height: 100dvh;
+  min-height: 100dvh;
+
+  color: var(--cv-text);
+  background: var(--cv-bg);
+
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CAD VIEWER TOPBAR
+   ========================================================= */
+
+.admin-topbar {
+  position: relative;
+  z-index: 30;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+
+  padding: 0 18px 0 68px;
+
+  color: var(--cv-text);
+  background-color: var(--cv-surface);
+
+  border-bottom: 1px solid var(--cv-border);
+
+  box-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 2%);
+}
+
+.brand {
+  justify-self: start;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-logo {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-copy strong,
+.brand-copy span {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand-copy strong {
+  color: var(--cv-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand-copy span {
+  margin-top: 2px;
+
+  color: var(--cv-muted);
+
+  font-size: 11.5px;
+}
+
+.topbar-center {
+  justify-self: center;
+
+  min-width: 0;
+  max-width: min(360px, 34vw);
+
+  text-align: center;
+}
+
+.topbar-center small,
+.topbar-center strong {
+  display: block;
+}
+
+.topbar-center small {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.topbar-center strong {
+  max-width: 100%;
+  margin-top: 3px;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-spacer {
+  justify-self: end;
+
+  width: 1px;
+  height: 1px;
+}
+
+
+/* =========================================================
+   SAYFA
+   ========================================================= */
+
+.admin-page {
+  height: calc(100dvh - 64px);
+
+  padding: 24px 26px 40px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: var(--cv-bg);
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: 1.3px;
+}
+
+h1 {
+  margin: 5px 0 6px;
+
+  font-size: clamp(24px, 3vw, 34px);
+
+  letter-spacing: -0.8px;
+}
+
+p {
+  margin: 0;
+
+  color: var(--cv-muted);
+
+  font-size: 11px;
+}
+
+.page-actions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.page-actions a {
+  padding: 10px 14px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.primary {
+  color: #111;
+
+  background: #f0f0f0;
+}
+
+.secondary {
+  color: var(--cv-text-2);
+
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+}
+
+
+/* =========================================================
+   İSTATİSTİKLER
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+}
+
+.stat-card {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-height: 145px;
+
+  padding: 18px;
+
+  color: var(--cv-text);
+
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+
+  border-radius: 13px;
+
+  contain: layout paint;
+}
+
+.stat-card > span {
+  color: var(--cv-muted);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.8px;
+}
+
+.stat-card strong {
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.stat-card small {
+  color: var(--cv-muted);
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   DASHBOARD PANEL
+   ========================================================= */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  align-items: end;
+
+  width: 100%;
+
+  margin-top:
+    clamp(
+      40px,
+      8vh,
+      100px
+    );
+}
+
+.dashboard-grid > .panel {
+  width: 100%;
+}
+
+.panel {
+  padding: 18px;
+
+  color: var(--cv-text);
+
+  background: var(--cv-surface);
+
+  border: 1px solid var(--cv-border);
+
+  border-radius: 13px;
+
+  contain: layout paint;
+}
+
+.panel-head {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 15px;
+}
+
+.panel-head h2 {
+  margin: 4px 0 0;
+
+  font-size: 14px;
+}
+
+.panel-head > a {
+  flex: none;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 5px 11px;
+
+  color: var(--cv-accent);
+
+  background: var(--cv-accent-soft);
+
+  border: 1px solid var(--cv-accent-line);
+
+  border-radius: 99px;
+
+  font-size: 11.5px;
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.panel-head > a:hover {
+  background: var(--cv-surface);
+
+  border-color: var(--cv-accent);
+}
+
+.rows {
+  display: grid;
+}
+
+.company-row {
+  display: grid;
+
+  grid-template-columns:
+    42px
+    minmax(0, 1fr)
+    auto
+    auto;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-top: 1px solid var(--cv-border);
+}
+
+
+/* =========================================================
+   ŞİRKET LOGOSU / AVATAR
+   ========================================================= */
+
+.company-avatar {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  overflow: hidden;
+
+  color: var(--cv-text-2);
+
+  background: var(--cv-surface-3);
+
+  border: 1px solid var(--cv-border);
+
+  border-radius: 8px;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  flex-shrink: 0;
+}
+
+.company-avatar.has-logo {
+  padding: 4px;
+
+  background: #fff;
+}
+
+.company-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  user-select: none;
+
+  pointer-events: none;
+}
+
+.company-avatar span {
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   ŞİRKET BİLGİLERİ
+   ========================================================= */
+
+.row-main {
+  min-width: 0;
+}
+
+.row-main strong,
+.row-main span {
+  display: block;
+}
+
+.row-main strong {
+  overflow: hidden;
+
+  font-size: 10px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.row-main span {
+  overflow: hidden;
+
+  margin-top: 3px;
+
+  color: var(--cv-muted);
+
+  font-size: 8px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.status {
+  padding: 4px 7px;
+
+  color: #166534;
+
+  background: #dcfce7;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 999px;
+
+  font-size: 7px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.status.passive {
+  color: #6b7280;
+
+  background: #eef0f2;
+
+  border-color: #d7dce2;
+}
+
+time {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+
+  white-space: nowrap;
+}
+
+.empty-row {
+  display: grid;
+
+  gap: 5px;
+
+  padding: 24px 0 10px;
+
+  border-top: 1px solid var(--cv-border);
+}
+
+.empty-row strong {
+  font-size: 10px;
+}
+
+.empty-row span {
+  color: var(--cv-muted);
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .admin-topbar {
+    gap: 10px;
+
+    padding:
+      0 12px 0 68px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .stats-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+@media (max-width: 800px) {
+  .admin-topbar {
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-topbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    gap: 8px;
+
+    height: 58px;
+    min-height: 58px;
+
+    padding:
+      7px 10px 7px 60px;
+  }
+
+  .admin-page {
+    height: calc(100dvh - 58px);
+
+    padding:
+      18px 14px 30px;
+  }
+
+  .brand {
+    grid-template-columns: 40px;
+
+    gap: 0;
+  }
+
+  .app-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-copy,
+  .topbar-center,
+  .topbar-spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .page-head {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions a {
+    flex: 1;
+
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .company-row {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .company-row time {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    grid-template-columns: 36px;
+  }
+
+  .app-logo {
+    width: 36px;
+    height: 36px;
+  }
+}

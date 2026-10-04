@@ -1,0 +1,406 @@
+:host {
+  display: block;
+
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+
+  color-scheme: dark;
+
+  /*
+   * Public paylaşım ekranı bağımsız route olduğu için
+   * normal .app-shell koyu tema değişkenlerini miras almıyor.
+   * Burada paylaşım ekranına özel koyu CAD teması tanımlıyoruz.
+   */
+
+  --cv-bg: #080808;
+  --cv-bg-deep: #050505;
+
+  --cv-surface: #101010;
+  --cv-surface-2: #151515;
+  --cv-surface-3: #1c1c1c;
+
+  --cv-sunken: #0a0a0a;
+  --cv-input: #0c0c0c;
+  --cv-hover: #202020;
+
+  --cv-border: #2b2b2b;
+  --cv-border-soft: #222222;
+  --cv-border-strong: #444444;
+
+  --cv-text: #f1f1f1;
+  --cv-text-2: #cccccc;
+  --cv-muted: #8e8e8e;
+  --cv-faint: #666666;
+  --cv-on-accent: #ffffff;
+
+  --cv-accent: #2b8a72;
+  --cv-accent-hover: #23745f;
+  --cv-accent-soft: #12342b;
+  --cv-accent-line: #285f52;
+
+  --cv-danger: #f07178;
+  --cv-danger-soft: #35171b;
+  --cv-danger-line: #663037;
+
+  --cv-warn: #e5b45b;
+  --cv-warn-soft: #352815;
+  --cv-warn-line: #66502b;
+
+  --cv-ok: #64c99d;
+  --cv-ok-soft: #143127;
+  --cv-ok-line: #285f4c;
+
+  --cv-info: #78aee8;
+  --cv-info-soft: #14283d;
+  --cv-info-line: #2c5278;
+
+  --cv-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --cv-shadow: 0 8px 26px rgb(0 0 0 / 40%);
+  --cv-shadow-lg: 0 24px 60px rgb(0 0 0 / 60%);
+  --cv-ring: 0 0 0 3px rgb(43 138 114 / 24%);
+
+  background: #080808;
+}
+
+.public-shell {
+  position: relative;
+
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) 28px;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  color: var(--cv-text);
+
+  /*
+   * !important önemli:
+   * global styles.scss içerisinde .public-shell için
+   * başka background kuralı bulunuyor.
+   */
+  background: #080808 !important;
+}
+
+/* PublicShare bağımsız bir rota; CAD panellerinin alt alta düşmesini engeller. */
+.workspace {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--cad-layer-width, 260px)
+    minmax(0, 1fr)
+    var(--cad-properties-width, 300px);
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #080808 !important;
+}
+
+.workspace.layers-collapsed {
+  grid-template-columns: 46px minmax(0, 1fr) var(--cad-properties-width, 300px);
+}
+
+.workspace > app-layer-panel,
+.workspace > app-cad-viewport,
+.workspace > app-properties-panel {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.public-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 18px;
+  background: #181818;
+  border-bottom: 1px solid #343434;
+}
+
+.public-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid #4b4b4b;
+  border-radius: 10px;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.35);
+}
+
+.brand-mark img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.public-brand > div {
+  min-width: 0;
+}
+
+.public-brand strong,
+.public-brand small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.public-brand strong {
+  color: #fafafa;
+  font-size: 14px;
+}
+
+.public-brand small {
+  margin-top: 4px;
+  color: #848484;
+  font-size: 9px;
+}
+
+.public-badges {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-badges span {
+  color: #848484;
+  font-size: 8px;
+}
+
+.public-badges strong {
+  padding: 5px 8px;
+  color: #f1f1f1;
+  background: #444444;
+  border: 1px solid #606060;
+  border-radius: 6px;
+  font-size: 7px;
+  letter-spacing: 0.8px;
+}
+
+.public-overlay {
+  position: absolute;
+  z-index: 1000;
+  inset: 64px 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 24px;
+  background: rgba(9, 9, 9, 0.88);
+  backdrop-filter: blur(4px);
+  text-align: center;
+}
+
+.public-overlay strong {
+  color: #efefef;
+  font-size: 14px;
+}
+
+.public-overlay small {
+  color: #8d8d8d;
+  font-size: 10px;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  border: 3px solid #353535;
+  border-top-color: #9c9c9c;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.error-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fecaca;
+  background: #451a1a;
+  border: 1px solid #991b1b;
+  border-radius: 13px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.public-overlay a {
+  margin-top: 8px;
+  padding: 9px 13px;
+  color: #e8e8e8;
+  background: #4e4e4e;
+  border: 1px solid #7b7b7b;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1180px) {
+  .workspace,
+  .workspace.layers-collapsed {
+    grid-template-columns: var(--cad-layer-width, 220px) minmax(0, 1fr);
+  }
+
+  .workspace.layers-collapsed {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+
+  .workspace > app-properties-panel {
+    position: absolute;
+    z-index: 70;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(360px, calc(100% - 56px));
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(104%, 0, 0);
+    visibility: hidden;
+    box-shadow: -22px 0 60px rgba(0, 0, 0, 0.55);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  .workspace.mobile-properties-open > app-properties-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      visibility 0s;
+  }
+}
+
+@media (max-width: 900px) {
+  .public-shell {
+    grid-template-rows: 58px minmax(0, 1fr) 28px;
+  }
+
+  .workspace,
+  .workspace.layers-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace > app-layer-panel {
+    position: absolute;
+    z-index: 70;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(340px, calc(100% - 56px));
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-104%, 0, 0);
+    visibility: hidden;
+    box-shadow: 22px 0 60px rgba(0, 0, 0, 0.55);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  .workspace.mobile-layers-open > app-layer-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      visibility 0s;
+  }
+
+  .public-header {
+    padding: 0 10px;
+  }
+
+  .public-badges span {
+    display: none;
+  }
+
+  .public-overlay {
+    inset: 58px 0 28px;
+  }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .workspace > app-layer-panel,
+  .workspace > app-properties-panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: min(76dvh, calc(100% - 16px));
+    max-height: calc(100% - 16px);
+    opacity: 0;
+    transform: translate3d(0, 104%, 0);
+    box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.62);
+  }
+
+  .workspace.mobile-layers-open > app-layer-panel,
+  .workspace.mobile-properties-open > app-properties-panel {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 520px) {
+  .public-brand small {
+    max-width: 52vw;
+  }
+
+  .public-badges strong {
+    padding-inline: 6px;
+    letter-spacing: 0.45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .workspace > app-layer-panel,
+  .workspace > app-properties-panel {
+    transition-duration: 1ms;
+  }
+}

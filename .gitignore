@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+Backend/target/
+Backend/maven-settings-current.xml
+Frontend/.angular/
+Frontend/dist/
+Frontend/node_modules/
+Frontend/out-tsc/
+*.zip
+security-reports/
+
+# Private keys / certificates
+*.pem
+*.key
+
+# Production-only Docker Compose override
+docker-compose.override.yml
+deploy.sh

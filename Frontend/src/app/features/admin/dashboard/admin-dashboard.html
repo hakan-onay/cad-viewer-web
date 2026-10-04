@@ -1,0 +1,92 @@
+<header class="admin-topbar">
+  <a routerLink="/admin" class="brand">
+    <img
+      class="app-logo"
+      src="/assets/branding/cad-viewer-logo.png"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <span class="brand-copy">
+      <strong>OldCity Central</strong>
+    </span>
+  </a>
+
+  <div class="topbar-spacer" aria-hidden="true"></div>
+</header>
+
+<main class="admin-page">
+  <section class="page-head">
+    <div>
+      <h1>Admin Paneli</h1>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span>Toplam Şirket</span>
+      <strong>{{ admin.companyCount() }}</strong>
+      <small>{{ admin.activeCompanyCount() }} aktif şirket</small>
+    </article>
+
+    <article class="stat-card">
+      <span>Toplam Kullanıcı</span>
+      <strong>{{ admin.userCount() }}</strong>
+      <small>{{ admin.activeUserCount() }} aktif kullanıcı</small>
+    </article>
+
+    <article class="stat-card">
+      <span>Pasif Şirket</span>
+      <strong>{{ admin.companyCount() - admin.activeCompanyCount() }}</strong>
+      <small>Erişimi kapatılmış hesaplar</small>
+    </article>
+
+    <article class="stat-card">
+      <span>Pasif Kullanıcı</span>
+      <strong>{{ admin.userCount() - admin.activeUserCount() }}</strong>
+      <small>Oturum açması engellenenler</small>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">ŞİRKETLER</span>
+          <h2>Son Eklenen Şirketler</h2>
+        </div>
+
+        <a routerLink="/admin/companies">Tümü</a>
+      </div>
+
+      <div class="rows">
+        @for (company of admin.companies().slice(0, 5); track company.id) {
+        <div class="company-row">
+          <div class="company-avatar" [class.has-logo]="!!company.logoUrl">
+            @if (company.logoUrl) {
+            <img
+              [appAuthenticatedSrc]="company.logoUrl"
+              [alt]="company.name + ' logosu'"
+              loading="lazy"
+            />
+            } @else {
+            <span> {{ company.name.slice(0, 2).toUpperCase() }} </span>
+            }
+          </div>
+
+          <div class="row-main">
+            <strong>{{ company.name }}</strong>
+            <span>{{ company.email }}</span>
+          </div>
+
+          <span class="status" [class.passive]="!company.isActive">
+            {{ company.isActive ? 'Aktif' : 'Pasif' }}
+          </span>
+
+          <time> {{ company.createdAt | date:'dd.MM.yyyy' }} </time>
+        </div>
+        }
+      </div>
+    </article>
+  </section>
+</main>

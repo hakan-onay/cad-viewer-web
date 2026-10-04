@@ -1,0 +1,2072 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cad-viewport {
+  --material-drawer-width: 620px;
+
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #030303;
+}
+
+.drawing-canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+
+  background: transparent;
+
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  contain: layout paint style;
+}
+
+.cad-viewport.material-drawer-open .drawing-canvas {
+  width: calc(100% - var(--material-drawer-width));
+}
+
+.cad-viewport.material-drawer-open .viewer-toolbar {
+  left: calc((100% - var(--material-drawer-width)) / 2);
+}
+
+.cad-viewport.material-drawer-open .zoom-controls {
+  right: calc(var(--material-drawer-width) + 16px);
+}
+
+.drawing-canvas.pan-cursor {
+  cursor: grab;
+}
+
+.drawing-canvas.measure-cursor {
+  cursor: crosshair;
+}
+
+.drawing-canvas.panning {
+  cursor: grabbing;
+}
+
+.drawing-canvas.panning .imported-drawing {
+  shape-rendering: optimizeSpeed;
+}
+
+.drawing-canvas.panning .imported-drawing * {
+  pointer-events: none !important;
+  transition: none !important;
+  filter: none !important;
+}
+
+.drawing-canvas.large-drawing .imported-batch,
+.drawing-canvas.large-drawing .imported-fill-batch,
+.drawing-canvas.large-drawing .imported-mask-batch {
+  shape-rendering: optimizeSpeed;
+}
+
+.canvas-background {
+  fill: transparent;
+}
+
+.small-grid-line {
+  fill: none;
+  stroke: #262626;
+  stroke-width: 0.7;
+}
+
+.large-grid-line {
+  fill: none;
+  stroke: #363636;
+  stroke-width: 1;
+}
+
+.drawing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Demo çizim */
+
+.walls {
+  stroke: #e7e7e7;
+  stroke-width: 2;
+}
+
+.windows {
+  stroke: #a5a5a5;
+  stroke-width: 4;
+}
+
+.doors {
+  stroke: #a5a5a5;
+  stroke-width: 2;
+}
+
+.furniture {
+  stroke: #fbbf24;
+  stroke-width: 2;
+}
+
+.electrical {
+  stroke: #939393;
+  stroke-width: 2;
+}
+
+.room-labels {
+  fill: #a7f3d0;
+  stroke: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Araç çubuğu */
+
+.viewer-toolbar {
+  position: absolute;
+  z-index: 10;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  transform: translateX(-50%);
+  background-color: rgba(24, 24, 24, 0.92);
+  border: 1px solid #343434;
+  border-radius: 8px;
+  max-width: calc(100% - 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: left 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewer-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-toolbar button {
+  padding: 8px 12px;
+  color: #f2f2f2;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tool-icon {
+  display: none;
+}
+
+.viewer-toolbar button:hover {
+  color: #fafafa;
+  background-color: #282828;
+}
+
+.viewer-toolbar button.active {
+  color: #ffffff;
+  background-color: #383838;
+  box-shadow: inset 0 0 0 1px #555555;
+}
+
+.mobile-panel-backdrop {
+  display: none;
+}
+
+.viewer-toolbar .layer-panel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.measurement-command {
+  position: absolute;
+  z-index: 18;
+  bottom: 16px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: 36px minmax(170px, 250px) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 7px 9px;
+  transform: translateX(-50%);
+  color: #d6d6d6;
+  background: rgba(21, 21, 21, 0.97);
+  border: 1px solid #4c4c4c;
+  border-radius: 12px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.command-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #e3e3e3;
+  background: #323232;
+  border: 1px solid #505050;
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.command-icon[data-kind="area"] {
+  color: #a7f3d0;
+  background: #103a31;
+  border-color: #166534;
+}
+
+.command-icon[data-kind="angle"] {
+  color: #dcdcdc;
+  background: #272727;
+  border-color: #4f4f4f;
+}
+
+.measurement-command label {
+  display: grid;
+  gap: 3px;
+}
+
+.measurement-command label span {
+  color: #8d8d8d;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.measurement-command input {
+  width: 100%;
+  height: 25px;
+  padding: 0 7px;
+  color: #f4f4f4;
+  background: #101010;
+  border: 1px solid #434343;
+  border-radius: 5px;
+  outline: none;
+  font: inherit;
+  font-size: 8px;
+}
+
+.measurement-command input:focus {
+  border-color: #a5a5a5;
+  box-shadow: 0 0 0 2px rgba(165, 165, 165, 0.12);
+}
+
+.measurement-command>small {
+  max-width: 160px;
+  color: #7c7c7c;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.measurement-command>button {
+  height: 32px;
+  padding: 0 9px;
+  color: #d3d3d3;
+  background: #282828;
+  border: 1px solid #4b4b4b;
+  border-radius: 7px;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mobile-panel-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 64px 0 28px;
+  padding: 0;
+  background: rgba(8, 8, 8, 0.55);
+  border: 0;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+
+.viewer-toolbar button:disabled {
+  color: #8a8a8a;
+  background-color: transparent;
+  cursor: wait;
+  opacity: 0.72;
+}
+
+/* PNG dışa aktarma bildirimi */
+
+.export-error {
+  position: absolute;
+  z-index: 14;
+  top: 62px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(520px, calc(100% - 32px));
+  padding: 9px 9px 9px 12px;
+  transform: translateX(-50%);
+  color: #fecaca;
+  background-color: rgba(69, 10, 10, 0.96);
+  border: 1px solid #b91c1c;
+  border-radius: 7px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  font-size: 10px;
+}
+
+.export-error span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.export-error button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: #fca5a5;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.export-error button:hover {
+  color: #ffffff;
+  background-color: rgba(239, 68, 68, 0.18);
+}
+
+/* Zoom kontrolleri */
+
+.zoom-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background-color: rgba(24, 24, 24, 0.92);
+  border: 1px solid #343434;
+  border-radius: 7px;
+  transition: right 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zoom-controls button {
+  width: 30px;
+  height: 30px;
+  color: #d4d4d4;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.zoom-controls button:hover {
+  background-color: #282828;
+}
+
+.zoom-controls span {
+  min-width: 50px;
+  color: #a1a1a1;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Model bilgisi */
+
+.model-badge {
+  position: absolute;
+  top: 14px;
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #727272;
+  background-color: rgba(24, 24, 24, 0.9);
+  border: 1px solid #343434;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.model-badge span {
+  width: 7px;
+  height: 7px;
+  background-color: #22c55e;
+  border-radius: 50%;
+}
+
+/* Katman ve seçim */
+
+.layer-hidden {
+  display: none;
+}
+
+.selectable-entity {
+  cursor: pointer;
+  transition:
+    stroke 0.15s,
+    fill 0.15s,
+    filter 0.15s;
+}
+
+.selectable-entity:hover {
+  filter: brightness(1.5);
+}
+
+.selected-entity {
+  stroke: #9c9c9c !important;
+  stroke-width: 4 !important;
+  filter: drop-shadow(0 0 4px rgba(156, 156, 156, 0.8));
+}
+
+.room-labels .selected-entity {
+  fill: #9c9c9c !important;
+  stroke: none !important;
+}
+
+/* Mesafe ölçümü */
+
+.measurement-line {
+  stroke: #afafaf;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.measurement-point {
+  fill: #0f0f0f;
+  stroke: #afafaf;
+  stroke-width: 2;
+}
+
+.measurement-label-background {
+  fill: #2b2b2b;
+  stroke: #afafaf;
+  stroke-width: 1;
+}
+
+.measurement-label {
+  fill: #e3e3e3;
+  stroke: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clear-measurement {
+  position: absolute;
+  z-index: 10;
+  bottom: 16px;
+  left: 50%;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  color: #e3e3e3;
+  background-color: rgba(43, 43, 43, 0.92);
+  border: 1px solid #505050;
+  border-radius: 6px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.clear-measurement:hover {
+  background-color: #444444;
+}
+
+.clear-measurement:focus-visible {
+  outline: 2px solid #afafaf;
+  outline-offset: 2px;
+}
+
+/* Snap göstergesi */
+
+.snap-indicator {
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.55));
+}
+
+.snap-marker {
+  fill: rgba(15, 15, 15, 0.9);
+  stroke: #facc15;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.snap-cross {
+  stroke: #facc15;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.snap-label {
+  fill: #fef08a;
+  stroke: #0f0f0f;
+  stroke-width: 3;
+  paint-order: stroke fill;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+/* Gerçek DXF çizimi */
+
+.drawing.imported-active>.walls,
+.drawing.imported-active>.windows,
+.drawing.imported-active>.doors,
+.drawing.imported-active>.furniture,
+.drawing.imported-active>.electrical,
+.drawing.imported-active>.room-labels {
+  display: none;
+}
+
+.imported-drawing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.imported-batches {
+  fill: none;
+  pointer-events: none;
+}
+
+.imported-fill-batches,
+.imported-fill-batch {
+  pointer-events: none;
+}
+
+.imported-mask-batches,
+.imported-mask-batch {
+  pointer-events: none;
+}
+
+.imported-mask-batch {
+  stroke: none;
+  shape-rendering: optimizeSpeed;
+}
+
+.imported-fill-batch {
+  stroke-width: 0.75;
+  fill-opacity: 0.82;
+  vector-effect: non-scaling-stroke;
+}
+
+.imported-fill-batch.pattern-fill {
+  fill-opacity: 0.7;
+}
+
+.imported-batch {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+.imported-batch-selection {
+  fill: none;
+  stroke: #9c9c9c;
+  stroke-width: 4;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing-canvas.panning .imported-batch,
+.drawing-canvas.panning .imported-fill-batch {
+  shape-rendering: optimizeSpeed;
+}
+
+.imported-entity {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.imported-entity.selectable-entity {
+  pointer-events: stroke;
+}
+
+.imported-wide-polyline {
+  stroke: none;
+  pointer-events: none;
+  transition:
+    fill 0.15s,
+    filter 0.15s;
+}
+
+.imported-wide-polyline.selectable-entity {
+  pointer-events: all;
+}
+
+.imported-wide-polyline.selectable-entity:hover {
+  filter: brightness(1.35) drop-shadow(0 0 3px rgba(156, 156, 156, 0.3));
+}
+
+.imported-wide-polyline.selected-entity {
+  fill: #9c9c9c !important;
+  stroke: none !important;
+  filter: drop-shadow(0 0 5px rgba(156, 156, 156, 0.75));
+}
+
+.imported-point {
+  fill: #0f0f0f;
+}
+
+.imported-ellipse,
+.imported-spline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.imported-point.selectable-entity:hover,
+.imported-ellipse.selectable-entity:hover,
+.imported-spline.selectable-entity:hover {
+  filter: brightness(1.7) drop-shadow(0 0 3px rgba(156, 156, 156, 0.35));
+}
+
+.imported-hatch {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.imported-hatch.selectable-entity {
+  pointer-events: all;
+}
+
+.imported-hatch.solid-hatch {
+  fill-opacity: 0.28;
+}
+
+.imported-hatch.pattern-hatch {
+  fill-opacity: 0.7;
+}
+
+.imported-hatch.selectable-entity:hover {
+  fill-opacity: 0.9;
+  filter: brightness(1.35) drop-shadow(0 0 3px rgba(156, 156, 156, 0.35));
+}
+
+.imported-hatch.selected-entity {
+  fill-opacity: 0.85;
+}
+
+.imported-text-container {
+  cursor: default;
+}
+
+.imported-text-background {
+  stroke: none;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.imported-text-background.selectable-entity {
+  pointer-events: all;
+}
+
+.imported-text {
+  stroke: none;
+  font-weight: 500;
+  pointer-events: none;
+  text-rendering: geometricPrecision;
+}
+
+.imported-text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.imported-text.selectable-entity {
+  pointer-events: visiblePainted;
+}
+
+.imported-text-container:hover .imported-text.selectable-entity {
+  filter: brightness(1.35) drop-shadow(0 0 3px rgba(156, 156, 156, 0.3));
+}
+
+.imported-text.selected-entity {
+  fill: #9c9c9c !important;
+  stroke: none !important;
+  filter: drop-shadow(0 0 4px rgba(156, 156, 156, 0.8));
+}
+
+.drawing-canvas.large-drawing .selectable-entity {
+  transition: none;
+}
+
+.drawing-canvas.large-drawing .selectable-entity:hover,
+.drawing-canvas.large-drawing .selected-entity {
+  filter: none;
+}
+
+/* Alan ve çevre ölçümü */
+
+.area-measurement {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area-fill {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: none;
+}
+
+.area-outline {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area-closing-guide {
+  stroke: #6ee7b7;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.75;
+}
+
+.area-point {
+  fill: #0f0f0f;
+  stroke: #34d399;
+  stroke-width: 2;
+}
+
+.area-result {
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.25));
+}
+
+.area-result-background {
+  fill: rgba(6, 78, 59, 0.96);
+  stroke: #34d399;
+  stroke-width: 1;
+}
+
+.area-result-title {
+  fill: #d1fae5;
+  stroke: #022c22;
+  stroke-width: 3;
+  paint-order: stroke fill;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.area-result-perimeter {
+  fill: #6ee7b7;
+  stroke: #022c22;
+  stroke-width: 3;
+  paint-order: stroke fill;
+  font-weight: 600;
+}
+
+.saved-measurement-line,
+.saved-measurement-angle,
+.saved-measurement-area {
+  fill: none;
+  stroke: #afafaf;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.saved-measurement-area {
+  fill: rgba(16, 185, 129, 0.11);
+  stroke: #34d399;
+}
+
+.saved-measurement[data-kind="angle"] .saved-measurement-angle {
+  stroke: #999999;
+}
+
+.saved-measurement-point {
+  fill: #0f0f0f;
+  stroke: #afafaf;
+  stroke-width: 2;
+}
+
+.saved-measurement-callout rect {
+  fill: rgba(22, 22, 22, 0.96);
+  stroke: #afafaf;
+  stroke-width: 1;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+}
+
+.saved-measurement-name {
+  fill: #fafafa;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.saved-measurement-value {
+  fill: #cecece;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.saved-measurement[data-kind="area"] .saved-measurement-callout rect {
+  stroke: #34d399;
+}
+
+.saved-measurement[data-kind="area"] .saved-measurement-value {
+  fill: #6ee7b7;
+}
+
+.saved-measurement[data-kind="angle"] .saved-measurement-callout rect {
+  stroke: #999999;
+}
+
+.saved-measurement[data-kind="angle"] .saved-measurement-value {
+  fill: #c1c1c1;
+}
+
+.complete-area-measurement {
+  position: absolute;
+  z-index: 10;
+  bottom: 58px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  color: #d1fae5;
+  background-color: rgba(6, 78, 59, 0.95);
+  border: 1px solid #34d399;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.complete-area-measurement:hover {
+  background-color: #065f46;
+}
+
+.complete-area-measurement kbd {
+  padding: 2px 5px;
+  color: #a7f3d0;
+  background-color: rgba(2, 44, 34, 0.8);
+  border: 1px solid rgba(167, 243, 208, 0.25);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 8px;
+}
+
+@media (max-width: 1150px) {
+  .cad-viewport.material-drawer-open .drawing-canvas {
+    width: calc(100% - min(var(--material-drawer-width), 68vw));
+  }
+
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    left: calc((100% - min(var(--material-drawer-width), 68vw)) / 2);
+  }
+
+  .cad-viewport.material-drawer-open .zoom-controls {
+    right: calc(min(var(--material-drawer-width), 68vw) + 16px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .viewer-toolbar .mobile-properties-button {
+    display: block;
+  }
+
+  .cad-viewport.mobile-properties-open .mobile-panel-backdrop {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .viewer-toolbar .layer-panel-button {
+    display: inline-flex;
+  }
+
+  .cad-viewport.material-drawer-open .drawing-canvas {
+    width: 100%;
+  }
+
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    left: 50%;
+  }
+
+  .cad-viewport.material-drawer-open .zoom-controls {
+    right: 12px;
+  }
+
+  .viewer-toolbar {
+    top: 8px;
+    justify-content: flex-start;
+    width: calc(100% - 24px);
+    max-width: none;
+  }
+
+  .viewer-toolbar button {
+    flex: 0 0 auto;
+  }
+
+  .measurement-command {
+    grid-template-columns: 34px minmax(150px, 1fr) auto;
+    width: min(560px, calc(100% - 24px));
+  }
+
+  .measurement-command>small {
+    display: none;
+  }
+
+  .model-badge {
+    top: 52px;
+    left: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .measurement-command {
+    grid-template-columns: 32px minmax(0, 1fr);
+    bottom: 62px;
+  }
+
+  .measurement-command>button {
+    display: none;
+  }
+
+  .viewer-toolbar {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    transform: none;
+  }
+
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    left: 8px;
+  }
+
+  .measurement-name-control span {
+    display: none;
+  }
+
+  .measurement-name-control input {
+    width: 84px;
+  }
+
+  .zoom-controls {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .clear-measurement,
+  .complete-area-measurement {
+    bottom: 52px;
+    max-width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 720px) {
+
+  .viewer-toolbar,
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    gap: 3px;
+    padding: 5px;
+    transform: none;
+    scroll-snap-type: x proximity;
+    background: rgba(20, 20, 20, 0.96);
+    border-color: #494949;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+  }
+
+  .viewer-toolbar button {
+    flex: 0 0 56px;
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    min-width: 56px;
+    min-height: 48px;
+    padding: 5px 4px;
+    border-radius: 10px;
+    scroll-snap-align: start;
+  }
+
+  .viewer-toolbar button.active {
+    color: #fff;
+    background: #3a3a3a;
+    box-shadow: inset 0 0 0 1px #595959;
+  }
+
+  .tool-icon {
+    display: block;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .tool-label {
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .viewer-toolbar .toolbar-export,
+  .viewer-toolbar .toolbar-fullscreen {
+    display: none;
+  }
+
+  .model-badge {
+    top: 8px;
+    left: 8px;
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .zoom-controls,
+  .cad-viewport.material-drawer-open .zoom-controls {
+    top: 8px;
+    right: 8px;
+    bottom: auto;
+  }
+
+  .measurement-command {
+    top: 60px;
+    right: 8px;
+    bottom: auto;
+    left: 8px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    width: auto;
+    min-height: 56px;
+    transform: none;
+  }
+
+  .measurement-command>small,
+  .measurement-command>button {
+    display: none;
+  }
+
+  .measurement-command input {
+    height: 30px;
+    font-size: 10px;
+  }
+
+  .clear-measurement,
+  .complete-area-measurement {
+    bottom: 70px;
+    max-width: calc(100% - 24px);
+  }
+
+  .cad-viewport.mobile-layers-open .mobile-panel-backdrop,
+  .cad-viewport.mobile-properties-open .mobile-panel-backdrop {
+    inset: 58px 0 28px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .cad-viewport.mobile-layers-open .mobile-panel-backdrop,
+  .cad-viewport.mobile-properties-open .mobile-panel-backdrop {
+    display: block;
+    inset: 58px 0 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .drawing-canvas,
+  .viewer-toolbar,
+  .zoom-controls {
+    transition-duration: 1ms;
+  }
+}
+
+/* Açı ölçümü */
+
+.angle-measurement {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.angle-line {
+  fill: none;
+  stroke: #999999;
+  stroke-width: 2;
+}
+
+.angle-arc {
+  fill: none;
+  stroke: #c0c0c0;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 3px rgba(154, 154, 154, 0.5));
+}
+
+.angle-point {
+  fill: #0f0f0f;
+  stroke: #999999;
+  stroke-width: 2;
+}
+
+.angle-point.angle-vertex {
+  fill: #303030;
+  stroke: #c0c0c0;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px rgba(154, 154, 154, 0.6));
+}
+
+.angle-result {
+  filter: drop-shadow(0 0 6px rgba(153, 153, 153, 0.35));
+}
+
+.angle-result-background {
+  fill: rgba(48, 48, 48, 0.96);
+  stroke: #999999;
+  stroke-width: 1;
+}
+
+.angle-result-label {
+  fill: #ededed;
+  stroke: #1d1d1d;
+  stroke-width: 3;
+  paint-order: stroke fill;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   TOOLBAR OKUNABİLİRLİK
+   ========================================================= */
+
+.viewer-toolbar .tool-label {
+  color: inherit;
+  font-weight: 800;
+}
+
+.viewer-toolbar button:not(:disabled) .tool-label {
+  color: #f4f4f4;
+}
+
+.viewer-toolbar button.active .tool-label {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   CAD ZEMİNİ — TAM SİYAH + TÜM ALANI KAPLAYAN KARELİ GRID
+   ========================================================= */
+
+.cad-viewport {
+  isolation: isolate;
+  background: #000000 !important;
+}
+
+/*
+ * Grid SVG viewBox'a bağlı değildir.
+ * Bu katman viewport'un gerçek piksel alanını baştan sona kaplar.
+ * Böylece sağda/sol tarafta gri veya gridsiz bir şerit kalmaz.
+ */
+.cad-viewport::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    100px 100px,
+    100px 100px;
+  background-position: 0 0;
+}
+
+/* SVG sadece çizimi taşır; arka planı asla gri/beyaz boyamaz. */
+.drawing-canvas {
+  z-index: 1;
+  background: transparent !important;
+}
+
+.canvas-background {
+  fill: transparent !important;
+}
+
+/* =========================================================
+   SOL KATMAN AÇ / KAPAT KONTROLÜ
+   ========================================================= */
+
+/*
+ * Katman açma düğmesi sadece panel KAPALIYKEN template tarafından üretilir.
+ * Panel açıldığı anda DOM'dan kalkar; paneli kapatma işi panel başlığındaki × ile yapılır.
+ */
+.layer-dock-toggle {
+  position: absolute;
+  z-index: 26;
+  top: 14px;
+  left: 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+
+  color: #d9d9d9;
+  background: rgba(8, 8, 8, 0.96);
+
+  border: 1px solid #343434;
+  border-radius: 8px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.layer-dock-toggle:hover {
+  color: #ffffff;
+  background: #151515;
+  border-color: #515151;
+}
+
+.layer-dock-toggle:active {
+  transform: translateY(1px);
+}
+
+.layer-dock-toggle:focus-visible {
+  outline: 2px solid #7a7a7a;
+  outline-offset: 2px;
+}
+
+
+.layer-dock-toggle svg {
+  flex: 0 0 17px;
+
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/*
+ * Model rozeti Katmanlar kontrolüyle aynı satırda, hemen sağında durur.
+ */
+.model-badge {
+  top: 14px;
+  left: 60px;
+
+  color: #777777;
+  background: rgba(0, 0, 0, 0.92);
+  border-color: #2f2f2f;
+}
+
+/* Diğer HUD elemanları çizimin üstünde kalır. */
+.viewer-toolbar,
+.measurement-command,
+.zoom-controls,
+.model-badge,
+.export-error,
+.complete-area-measurement,
+.clear-measurement {
+  z-index: 20;
+}
+
+/*
+ * Orta genişliklerde toolbar sola yaklaşır.
+ * Katman butonunu bir satır aşağı alarak çakışmayı önlüyoruz.
+ */
+@media (max-width: 1100px) and (min-width: 721px) {
+  .layer-dock-toggle {
+    top: 58px;
+    left: 10px;
+  }
+
+  .model-badge {
+    top: 58px;
+    left: 56px;
+  }
+}
+
+/*
+ * <=900'de katman paneli parent workspace üzerinde drawer olarak açılır.
+ * Buton viewport içinde solda kalır ve drawer kapanınca yeniden görünür.
+ */
+@media (max-width: 900px) and (min-width: 721px) {
+  .layer-dock-toggle {
+    width: 38px;
+    min-width: 38px;
+  }
+}
+
+/*
+ * Telefonda ana toolbar aşağı taşındığı için katman düğmesi tekrar sol üste alınır.
+ * Ekranı kaplamaması için metin gizlenip ikon + yön oku bırakılır.
+ */
+@media (max-width: 720px) {
+  .layer-dock-toggle {
+    top: 8px;
+    left: 8px;
+
+    min-width: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    justify-content: center;
+
+    border-radius: 10px;
+  }
+
+  .layer-dock-toggle svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .model-badge {
+    top: 8px;
+    left: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-dock-toggle {
+    transition-duration: 1ms;
+  }
+}
+
+/* =========================================================
+   ÖLÇÜM AKIŞI — KOMPAKT DURUM + TAMAMLANINCA İSİMLENDİRME
+   ========================================================= */
+.measurement-command,
+.measurement-name-prompt {
+  position: absolute;
+  z-index: 24;
+  top: 68px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: #eef2f6;
+  background: rgba(13, 16, 20, 0.94);
+  border: 1px solid rgba(132, 145, 160, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(12px);
+}
+
+/* Ölçüm yapılırken sadece küçük bir yönlendirme gösterilir. */
+.measurement-command {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+
+  width: min(360px, calc(100% - 28px));
+  min-height: 44px;
+  padding: 6px 9px;
+
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.cad-viewport.material-drawer-open .measurement-command,
+.cad-viewport.material-drawer-open .measurement-name-prompt {
+  left: calc((100% - var(--material-drawer-width)) / 2);
+}
+
+.measurement-command .command-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+
+  color: #e8edf2;
+  background: #22272d;
+  border: 1px solid #3d454f;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.measurement-command .command-icon[data-kind="area"] {
+  color: #b7f7d5;
+  background: #133329;
+  border-color: #285847;
+}
+
+.measurement-command .command-icon[data-kind="angle"] {
+  color: #edf0f3;
+  background: #24282d;
+  border-color: #454b53;
+}
+
+.measurement-command-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.measurement-command-copy strong,
+.measurement-command-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.measurement-command-copy strong {
+  color: #f5f7f9;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.measurement-command-copy small {
+  color: #929ca7;
+  font-size: 8.5px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+/* Ölçüm bittikten sonra açılan isteğe bağlı isim alanı. */
+.measurement-name-prompt {
+  display: grid;
+  grid-template-columns: 30px auto minmax(170px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+
+  width: min(510px, calc(100% - 28px));
+  min-height: 52px;
+  padding: 7px 8px;
+
+  border-radius: 11px;
+}
+
+.prompt-check {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+
+  color: #baf7d2;
+  background: rgba(22, 101, 52, 0.22);
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.prompt-summary {
+  display: grid;
+  gap: 1px;
+  min-width: 92px;
+}
+
+.prompt-summary small {
+  color: #8f99a4;
+  font-size: 7.5px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.prompt-summary strong {
+  display: block;
+  overflow: hidden;
+  color: #f6f8fa;
+  font-size: 10.5px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-summary strong em {
+  color: #9ca6b0;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 650;
+}
+
+.prompt-name-field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.prompt-name-field > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #c8d0d8;
+  font-size: 7.5px;
+  font-weight: 800;
+}
+
+.prompt-name-field > span small {
+  color: #77818c;
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.prompt-name-field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 29px;
+  min-width: 0;
+  padding: 0 9px;
+
+  color: #f8fafc;
+  background: #090b0e;
+  border: 1px solid #39414a;
+  border-radius: 7px;
+  outline: 0;
+
+  font: inherit;
+  font-size: 9.5px;
+  font-weight: 650;
+
+  transition:
+    border-color 130ms ease,
+    box-shadow 130ms ease,
+    background 130ms ease;
+}
+
+.prompt-name-field input::placeholder {
+  color: #626c77;
+  font-weight: 500;
+}
+
+.prompt-name-field input:hover {
+  border-color: #505a65;
+}
+
+.prompt-name-field input:focus {
+  background: #0d1014;
+  border-color: #7f8b97;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.12);
+}
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prompt-actions button {
+  height: 29px;
+  padding: 0 9px;
+
+  border-radius: 7px;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.prompt-skip {
+  color: #aab2bb;
+  background: transparent;
+  border: 1px solid #343b43;
+}
+
+.prompt-skip:hover {
+  color: #f2f4f6;
+  background: #20252a;
+  border-color: #48515b;
+}
+
+.prompt-save {
+  color: #eefaf3;
+  background: #1f5a3f;
+  border: 1px solid #317757;
+}
+
+.prompt-save:hover {
+  background: #286e4e;
+  border-color: #3b8a64;
+}
+
+@media (max-width: 1150px) {
+  .cad-viewport.material-drawer-open .measurement-command,
+  .cad-viewport.material-drawer-open .measurement-name-prompt {
+    left: calc((100% - min(var(--material-drawer-width), 68vw)) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .measurement-command,
+  .cad-viewport.material-drawer-open .measurement-command {
+    top: 10px;
+    left: 50%;
+    width: min(360px, calc(100% - 20px));
+    transform: translateX(-50%);
+  }
+
+  .measurement-name-prompt,
+  .cad-viewport.material-drawer-open .measurement-name-prompt {
+    top: 8px;
+    right: 8px;
+    left: 8px;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    width: auto;
+    min-height: 50px;
+    transform: none;
+  }
+
+  .prompt-summary {
+    min-width: 0;
+  }
+
+  .prompt-name-field {
+    grid-column: 1 / 3;
+  }
+
+  .prompt-actions {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    flex-direction: column;
+  }
+
+  .prompt-actions button {
+    width: 58px;
+    height: 26px;
+  }
+
+  .cad-viewport:has(.measurement-command) .model-badge,
+  .cad-viewport:has(.measurement-name-prompt) .model-badge {
+    top: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .measurement-command,
+  .measurement-name-prompt,
+  .measurement-command *,
+  .measurement-name-prompt * {
+    transition-duration: 1ms !important;
+  }
+}
+/* =========================================================
+   RESPONSIVE VIEWPORT — TÜM İŞLEVLER ERİŞİLEBİLİR
+   ========================================================= */
+
+.viewer-toolbar,
+.viewer-toolbar button,
+.layer-dock-toggle,
+.zoom-controls,
+.zoom-controls button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viewer-toolbar {
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.viewer-toolbar button,
+.layer-dock-toggle,
+.zoom-controls button,
+.complete-area-measurement,
+.prompt-actions button {
+  touch-action: manipulation;
+}
+
+/* Tablet: yan paneller çizim alanını ezmek yerine drawer/overlay davranır. */
+@media (max-width: 900px) {
+  .cad-viewport {
+    --material-drawer-width: min(620px, 72vw) !important;
+  }
+
+  .cad-viewport.material-drawer-open .drawing-canvas {
+    width: 100% !important;
+  }
+
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    left: 50% !important;
+  }
+
+  .cad-viewport.material-drawer-open .zoom-controls {
+    right: 12px !important;
+  }
+
+  .cad-viewport.mobile-layers-open .mobile-panel-backdrop,
+  .cad-viewport.mobile-properties-open .mobile-panel-backdrop {
+    display: block;
+    inset: 0;
+    z-index: 45;
+  }
+
+  .viewer-toolbar {
+    box-sizing: border-box;
+    width: min(760px, calc(100% - 24px));
+    max-width: calc(100% - 24px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+  }
+
+  .viewer-toolbar button {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .export-error {
+    max-width: calc(100% - 24px);
+  }
+}
+
+/* Telefon: toolbar altta yatay kayar ve HİÇBİR işlev gizlenmez. */
+@media (max-width: 720px) {
+  .cad-viewport {
+    --material-drawer-width: 100vw !important;
+  }
+
+  .drawing-canvas,
+  .cad-viewport.material-drawer-open .drawing-canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .viewer-toolbar,
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    z-index: 42;
+    top: auto !important;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px !important;
+
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+
+    width: auto !important;
+    max-width: none !important;
+    min-height: 58px;
+    padding: 5px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    transform: none !important;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .viewer-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * Eski responsive kuralı Fotoğraf Çek ve Tam Ekran'ı display:none yapıyordu.
+   * Mobilde de tüm işlevleri erişilebilir tut.
+   */
+  .viewer-toolbar .toolbar-export,
+  .viewer-toolbar .toolbar-fullscreen {
+    display: grid !important;
+  }
+
+  .viewer-toolbar button {
+    flex: 0 0 60px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+
+    min-width: 60px;
+    width: 60px;
+    min-height: 48px;
+    padding: 5px 4px;
+
+    border-radius: 10px;
+    scroll-snap-align: start;
+  }
+
+  .viewer-toolbar .tool-icon {
+    display: block;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .viewer-toolbar .tool-label {
+    display: block;
+    max-width: 56px;
+
+    overflow: hidden;
+    color: inherit !important;
+
+    font-size: 7.5px;
+    font-weight: 800;
+    line-height: 1.05;
+
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .layer-dock-toggle {
+    z-index: 43;
+    top: max(8px, env(safe-area-inset-top));
+    left: 8px;
+
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+
+  .zoom-controls,
+  .cad-viewport.material-drawer-open .zoom-controls {
+    z-index: 43;
+    top: max(8px, env(safe-area-inset-top));
+    right: 8px !important;
+    bottom: auto;
+
+    min-height: 42px;
+  }
+
+  .zoom-controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .zoom-controls span {
+    min-width: 44px;
+  }
+
+  /* Bilgi rozeti işlevsel olmadığı için küçük ekranda çizimi kapatmasın. */
+  .model-badge,
+  .cad-viewport:has(.measurement-command) .model-badge,
+  .cad-viewport:has(.measurement-name-prompt) .model-badge {
+    display: none;
+  }
+
+  /*
+   * Ölçüm komutu üst kontrollerin ALTINDA;
+   * alt toolbar'ın da ÜSTÜNDE kalır.
+   */
+  .measurement-command,
+  .cad-viewport.material-drawer-open .measurement-command {
+    z-index: 41;
+    top: calc(max(8px, env(safe-area-inset-top)) + 50px) !important;
+    right: 8px;
+    bottom: auto !important;
+    left: 8px !important;
+
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: none;
+
+    transform: none !important;
+  }
+
+  .measurement-name-prompt,
+  .cad-viewport.material-drawer-open .measurement-name-prompt {
+    z-index: 44;
+    top: calc(max(8px, env(safe-area-inset-top)) + 50px) !important;
+    right: 8px;
+    left: 8px !important;
+
+    box-sizing: border-box;
+    grid-template-columns: 28px minmax(0, 1fr);
+    width: auto !important;
+    max-height: calc(100dvh - 142px);
+    padding: 8px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: none !important;
+  }
+
+  .measurement-name-prompt .prompt-summary {
+    min-width: 0;
+  }
+
+  .measurement-name-prompt .prompt-name-field {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .measurement-name-prompt .prompt-actions {
+    grid-column: 1 / -1;
+    grid-row: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .measurement-name-prompt .prompt-actions button {
+    width: 100%;
+    min-height: 38px;
+    height: 38px;
+  }
+
+  .complete-area-measurement,
+  .clear-measurement {
+    z-index: 41;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    max-width: calc(100% - 20px);
+    min-height: 38px;
+  }
+
+  .export-error {
+    z-index: 44;
+    top: calc(max(8px, env(safe-area-inset-top)) + 52px);
+    width: calc(100% - 16px);
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  .export-error span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cad-viewport.mobile-layers-open .mobile-panel-backdrop,
+  .cad-viewport.mobile-properties-open .mobile-panel-backdrop {
+    display: block;
+    inset: 0;
+    z-index: 45;
+  }
+}
+
+/* Çok dar telefon: butonlar hâlâ kullanılabilir, sadece daha kompakt. */
+@media (max-width: 420px) {
+  .viewer-toolbar button {
+    flex-basis: 54px;
+    width: 54px;
+    min-width: 54px;
+  }
+
+  .viewer-toolbar .tool-label {
+    max-width: 50px;
+    font-size: 7px;
+  }
+
+  .zoom-controls {
+    padding: 3px;
+  }
+
+  .zoom-controls span {
+    min-width: 38px;
+    font-size: 9px;
+  }
+
+  .measurement-command-copy small {
+    white-space: normal;
+  }
+}
+
+/* Düşük yükseklikli yatay telefon/tablet. */
+@media (max-width: 900px) and (max-height: 560px) {
+  .viewer-toolbar,
+  .cad-viewport.material-drawer-open .viewer-toolbar {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    min-height: 50px;
+  }
+
+  .viewer-toolbar button {
+    min-height: 42px;
+  }
+
+  .measurement-command,
+  .cad-viewport.material-drawer-open .measurement-command,
+  .measurement-name-prompt,
+  .cad-viewport.material-drawer-open .measurement-name-prompt {
+    top: 56px !important;
+  }
+
+  .complete-area-measurement,
+  .clear-measurement {
+    bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+}
+/* =========================================================
+   MOBİLDE TEK MENÜ GÖRÜNÜMÜ
+   ========================================================= */
+
+/*
+ * Masaüstü/tablette mevcut sol Katmanlar dock düğmesi kullanılmaya devam eder.
+ * Toolbar içindeki Katmanlar düğmesi yalnızca telefonda görünür.
+ */
+.viewer-toolbar .toolbar-layers-mobile {
+  display: none;
+}
+
+.viewer-toolbar .toolbar-layer-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 720px) {
+  /*
+   * Ana uygulama hamburgeriyle ikinci bir sol/sağ menü görüntüsü oluşmasın.
+   * Katman açma işlevi kaybolmaz; aşağıdaki toolbar butonuna taşınır.
+   */
+  .layer-dock-toggle {
+    display: none !important;
+  }
+
+  .viewer-toolbar .toolbar-layers-mobile {
+    display: grid !important;
+  }
+
+  .viewer-toolbar .toolbar-layers-mobile .tool-icon {
+    display: grid;
+    place-items: center;
+  }
+}

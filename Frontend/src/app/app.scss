@@ -1,0 +1,558 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 28px;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  color: var(--cv-text);
+  background-color: var(--cv-bg);
+
+  overflow: hidden;
+
+  /*
+   * Sol ana menü üst bar/status tarafında yerini korur.
+   * CAD workspace aşağıda bu boşluğu geri alıp ekranın tamamına yayılır.
+   */
+  padding-left: var(--app-sidebar-width);
+}
+
+.workspace {
+  --cad-layer-width-local: var(--cad-layer-width, 260px);
+  --cad-properties-width-local: var(--cad-properties-width, 300px);
+
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+
+  /*
+   * app-shell'in sidebar için ayırdığı soldaki şeridi yalnız CAD alanında
+   * geri alıyoruz. Böylece panel kapalıyken solda gri boşluk kalmaz.
+   */
+  margin-left: calc(-1 * var(--app-sidebar-width));
+  width: calc(100% + var(--app-sidebar-width));
+}
+
+/*
+ * Viewport grid kolonuna bağlı değil; workspace'i tamamen kaplar.
+ * Katman/özellik paneli açıldığında sadece left/right değerleri animasyonla
+ * değişir. Böylece proje CSS ile kalan alana dolarak küçülür/büyür; zoom ve
+ * pan state'i sıfırlanmaz ve fitDrawing() çağrılmaz.
+ */
+.workspace > app-cad-viewport {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  background: #000;
+
+  transition:
+    left 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Katman paneli açıksa viewport soldan panel kadar içeri gelir. */
+.workspace:has(> app-layer-panel:not(.is-collapsed)) > app-cad-viewport {
+  left: var(--cad-layer-width-local);
+}
+
+/* Özellik paneli açıksa viewport sağdan panel kadar içeri gelir. */
+.workspace:has(> app-properties-panel.is-open) > app-cad-viewport {
+  right: var(--cad-properties-width-local);
+}
+
+/* Sol katman paneli */
+.workspace > app-layer-panel {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  display: block;
+  width: var(--cad-layer-width-local);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  background: transparent;
+
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace > app-layer-panel.is-collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+/* Sağ özellik paneli */
+.workspace > app-properties-panel {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  display: block;
+  width: 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace > app-properties-panel.is-open {
+  width: var(--cad-properties-width-local);
+  pointer-events: auto;
+}
+
+/*
+ * Tablet: özellikler drawer olur. CAD alanını kalıcı olarak daraltmaz.
+ */
+@media (max-width: 1180px) {
+  .workspace:has(> app-properties-panel.is-open) > app-cad-viewport {
+    right: 0;
+  }
+
+  .workspace > app-properties-panel,
+  .workspace > app-properties-panel.is-open {
+    width: 0;
+    overflow: visible;
+  }
+}
+
+/*
+ * Telefon/küçük tablet: katmanlar da drawer olur ve CAD tüm genişliği kullanır.
+ */
+@media (max-width: 900px) {
+  .workspace:has(> app-layer-panel:not(.is-collapsed)) > app-cad-viewport {
+    left: 0;
+  }
+
+  .workspace > app-layer-panel,
+  .workspace > app-layer-panel:not(.is-collapsed) {
+    width: 0;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace > app-cad-viewport,
+  .workspace > app-layer-panel,
+  .workspace > app-properties-panel {
+    transition-duration: 1ms;
+  }
+}
+
+/* Dosya sürükleme ekranı */
+
+.drop-overlay {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 32px;
+
+  background-color: rgba(6, 6, 6, 0.82);
+  border: 2px dashed rgba(156, 156, 156, 0.75);
+  backdrop-filter: blur(3px);
+
+  pointer-events: none;
+  animation: drop-overlay-enter 0.15s ease-out;
+}
+
+.drop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: min(420px, 100%);
+  min-height: 220px;
+  padding: 32px;
+
+  color: var(--cv-text);
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--cv-border);
+  border-radius: 16px;
+
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(123, 123, 123, 0.14);
+
+  text-align: center;
+}
+
+.drop-card svg {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 8px;
+
+  fill: none;
+  stroke: #9c9c9c;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drop-card strong {
+  color: var(--cv-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.drop-card span {
+  color: var(--cv-muted);
+  font-size: 12px;
+}
+
+/* DXF yükleme ekranı */
+
+.loading-overlay {
+  position: absolute;
+  z-index: 900;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 32px;
+
+  background-color: rgba(6, 6, 6, 0.72);
+  backdrop-filter: blur(2px);
+
+  animation: loading-overlay-enter 0.15s ease-out;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  width: min(360px, 100%);
+  padding: 30px;
+
+  color: var(--cv-text);
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 8px;
+
+  border: 3px solid rgba(156, 156, 156, 0.2);
+  border-top-color: #9c9c9c;
+  border-radius: 50%;
+
+  animation: loading-spinner-rotate 0.75s linear infinite;
+}
+
+.loading-card strong {
+  color: var(--cv-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.loading-card > span:last-child {
+  color: var(--cv-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Hata bildirimi */
+
+.error-notification {
+  position: absolute;
+  z-index: 1100;
+  right: 18px;
+  bottom: 46px;
+
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 28px;
+  align-items: start;
+  gap: 10px;
+
+  width: min(430px, calc(100% - 36px));
+  padding: 13px;
+
+  color: #fecaca;
+  background-color: rgba(69, 10, 10, 0.97);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  border-radius: 10px;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(239, 68, 68, 0.08);
+
+  animation: error-notification-enter 0.2s ease-out;
+}
+
+.error-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  color: #f87171;
+  background-color: rgba(239, 68, 68, 0.13);
+  border-radius: 8px;
+}
+
+.error-icon svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.error-content strong {
+  color: #fee2e2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.error-content span {
+  color: #fca5a5;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.error-notification button {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
+
+  color: #fca5a5;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.error-notification button:hover {
+  color: #ffffff;
+  background-color: rgba(248, 113, 113, 0.16);
+}
+
+.error-notification button:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+.session-error {
+  bottom: 116px;
+}
+
+.save-dialog-backdrop {
+  position: absolute;
+  z-index: 1500;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 6, 6, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.save-dialog {
+  display: grid;
+  justify-items: center;
+  width: min(470px, 100%);
+  padding: 28px;
+  color: #d4d4d4;
+  background: #1b1b1b;
+  border: 1px solid #454545;
+  border-radius: 16px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.58);
+  text-align: center;
+}
+
+.save-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #cecece;
+  background: #2b2b2b;
+  border: 1px solid #505050;
+  border-radius: 14px;
+  font-size: 26px;
+}
+
+.save-dialog h2 {
+  margin: 16px 0 8px;
+  color: #fafafa;
+  font-size: 20px;
+}
+.save-dialog p {
+  max-width: 370px;
+  margin: 0;
+  color: #9d9d9d;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.save-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  width: 100%;
+  margin-top: 24px;
+}
+.save-dialog-actions button {
+  min-width: 96px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dialog-cancel {
+  color: #c2c2c2;
+  background: #222222;
+  border: 1px solid #434343;
+}
+.dialog-discard {
+  color: #fecaca;
+  background: #451a1a;
+  border: 1px solid #7f1d1d;
+}
+.dialog-save {
+  color: white;
+  background: #606060;
+  border: 1px solid #7b7b7b;
+}
+.dialog-save:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 520px) {
+  .save-dialog {
+    padding: 22px 16px;
+  }
+  .save-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dialog-save {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+/* Animasyonlar */
+
+@keyframes drop-overlay-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-overlay-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes error-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-overlay,
+  .loading-overlay,
+  .error-notification,
+  .loading-spinner {
+    animation: none;
+  }
+}
